@@ -1,6 +1,6 @@
 {
   "name": "social-matrix",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SOCIAL MATRIX - Interactive educational presentation powered by Presentation Engine X",
   "scripts": {
     "dev": "vite",
