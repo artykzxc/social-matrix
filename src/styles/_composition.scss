@@ -1,0 +1,354 @@
+
+/* ==========================================================================
+   SOCIAL MATRIX
+   COMPOSITION SYSTEM 3.0
+   ========================================================================== */
+
+:root {
+  --composition-padding-x: 34px;
+  --composition-padding-y: 24px;
+  --composition-gap: 22px;
+  --composition-column-gap: 40px;
+  --composition-card-gap: 18px;
+}
+
+/* Standard theoretical slides */
+
+.reveal .scientific-slide
+.slide-shell:not([class*="-shell"]) {
+  box-sizing: border-box;
+  min-height: 620px;
+  padding:
+    var(--composition-padding-y)
+    var(--composition-padding-x);
+
+  gap: var(--composition-gap);
+
+  .layout-split {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 0.95fr)
+      minmax(0, 1.05fr);
+
+    align-items: center;
+    gap: var(--composition-column-gap);
+
+    min-height: 0;
+    flex: 1;
+  }
+
+  .layout-split > * {
+    min-width: 0;
+  }
+
+  .content-stack {
+    min-width: 0;
+    gap: 18px;
+  }
+
+  .content-stack > * {
+    max-width: 100%;
+  }
+
+  .layout-grid {
+    gap: var(--composition-card-gap);
+    align-items: stretch;
+  }
+
+  .layout-grid--2 {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .layout-grid--3 {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .scientific-card,
+  .comparison-card,
+  .feature-card {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .scientific-card {
+    padding: 22px 24px;
+    gap: 12px;
+  }
+
+  .content-stack .scientific-card {
+    width: 100%;
+    padding: 18px 22px;
+    gap: 8px;
+  }
+
+  .scientific-visual {
+    min-height: 390px;
+    width: 100%;
+  }
+
+  .scientific-visual > svg {
+    max-height: 390px;
+  }
+
+  .scientific-divider {
+    flex-shrink: 0;
+  }
+
+  .scientific-tags {
+    gap: 8px;
+  }
+
+  .concept-callout {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+/* 01 — Cinematic title */
+
+.reveal section[data-three-scene="genesis"] {
+  .slide-shell {
+    min-height: 620px;
+    justify-content: space-between;
+    padding: 28px 36px;
+  }
+
+  .layout-split {
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(0, 0.95fr);
+
+    gap: 24px;
+  }
+
+  .content-stack {
+    gap: 22px;
+  }
+
+  .matrix-hero-visual {
+    height: 470px;
+    min-height: 0;
+  }
+
+  .matrix-bottomline {
+    padding-top: 16px;
+  }
+}
+
+/* 02 — Individual and society */
+
+.reveal section[data-title="Человек внутри общества"] {
+  .layout-split {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+  }
+
+  .scientific-visual {
+    min-height: 440px;
+  }
+}
+
+/* 03 — Living social groups */
+
+.reveal section[data-scene="pixi"] {
+  .layout-split {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+  }
+
+  .visual-frame {
+    min-width: 0;
+  }
+
+  .visual-frame .graphics-panel {
+    height: 390px;
+  }
+}
+
+/* 04 — Comparative composition */
+
+.reveal section[data-title="Первичные и вторичные группы"] {
+  .comparison-card {
+    position: relative;
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .matrix-card-symbol {
+    font-size: 58px;
+    line-height: 1;
+  }
+
+  .comparison-card .scientific-divider {
+    margin-top: auto;
+  }
+
+  .science-list {
+    gap: 8px;
+  }
+}
+
+/* 05 — Formal and informal structures */
+
+.reveal section[data-title="Формальные и неформальные группы"] {
+  .matrix-diagram {
+    height: 165px;
+  }
+
+  .scientific-card {
+    gap: 10px;
+    padding: 20px 24px;
+  }
+
+  .scientific-card > p:last-child {
+    margin-top: auto;
+  }
+}
+
+/* 06 — Reference groups */
+
+.reveal section[data-title="Референтные группы"] {
+  .reference-visual-stack {
+    gap: 12px;
+  }
+
+  .reference-visual-stack .scientific-visual {
+    min-height: 340px;
+  }
+
+  .reference-visual-stack .scientific-visual > svg {
+    max-height: 340px;
+  }
+
+  .reference-insight {
+    padding: 14px 18px;
+    gap: 6px;
+  }
+
+  .reference-insight p {
+    font-size: 18px;
+  }
+}
+
+/* 08 — Network architecture */
+
+.reveal section[data-three-scene="network"] {
+  .network-space {
+    height: 390px;
+  }
+
+  .network-visual-stack {
+    gap: 12px;
+  }
+
+  .network-compact-card {
+    padding: 16px 20px;
+  }
+}
+
+/* 09 — Strong and weak ties */
+
+.reveal section[data-title="Сильные и слабые связи"] {
+  .layout-split {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.15fr);
+
+    gap: 28px;
+  }
+
+  .d3-graph {
+    height: 390px;
+  }
+
+  .content-stack {
+    gap: 12px;
+  }
+}
+
+/* 12 — Digital society */
+
+.reveal section[data-title="Цифровые социальные сети"] {
+  .layout-grid--3 {
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .feature-card {
+    padding: 24px;
+    min-height: 290px;
+  }
+
+  .network-card-index {
+    font-size: 64px;
+  }
+}
+
+/* 13 — Formal organizations */
+
+.reveal section[data-title="Формальные организации"] {
+  .organization-visual-stack {
+    gap: 12px;
+  }
+
+  .organization-graph {
+    height: 350px;
+  }
+
+  .organization-insight {
+    padding: 14px 18px;
+  }
+}
+
+/* 15 — University as a social system */
+
+.reveal section[data-title="Университет как социальная система"] {
+  .layout-split {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
+
+    gap: 32px;
+  }
+
+  .content-stack {
+    gap: 12px;
+  }
+
+  .university-graph {
+    height: 400px;
+  }
+}
+
+/* 18 — Final convergence */
+
+.reveal .finale-shell {
+  min-height: 0;
+  padding: 20px 34px;
+  gap: 14px;
+
+  .finale-stage {
+    min-height: 285px;
+  }
+
+  .finale-content {
+    padding: 18px 24px;
+  }
+
+  .finale-summary {
+    gap: 14px;
+  }
+
+  .finale-summary article {
+    padding: 16px 18px;
+  }
+
+  .academic-credit {
+    padding: 16px 22px;
+  }
+}
