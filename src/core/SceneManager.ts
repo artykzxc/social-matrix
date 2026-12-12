@@ -45,7 +45,18 @@ export class SceneManager {
           '../graphics/three/ThreeEngine'
         );
 
-        scene = new ThreeEngine(quality);
+        const requested = slide.dataset.threeScene;
+
+const variant =
+  requested === 'genesis' ||
+  requested === 'convergence'
+    ? requested
+    : 'network';
+
+scene = new ThreeEngine(
+  quality,
+  variant,
+);
       }
 
       if (generation !== this.generation) {

@@ -6,26 +6,55 @@ import type {
   QualitySettings,
 } from '../../types/engine';
 
+import type {
+  ThreeComposition,
+  ThreeSceneVariant,
+} from './scenes/types';
+
+import { createThreeComposition }
+  from './scenes/SceneFactory';
+
 export class ThreeEngine implements GraphicsScene {
+
   private renderer: THREE.WebGLRenderer | null = null;
+
   private scene: THREE.Scene | null = null;
+
   private camera: THREE.PerspectiveCamera | null = null;
-  private group: THREE.Group | null = null;
+
+  private composition: ThreeComposition | null = null;
+
   private container: HTMLElement | null = null;
 
   private frameId = 0;
+
   private running = false;
+
   private lastFrame = 0;
 
+  private elapsed = 0;
+
   constructor(
+
     private readonly quality: QualitySettings,
+
+    private readonly variant: ThreeSceneVariant = 'network',
+
   ) {}
 
   async mount(container: HTMLElement): Promise<void> {
+
     this.container = container;
 
-    const width = Math.max(container.clientWidth, 1);
-    const height = Math.max(container.clientHeight, 1);
+    const width = Math.max(
+      container.clientWidth,
+      1,
+    );
+
+    const height = Math.max(
+      container.clientHeight,
+      1,
+    );
 
     this.scene = new THREE.Scene();
 
@@ -36,205 +65,235 @@ export class ThreeEngine implements GraphicsScene {
       100,
     );
 
-    this.camera.position.set(0, 0, 8);
+    this.configureCamera();
 
     this.renderer = new THREE.WebGLRenderer({
+
       alpha: true,
+
       antialias: true,
+
       powerPreference: 'default',
     });
 
-    this.renderer.setPixelRatio(this.quality.pixelRatio);
-    this.renderer.setSize(width, height, false);
-    this.renderer.setClearColor(0x060810, 0);
+    this.renderer.setPixelRatio(
+      this.quality.pixelRatio,
+    );
 
-    container.appendChild(this.renderer.domElement);
+    this.renderer.setSize(
+      width,
+      height,
+      false,
+    );
 
-    this.group = new THREE.Group();
-    this.scene.add(this.group);
+    this.renderer.setClearColor(
+      0x060810,
+      0,
+    );
 
-    this.createNetwork();
+    this.renderer.outputColorSpace =
+      THREE.SRGBColorSpace;
+
+    this.renderer.domElement.setAttribute(
+      'aria-hidden',
+      'true',
+    );
+
+    container.appendChild(
+      this.renderer.domElement,
+    );
+
+    this.composition = createThreeComposition(
+
+      this.variant,
+
+      this.quality.particleCount,
+    );
+
+    this.scene.add(
+      this.composition.group,
+    );
+
+    this.elapsed = 0;
+
     this.render();
   }
 
-  private createNetwork(): void {
-    if (!this.group) return;
+  private configureCamera(): void {
 
-    const count = this.quality.particleCount;
-    const radius = 2.2;
+    if (!this.camera) return;
 
-    const positions: number[] = [];
-    const colors: number[] = [];
-    const points: THREE.Vector3[] = [];
+    const distance =
+      this.variant === 'genesis'
+        ? 10
+        : this.variant === 'convergence'
+          ? 11
+          : 9;
 
-    const palette = [
-      new THREE.Color('#38bdf8'),
-      new THREE.Color('#8b5cf6'),
-      new THREE.Color('#2dd4bf'),
-    ];
+    const aspectCorrection =
+      Math.max(1, 1.1 / this.camera.aspect);
 
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-
-    for (let i = 0; i < count; i++) {
-      const y = 1 - (i / (count - 1)) * 2;
-      const ring = Math.sqrt(Math.max(0, 1 - y * y));
-      const angle = goldenAngle * i;
-
-      const point = new THREE.Vector3(
-        Math.cos(angle) * ring * radius,
-        y * radius,
-        Math.sin(angle) * ring * radius,
-      );
-
-      points.push(point);
-      positions.push(point.x, point.y, point.z);
-
-      const color = palette[i % palette.length];
-      colors.push(color.r, color.g, color.b);
-    }
-
-    const pointGeometry = new THREE.BufferGeometry();
-
-    pointGeometry.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(positions, 3),
+    this.camera.position.set(
+      0,
+      0,
+      distance * aspectCorrection,
     );
 
-    pointGeometry.setAttribute(
-      'color',
-      new THREE.Float32BufferAttribute(colors, 3),
-    );
-
-    const pointMaterial = new THREE.PointsMaterial({
-      size: 0.055,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.95,
-      sizeAttenuation: true,
-    });
-
-    this.group.add(
-      new THREE.Points(pointGeometry, pointMaterial),
-    );
-
-    const lines: number[] = [];
-
-    for (let i = 0; i < points.length; i++) {
-      for (let j = i + 1; j < points.length; j++) {
-        const a = points[i];
-        const b = points[j];
-
-        if (a.distanceTo(b) < 0.85) {
-          lines.push(a.x, a.y, a.z, b.x, b.y, b.z);
-        }
-      }
-    }
-
-    const lineGeometry = new THREE.BufferGeometry();
-
-    lineGeometry.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(lines, 3),
-    );
-
-    const lineMaterial = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.22,
-    });
-
-    this.group.add(
-      new THREE.LineSegments(lineGeometry, lineMaterial),
-    );
-
-    this.group.rotation.x = 0.25;
+    this.camera.lookAt(0, 0, 0);
   }
 
   private render(): void {
-    if (!this.renderer || !this.scene || !this.camera) {
+
+    if (
+      !this.renderer ||
+      !this.scene ||
+      !this.camera
+    ) {
       return;
     }
 
-    this.renderer.render(this.scene, this.camera);
+    this.renderer.render(
+      this.scene,
+      this.camera,
+    );
   }
 
   private animate = (time: number): void => {
+
     if (!this.running) return;
 
-    const interval = 1000 / this.quality.targetFPS;
-    const elapsed = time - this.lastFrame;
+    const interval =
+      1000 / this.quality.targetFPS;
+
+    const elapsed =
+      time - this.lastFrame;
 
     if (elapsed >= interval - 0.5) {
-      const delta = Math.min(elapsed / 1000, 0.1);
-      this.lastFrame = time - (elapsed % interval);
 
-      if (this.group) {
-        this.group.rotation.y += delta * 0.25;
-      }
+      const delta =
+        Math.min(elapsed / 1000, 0.1);
+
+      this.lastFrame = time;
+
+      this.elapsed += delta;
+
+      this.composition?.update(
+        delta,
+        this.elapsed,
+      );
 
       this.render();
     }
 
-    this.frameId = requestAnimationFrame(this.animate);
+    this.frameId =
+      requestAnimationFrame(this.animate);
   };
 
   start(): void {
-    if (this.running || this.quality.reducedMotion) return;
 
-    this.running = true;
-    this.lastFrame = performance.now();
-    this.frameId = requestAnimationFrame(this.animate);
-  }
-
-  stop(): void {
-    this.running = false;
-    cancelAnimationFrame(this.frameId);
-  }
-
-  resize(): void {
-    if (!this.container || !this.renderer || !this.camera) {
+    if (
+      this.running ||
+      this.quality.reducedMotion
+    ) {
       return;
     }
 
-    const width = Math.max(this.container.clientWidth, 1);
-    const height = Math.max(this.container.clientHeight, 1);
+    this.running = true;
+
+    this.lastFrame = performance.now();
+
+    this.frameId =
+      requestAnimationFrame(this.animate);
+  }
+
+  stop(): void {
+
+    this.running = false;
+
+    cancelAnimationFrame(this.frameId);
+
+    this.frameId = 0;
+  }
+
+  resize(): void {
+
+    if (
+      !this.container ||
+      !this.renderer ||
+      !this.camera
+    ) {
+      return;
+    }
+
+    const width = Math.max(
+      this.container.clientWidth,
+      1,
+    );
+
+    const height = Math.max(
+      this.container.clientHeight,
+      1,
+    );
 
     this.camera.aspect = width / height;
+
+    this.configureCamera();
+
     this.camera.updateProjectionMatrix();
 
-    this.renderer.setSize(width, height, false);
+    this.renderer.setSize(
+      width,
+      height,
+      false,
+    );
+
     this.render();
   }
 
   destroy(): void {
+
     this.stop();
 
-    this.scene?.traverse((object) => {
+    this.scene?.traverse(object => {
+
       if (
         object instanceof THREE.Points ||
         object instanceof THREE.LineSegments ||
         object instanceof THREE.Mesh
       ) {
+
         object.geometry.dispose();
 
-        const materials = Array.isArray(object.material)
-          ? object.material
-          : [object.material];
+        const materials =
+          Array.isArray(object.material)
+            ? object.material
+            : [object.material];
 
-        materials.forEach((material) => material.dispose());
+        materials.forEach(material => {
+
+          material.dispose();
+        });
       }
     });
 
     this.renderer?.dispose();
+
     this.renderer?.forceContextLoss();
+
     this.renderer?.domElement.remove();
 
     this.scene?.clear();
 
     this.renderer = null;
+
     this.scene = null;
+
     this.camera = null;
-    this.group = null;
+
+    this.composition = null;
+
     this.container = null;
+
+    this.elapsed = 0;
   }
 }
