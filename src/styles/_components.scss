@@ -784,3 +784,12 @@
   outline: 2px solid var(--cyan);
   outline-offset: 4px;
 }
+.engine-header,
+.engine-footer {
+  transition: opacity 320ms ease;
+}
+
+.hud-hidden .engine-header,
+.hud-hidden .engine-footer {
+  opacity: 0;
+}

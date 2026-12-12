@@ -2,21 +2,28 @@
 import Reveal from 'reveal.js';
 
 import { GSAPEngine } from '../animations/GSAPEngine';
-import { HUDController } from '../components/HUDController';
 
 import { SceneManager } from './SceneManager';
+
 import { PerformanceManager } from './PerformanceManager';
+
 import { InputManager } from './InputManager';
 
-import type { QualityProfile } from '../types/engine';
+import {
+  TransitionManager,
+} from '../transitions/TransitionManager';
 
-import { TransitionManager } from '../transitions/TransitionManager';
+// ============================================================================
+// SOCIAL MATRIX
+// PRESENTATION ENGINE X — CINEMATIC EDITION
+// ============================================================================
 
 export class PresentationEngine {
   private deck = new Reveal({
     width: 1280,
     height: 720,
-    margin: 0.09,
+
+    margin: 0.06,
 
     controls: false,
     controlsTutorial: false,
@@ -37,67 +44,72 @@ export class PresentationEngine {
     keyboardCondition: (event: KeyboardEvent) => {
       const target = event.target;
 
-      if (!(target instanceof HTMLElement)) {
-        return true;
+      if (target instanceof HTMLElement) {
+        if (
+          target.isContentEditable ||
+          target.closest(
+            'input, select, textarea, button',
+          )
+        ) {
+          return false;
+        }
       }
 
-      if (
-        target.isContentEditable ||
-        target.closest('input, select, textarea, button')
-      ) {
-        return false;
-      }
-
-      return !['f', 'h', 'o', 'home', 'end'].includes(
-        event.key.toLowerCase(),
-      );
+      return ![
+        'f',
+        'h',
+        'o',
+        'home',
+        'end',
+      ].includes(event.key.toLowerCase());
     },
   });
 
   private performance = new PerformanceManager();
+
   private animations = new GSAPEngine();
+
   private transitions = new TransitionManager();
+
+  private scenes = new SceneManager(
+    this.performance,
+  );
+
   private previousIndex = 0;
-  private scenes = new SceneManager(this.performance);
 
   private input = new InputManager({
     next: () => this.deck.next(),
-    previous: () => this.deck.prev(),
-    first: () => this.deck.slide(0),
-    last: () => {
-      this.deck.slide(this.deck.getTotalSlides() - 1);
-    },
-    overview: () => this.deck.toggleOverview(),
-    toggleHUD: () => this.hud.toggle(),
-  });
 
-  private hud = new HUDController({
-    next: () => this.deck.next(),
     previous: () => this.deck.prev(),
-    overview: () => this.deck.toggleOverview(),
-    fullscreen: () => {
-      void this.input.toggleFullscreen();
+
+    first: () => this.deck.slide(0),
+
+    last: () => {
+      this.deck.slide(
+        this.deck.getTotalSlides() - 1,
+      );
     },
-    goTo: (index) => this.deck.slide(index),
-    setQuality: (profile) => {
-      this.setQuality(profile);
+
+    overview: () => this.deck.toggleOverview(),
+
+    toggleHUD: () => {
+      document.body.classList.toggle(
+        'hud-hidden',
+      );
     },
   });
 
   async initialize(): Promise<void> {
     await this.deck.initialize();
+
     this.transitions.initialize();
 
-this.previousIndex = this.deck.getIndices().h;
+    this.previousIndex = this.deck.getIndices().h;
 
-this.animations.setProfile(
-  this.performance.getProfile(),
-);
+    this.animations.setProfile('cinematic');
 
-this.transitions.setProfile(
-  this.performance.getProfile(),
-);
-    this.hud.initialize();
+    this.transitions.setProfile('cinematic');
+
     this.input.initialize();
 
     this.deck.on(
@@ -123,33 +135,41 @@ this.transitions.setProfile(
     this.activateCurrentSlide();
 
     console.info(
-      '[SOCIAL MATRIX] Engine initialized',
-      this.performance.getProfile(),
+      '[SOCIAL MATRIX] Cinematic Engine Online',
     );
   }
 
   private handleSlideChanged = (): void => {
-  const currentIndex = this.deck.getIndices().h;
+    const currentIndex = this.deck.getIndices().h;
 
-  const direction =
-    currentIndex >= this.previousIndex ? 1 : -1;
+    const direction =
+      currentIndex >= this.previousIndex ? 1 : -1;
 
-  if (!this.deck.isOverview() && !document.hidden) {
-    this.transitions.play(direction);
-  }
+    if (
+      !this.deck.isOverview() &&
+      !document.hidden
+    ) {
+      this.transitions.play(direction);
+    }
 
-  this.previousIndex = currentIndex;
+    this.previousIndex = currentIndex;
 
-  this.activateCurrentSlide();
-};
+    this.activateCurrentSlide();
+  };
 
   private handleOverviewShown = (): void => {
     this.scenes.pause();
+
+    this.animations.pause();
+
+    this.transitions.stop();
   };
 
   private handleOverviewHidden = (): void => {
     if (!document.hidden) {
       this.scenes.resume();
+
+      this.animations.resume();
     }
   };
 
@@ -159,17 +179,16 @@ this.transitions.setProfile(
     if (!slide) return;
 
     this.animations.play(slide);
+
     void this.scenes.activate(slide);
 
-    this.updateHUD();
+    this.updateStatus();
   }
 
-  private updateHUD(): void {
-    const index = this.deck.getIndices().h;
-    const total = this.deck.getTotalSlides();
-    const profile = this.performance.getProfile();
+  private updateStatus(): void {
+    const index = this.deck.getIndices().h + 1;
 
-    this.hud.update(index, total, profile);
+    const total = this.deck.getTotalSlides();
 
     const counter = document.getElementById(
       'slide-counter',
@@ -181,49 +200,29 @@ this.transitions.setProfile(
 
     if (counter) {
       counter.textContent =
-        `${String(index + 1).padStart(2, '0')} / ` +
+        `${String(index).padStart(2, '0')} / ` +
         `${String(total).padStart(2, '0')}`;
     }
 
     if (status) {
       status.textContent =
-        `ENGINE ONLINE / ${profile.toUpperCase()}`;
+        'ENGINE ONLINE / CINEMATIC';
     }
-  }
-
-  private setQuality(profile: QualityProfile): void {
-    if (profile === this.performance.getProfile()) {
-    this.animations.setProfile(profile);
-    this.transitions.setProfile(profile);
-      return;
-    }
-
-    this.performance.setProfile(profile);
-
-    const slide = this.deck.getCurrentSlide();
-
-    if (slide) {
-      void this.scenes.activate(slide);
-    }
-
-    this.updateHUD();
-
-    console.info(
-      '[SOCIAL MATRIX] Quality profile:',
-      profile,
-    );
   }
 
   private handleVisibility = (): void => {
-  if (document.hidden) {
-    this.scenes.pause();
-    this.animations.pause();
-    this.transitions.stop();
-  } else if (!this.deck.isOverview()) {
-    this.scenes.resume();
-    this.animations.resume();
-  }
-};
+    if (document.hidden) {
+      this.scenes.pause();
+
+      this.animations.pause();
+
+      this.transitions.stop();
+    } else if (!this.deck.isOverview()) {
+      this.scenes.resume();
+
+      this.animations.resume();
+    }
+  };
 
   destroy(): void {
     document.removeEventListener(
@@ -247,12 +246,15 @@ this.transitions.setProfile(
     );
 
     this.input.destroy();
-    this.hud.destroy();
 
     this.animations.destroy();
-    this.scenes.destroy();
 
     this.transitions.destroy();
+
+    this.scenes.destroy();
+
     this.deck.destroy();
+
+    document.body.classList.remove('hud-hidden');
   }
 }

@@ -1,0 +1,492 @@
+
+// ============================================================================
+// SOCIAL MATRIX — SCIENTIFIC DESIGN
+// ============================================================================
+
+.scientific-slide {
+  --accent: var(--cyan);
+}
+
+.scientific-slide[data-module="networks"] {
+  --accent: var(--violet);
+}
+
+.scientific-slide[data-module="organizations"] {
+  --accent: var(--mint);
+}
+
+.scientific-slide[data-module="research"] {
+  --accent: var(--amber);
+}
+
+.scientific-slide .chapter-label {
+  color: var(--accent);
+}
+
+.scientific-slide .chapter-label::before {
+  background: var(--accent);
+}
+
+.reveal .scientific-title {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-align: left;
+}
+
+.reveal .scientific-title span {
+  color: var(--accent);
+}
+
+.reveal .scientific-lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 24px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.reveal .scientific-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.scientific-kicker {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.scientific-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 430px;
+  overflow: hidden;
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 75%
+    ),
+    var(--surface-deep);
+}
+
+.scientific-visual > svg {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+}
+
+.scientific-visual::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+}
+
+.scientific-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.scientific-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+
+  border: 1px solid
+    color-mix(in srgb, var(--accent) 25%, transparent);
+
+  border-radius: var(--radius-full);
+
+  background:
+    color-mix(in srgb, var(--accent) 8%, transparent);
+
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.scientific-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scientific-number {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 150px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.scientific-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+
+  background: var(--gradient-surface);
+  text-align: left;
+}
+
+.reveal .scientific-card h3 {
+  margin: 0;
+  font-size: 30px;
+  color: var(--accent);
+}
+
+.reveal .scientific-card p {
+  margin: 0;
+  font-size: 21px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.scientific-divider {
+  height: 1px;
+  width: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    transparent
+  );
+}
+
+// Network visualization
+
+.network-edge {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0.3;
+}
+
+.network-node {
+  fill: var(--accent);
+  filter: drop-shadow(
+    0 0 6px var(--accent)
+  );
+}
+
+.network-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.2;
+}
+
+.network-label {
+  fill: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+// Organization diagram
+
+.organization-node {
+  fill: var(--surface-raised);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.organization-edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+// Chapter navigation
+
+.chapter-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.chapter-progress span {
+  height: 4px;
+  width: 36px;
+  border-radius: 4px;
+  background: var(--border-default);
+}
+
+.chapter-progress span.active {
+  background: var(--accent);
+}
+
+// ============================================================================
+// MODULE 01 — SOCIAL GROUPS
+// ============================================================================
+
+.reveal .matrix-title {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  font-size: 108px;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+  text-align: left;
+}
+
+.matrix-title span {
+  background: var(--gradient-primary);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+}
+
+.reveal .matrix-subtitle {
+  margin: 0;
+
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.matrix-hero-visual {
+  height: 480px;
+
+  border-color: transparent;
+  box-shadow: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(56, 189, 248, 0.09),
+      transparent 70%
+    );
+}
+
+.matrix-bottomline {
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border-subtle);
+
+  color: var(--text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.matrix-card-symbol {
+  color: var(--cyan);
+
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.08em;
+
+  opacity: 0.65;
+}
+
+.matrix-card-symbol--violet {
+  color: var(--violet);
+}
+
+.matrix-diagram {
+  display: block;
+
+  width: 100%;
+  height: 190px;
+}
+
+.group-lab-canvas {
+  display: grid;
+  place-items: center;
+
+  min-height: 440px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(56, 189, 248, 0.05),
+      transparent 80%
+    );
+}
+
+.group-lab-canvas svg {
+  width: 100%;
+  height: 440px;
+}
+
+// Orbital animation
+
+@keyframes matrix-orbit-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes matrix-orbit-counterclockwise {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.matrix-orbit {
+  transform-origin: 0 0;
+}
+
+.matrix-orbit--outer {
+  animation:
+    matrix-orbit-clockwise 55s linear infinite;
+}
+
+.matrix-orbit--middle {
+  animation:
+    matrix-orbit-counterclockwise 38s linear infinite;
+}
+
+.matrix-orbit--inner {
+  animation:
+    matrix-orbit-clockwise 24s linear infinite;
+}
+
+.reveal section:not(.present) .matrix-orbit {
+  animation-play-state: paused;
+}
+
+// Content refinements
+
+.scientific-slide .comparison-card {
+  gap: 16px;
+  padding: 24px;
+}
+
+.scientific-slide .comparison-card p {
+  font-size: 20px;
+}
+
+.scientific-slide .comparison-card .science-list li {
+  font-size: 20px;
+}
+
+.scientific-slide .layout-lab .metric-card {
+  flex: 1;
+  justify-content: center;
+}
+
+.scientific-slide .visual-frame .graphics-panel {
+  height: 380px;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.scientific-slide .concept-callout__text {
+  font-size: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matrix-orbit {
+    animation: none;
+  }
+}
+// ============================================================================
+// SLIDE 06 — REFERENCE GROUP COMPOSITION
+// ============================================================================
+
+.reference-visual-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.reference-visual-stack .scientific-visual {
+  min-height: 380px;
+}
+
+.reference-visual-stack .scientific-visual > svg {
+  max-height: 380px;
+}
+
+.reference-insight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 18px 22px;
+
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-left: 3px solid var(--cyan);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(56, 189, 248, 0.07),
+    rgba(17, 24, 39, 0.35)
+  );
+
+  text-align: left;
+}
+
+.reference-insight__label {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.reveal .reference-insight p {
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 19px;
+  line-height: 1.5;
+}

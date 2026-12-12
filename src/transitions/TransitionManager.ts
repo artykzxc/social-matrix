@@ -5,16 +5,10 @@ import type {
   QualityProfile,
 } from '../types/engine';
 
-// ============================================================================
-// CINEMATIC TRANSITION MANAGER
-// ============================================================================
-
 export class TransitionManager {
   private overlay: HTMLDivElement | null = null;
 
   private timeline: gsap.core.Timeline | null = null;
-
-  private profile: QualityProfile = 'balanced';
 
   private readonly motionQuery = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
@@ -26,6 +20,7 @@ export class TransitionManager {
     const overlay = document.createElement('div');
 
     overlay.className = 'transition-overlay';
+
     overlay.setAttribute('aria-hidden', 'true');
 
     document.body.appendChild(overlay);
@@ -33,22 +28,19 @@ export class TransitionManager {
     this.overlay = overlay;
   }
 
-  setProfile(profile: QualityProfile): void {
-    this.profile = profile;
+  setProfile(_profile: QualityProfile): void {
+    // Cinematic mode is permanent.
   }
 
-  play(direction: number = 1): void {
+  play(direction = 1): void {
     this.stop();
 
     if (
       !this.overlay ||
-      this.motionQuery.matches ||
-      this.profile === 'performance'
+      this.motionQuery.matches
     ) {
       return;
     }
-
-    const cinematic = this.profile === 'cinematic';
 
     this.timeline = gsap.timeline();
 
@@ -59,9 +51,9 @@ export class TransitionManager {
         xPercent: direction >= 0 ? -35 : 35,
       },
       {
-        opacity: cinematic ? 0.35 : 0.18,
+        opacity: 0.35,
         xPercent: 0,
-        duration: cinematic ? 0.18 : 0.12,
+        duration: 0.18,
         ease: 'power2.out',
       },
     );
@@ -71,7 +63,7 @@ export class TransitionManager {
       {
         opacity: 0,
         xPercent: direction >= 0 ? 35 : -35,
-        duration: cinematic ? 0.6 : 0.35,
+        duration: 0.6,
         ease: 'power3.out',
       },
     );
@@ -79,6 +71,7 @@ export class TransitionManager {
 
   stop(): void {
     this.timeline?.kill();
+
     this.timeline = null;
 
     if (this.overlay) {
@@ -93,6 +86,7 @@ export class TransitionManager {
     this.stop();
 
     this.overlay?.remove();
+
     this.overlay = null;
   }
 }

@@ -12,6 +12,28 @@ import {
   OrientationController,
 } from './components/OrientationController';
 
+import {
+  SlideRegistry,
+} from './slides/SlideRegistry';
+
+// Load scientific content before Reveal initialization
+
+const registry = new SlideRegistry();
+
+const slides = document.querySelector<HTMLElement>(
+  '.reveal .slides',
+);
+
+if (slides) {
+  const count = registry.mount(slides);
+
+  console.info(
+    `[SOCIAL MATRIX] Scientific content: ${count} slides`,
+  );
+}
+
+// Initialize presentation engine
+
 const engine = new PresentationEngine();
 
 const orientation = new OrientationController();
@@ -32,6 +54,8 @@ engine.initialize().catch((error) => {
     status.textContent = 'ENGINE FAILED';
   }
 });
+
+// Hot module replacement
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {

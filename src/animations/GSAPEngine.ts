@@ -1,16 +1,7 @@
 
 import { gsap } from 'gsap';
 
-// ============================================================================
-// SOCIAL MATRIX
-// PRESENTATION ENGINE X v2.0
-// CINEMATIC MOTION ENGINE
-// ============================================================================
-
-export type MotionProfile =
-  | 'performance'
-  | 'balanced'
-  | 'cinematic';
+export type MotionProfile = 'cinematic';
 
 type AnimationPreset =
   | 'rise'
@@ -23,9 +14,8 @@ type AnimationPreset =
 
 export class GSAPEngine {
   private context: gsap.Context | null = null;
-  private timeline: gsap.core.Timeline | null = null;
 
-  private profile: MotionProfile = 'balanced';
+  private timeline: gsap.core.Timeline | null = null;
 
   private readonly motionQuery = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
@@ -72,8 +62,8 @@ export class GSAPEngine {
     },
   };
 
-  setProfile(profile: MotionProfile): void {
-    this.profile = profile;
+  setProfile(_profile: MotionProfile): void {
+    // Cinematic mode is permanent.
   }
 
   private getPreset(
@@ -88,43 +78,10 @@ export class GSAPEngine {
         name,
       )
     ) {
-      if (
-        this.profile === 'performance' &&
-        (name === 'blur' || name === 'reveal')
-      ) {
-        return this.presets.fade;
-      }
-
       return this.presets[name as AnimationPreset];
     }
 
     return this.presets.rise;
-  }
-
-  private getDuration(): number {
-    switch (this.profile) {
-      case 'performance':
-        return 0.35;
-
-      case 'cinematic':
-        return 1.1;
-
-      default:
-        return 0.75;
-    }
-  }
-
-  private getStagger(): number {
-    switch (this.profile) {
-      case 'performance':
-        return 0.06;
-
-      case 'cinematic':
-        return 0.16;
-
-      default:
-        return 0.10;
-    }
   }
 
   private readNumber(
@@ -141,15 +98,16 @@ export class GSAPEngine {
       return fallback;
     }
 
-    return Math.min(max, Math.max(min, parsed));
+    return Math.min(
+      max,
+      Math.max(min, parsed),
+    );
   }
 
   play(slide: HTMLElement): void {
     this.stop();
 
-    if (this.motionQuery.matches) {
-      return;
-    }
+    if (this.motionQuery.matches) return;
 
     const elements = Array.from(
       slide.querySelectorAll<HTMLElement>(
@@ -167,8 +125,9 @@ export class GSAPEngine {
       return;
     }
 
-    const duration = this.getDuration();
-    const stagger = this.getStagger();
+    const duration = 1.1;
+
+    const stagger = 0.16;
 
     this.context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -200,11 +159,15 @@ export class GSAPEngine {
         const to: gsap.TweenVars = {
           opacity: 1,
           duration: customDuration,
+          clearProps: 'transform,opacity,filter,clipPath',
         };
 
         if ('x' in from) to.x = 0;
+
         if ('y' in from) to.y = 0;
+
         if ('scale' in from) to.scale = 1;
+
         if ('filter' in from) {
           to.filter = 'blur(0px)';
         }
@@ -244,6 +207,7 @@ export class GSAPEngine {
             duration,
             stagger,
             ease: 'power3.out',
+            clearProps: 'transform,opacity',
           },
           this.readNumber(
             group.dataset.delay,
@@ -268,6 +232,7 @@ export class GSAPEngine {
     this.context?.revert();
 
     this.context = null;
+
     this.timeline = null;
   }
 
