@@ -1,14 +1,24 @@
 {
   "name": "social-matrix",
-  "version": "0.2.0",
-  "description": "SOCIAL MATRIX - Interactive educational presentation powered by Presentation Engine X",
+  "version": "1.0.0",
+  "description": "SOCIAL MATRIX — Interactive sociology presentation and social network research laboratory",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
+  "keywords": [
+    "sociology",
+    "social-networks",
+    "data-visualization",
+    "interactive-presentation",
+    "threejs",
+    "d3js",
+    "typescript",
+    "simulation",
+    "education"
+  ],
   "type": "module",
   "private": true,
   "dependencies": {
@@ -25,5 +35,6 @@
     "sass": "^1.109.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
-  }
+  },
+  "author": "Artyk Asanov"
 }
