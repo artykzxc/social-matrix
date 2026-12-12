@@ -1,0 +1,267 @@
+
+// ============================================================================
+// SOCIAL MATRIX — COMPOSITION SYSTEM
+// ============================================================================
+
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--gradient-ambient);
+}
+
+.ambient-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+}
+
+.reveal {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+// Universal slide shell
+
+.slide-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 620px;
+
+  padding: var(--space-8);
+  gap: var(--space-6);
+
+  text-align: left;
+}
+
+// Composition 01 — Hero
+
+.intro-content,
+.layout-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.reveal .hero-title {
+  margin: 0;
+
+  font-size: var(--font-display-xl);
+  font-weight: var(--weight-black);
+  line-height: 0.85;
+  letter-spacing: var(--tracking-display);
+}
+
+.hero-title span {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: 38px;
+  font-weight: var(--weight-medium);
+}
+
+.hero-description {
+  max-width: 700px;
+  margin: 0;
+
+  color: var(--text-muted);
+  font-size: var(--font-body-md);
+  line-height: 1.5;
+}
+
+// Composition 02 — Split
+
+.layout-split {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  align-items: center;
+  gap: var(--space-12);
+
+  min-height: 560px;
+  text-align: left;
+}
+
+.layout-split--reverse {
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+}
+
+.layout-split > * {
+  min-width: 0;
+}
+
+// Composition 03 — Immersive
+
+.layout-immersive {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.layout-immersive .visual-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.layout-immersive .content-layer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 600px;
+  padding: var(--space-10);
+}
+
+// Composition 04 — Editorial
+
+.layout-editorial {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.75fr)
+    minmax(0, 1.25fr);
+
+  align-items: start;
+  gap: var(--space-16);
+
+  text-align: left;
+}
+
+.editorial-index {
+  font-family: var(--font-display);
+  font-size: 160px;
+  font-weight: var(--weight-black);
+  line-height: 0.9;
+
+  color: var(--violet);
+  opacity: 0.8;
+}
+
+// Composition 05 — Laboratory
+
+.layout-lab {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    320px;
+
+  align-items: stretch;
+  gap: var(--space-6);
+
+  text-align: left;
+}
+
+.lab-viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 440px;
+
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  background: var(--surface-deep);
+}
+
+.lab-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+// Composition 06 — Conclusion
+
+.layout-conclusion {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 560px;
+  gap: var(--space-8);
+
+  text-align: center;
+}
+
+// Supporting compositions
+
+.layout-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.layout-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.layout-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.layout-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.content-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.content-stack--center {
+  align-items: center;
+  text-align: center;
+}
+
+.scene-heading {
+  margin-bottom: var(--space-6);
+}
+
+.reveal .scene-heading h2 {
+  margin: var(--space-3) 0;
+
+  font-size: var(--font-heading-lg);
+  font-weight: 750;
+  letter-spacing: var(--tracking-tight);
+}
+
+.scene-heading p {
+  color: var(--text-muted);
+  font-size: 20px;
+}

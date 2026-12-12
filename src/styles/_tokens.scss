@@ -1,0 +1,215 @@
+
+// ============================================================================
+// SOCIAL MATRIX
+// PRESENTATION ENGINE X v2.0
+// DESIGN SYSTEM — TOKENS
+// ============================================================================
+
+:root {
+  // 01. Core palette
+  --void: #060810;
+  --surface: #111827;
+  --surface-raised: #172033;
+  --surface-deep: #0b1020;
+
+  --cyan: #38bdf8;
+  --violet: #8b5cf6;
+  --mint: #2dd4bf;
+  --pink: #f472b6;
+  --amber: #fbbf24;
+  --red: #fb7185;
+
+  --white: #f8fafc;
+  --muted: #94a3b8;
+
+  // 02. Semantic colors
+  --color-background: var(--void);
+  --color-surface: var(--surface);
+  --color-primary: var(--cyan);
+  --color-secondary: var(--violet);
+  --color-success: var(--mint);
+  --color-warning: var(--amber);
+  --color-danger: var(--red);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  // 03. Borders
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(148, 163, 184, 0.36);
+  --border-accent: rgba(56, 189, 248, 0.45);
+
+  // 04. Glass surfaces
+  --glass-light: rgba(17, 24, 39, 0.42);
+  --glass-medium: rgba(17, 24, 39, 0.68);
+  --glass-heavy: rgba(17, 24, 39, 0.88);
+
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 28px;
+
+  // 05. Typography
+  --font-display: Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --font-display-xl: 132px;
+  --font-display-lg: 104px;
+  --font-display-md: 84px;
+
+  --font-heading-xl: 64px;
+  --font-heading-lg: 54px;
+  --font-heading-md: 42px;
+  --font-heading-sm: 32px;
+
+  --font-body-lg: 26px;
+  --font-body-md: 22px;
+  --font-body-sm: 18px;
+
+  --font-caption: 14px;
+  --font-micro: 11px;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 900;
+
+  --tracking-tight: -0.055em;
+  --tracking-display: -0.075em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.12em;
+  --tracking-ultra: 0.28em;
+
+  // 06. Spacing
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  // 07. Geometry
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 40px;
+  --radius-full: 999px;
+
+  // 08. Depth and illumination
+  --shadow-sm:
+    0 4px 16px rgba(0, 0, 0, 0.16);
+
+  --shadow-md:
+    0 12px 36px rgba(0, 0, 0, 0.24);
+
+  --shadow-lg:
+    0 24px 80px rgba(0, 0, 0, 0.36);
+
+  --glow-cyan:
+    0 0 30px rgba(56, 189, 248, 0.18);
+
+  --glow-violet:
+    0 0 40px rgba(139, 92, 246, 0.18);
+
+  --glow-mint:
+    0 0 30px rgba(45, 212, 191, 0.16);
+
+  // 09. Gradients
+  --gradient-primary:
+    linear-gradient(
+      120deg,
+      #38bdf8 0%,
+      #818cf8 52%,
+      #8b5cf6 100%
+    );
+
+  --gradient-mint:
+    linear-gradient(
+      120deg,
+      #2dd4bf,
+      #38bdf8
+    );
+
+  --gradient-surface:
+    linear-gradient(
+      145deg,
+      rgba(23, 32, 51, 0.9),
+      rgba(6, 8, 16, 0.75)
+    );
+
+  --gradient-ambient:
+    radial-gradient(
+      ellipse at 18% 15%,
+      rgba(56, 189, 248, 0.10),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 82% 85%,
+      rgba(139, 92, 246, 0.12),
+      transparent 48%
+    ),
+    #060810;
+
+  // 10. Motion
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-normal: 320ms;
+  --duration-slow: 600ms;
+  --duration-cinematic: 1000ms;
+
+  --ease-standard:
+    cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ease-out:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ease-cinematic:
+    cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ease-spring:
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // 11. Layers
+  --z-background: 0;
+  --z-graphics: 1;
+  --z-content: 10;
+  --z-hud: 30;
+  --z-navigation: 40;
+  --z-overlay: 100;
+  --z-modal: 200;
+
+  // 12. Presentation geometry
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --slide-padding: 48px;
+
+  // 13. Reveal.js integration
+  --r-background-color: var(--void);
+  --r-main-color: var(--text-primary);
+  --r-heading-color: var(--text-primary);
+  --r-link-color: var(--cyan);
+  --r-selection-background-color: var(--violet);
+  --r-selection-color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-cinematic: 0ms;
+  }
+}

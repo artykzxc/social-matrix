@@ -1,0 +1,295 @@
+
+// ============================================================================
+// SOCIAL MATRIX — COMPONENT LIBRARY
+// ============================================================================
+
+// System HUD
+
+.engine-header,
+.engine-footer {
+  position: fixed;
+  left: 28px;
+  right: 28px;
+  z-index: var(--z-hud);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-family: var(--font-mono);
+  font-size: var(--font-micro);
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+
+  pointer-events: none;
+}
+
+.engine-header {
+  top: 22px;
+}
+
+.engine-footer {
+  bottom: 20px;
+}
+
+.engine-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--text-primary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: var(--radius-full);
+  background: var(--mint);
+  box-shadow: var(--glow-mint);
+}
+
+// Labels
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: var(--font-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-ultra);
+}
+
+.tech-stack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.tech-stack span,
+.tech-chip {
+  padding: 9px 16px;
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+
+  background: var(--glass-medium);
+  color: var(--text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tracking-wide);
+}
+
+// Scientific panels
+
+.science-panel {
+  position: relative;
+  overflow: hidden;
+
+  padding: var(--space-8);
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+
+  background: var(--gradient-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.science-panel--accent {
+  border-color: var(--border-accent);
+}
+
+.science-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    transparent
+  );
+
+  opacity: 0.35;
+}
+
+.panel-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-caption);
+  letter-spacing: var(--tracking-wide);
+}
+
+// Graphics viewport
+
+.graphics-panel {
+  position: relative;
+
+  width: 100%;
+  height: 440px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+
+  background: rgba(6, 8, 16, 0.6);
+  box-shadow: var(--shadow-lg);
+}
+
+.graphics-panel canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.scene-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: var(--space-8);
+
+  color: var(--text-muted);
+  font-size: var(--font-body-sm);
+  text-align: center;
+}
+
+.graphics-panel[data-state="ready"] .scene-fallback {
+  display: none;
+}
+
+.graphics-panel[data-state="error"] .scene-fallback::after {
+  content: "Графический режим недоступен";
+  display: block;
+  color: var(--text-muted);
+}
+
+// Interactive buttons
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 22px;
+  gap: var(--space-2);
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  background: var(--glass-medium);
+  color: var(--text-primary);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+
+  cursor: pointer;
+
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+@media (hover: hover) {
+  .ui-button:hover {
+    background: var(--surface-raised);
+    border-color: var(--border-accent);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+  }
+}
+
+.ui-button:active {
+  transform: scale(0.98);
+}
+
+.ui-button--primary {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--void);
+}
+
+.ui-button--primary:hover {
+  background: #7dd3fc;
+  color: var(--void);
+}
+
+.ui-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+// Data visualization
+
+.metric-value {
+  font-size: 64px;
+  font-weight: var(--weight-black);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+  color: var(--cyan);
+}
+
+.metric-label {
+  font-size: var(--font-caption);
+  color: var(--text-muted);
+}
+
+.data-track {
+  height: 6px;
+  overflow: hidden;
+
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+}
+
+.data-track__fill {
+  width: var(--value, 0%);
+  height: 100%;
+
+  border-radius: inherit;
+  background: var(--gradient-primary);
+
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+// Academic content
+
+.definition {
+  padding-left: var(--space-6);
+  border-left: 3px solid var(--cyan);
+
+  color: var(--text-secondary);
+  font-size: var(--font-body-lg);
+  line-height: 1.6;
+}
+
+.source-note {
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+  line-height: 1.5;
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

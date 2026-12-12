@@ -1,0 +1,52 @@
+
+// ============================================================================
+// RESPONSIVE SYSTEM
+// ============================================================================
+
+@media (max-width: 900px) {
+  .engine-header,
+  .engine-footer {
+    left: 18px;
+    right: 18px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .engine-header,
+  .engine-footer {
+    left: 12px;
+    right: 12px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .engine-header {
+    top: max(14px, env(safe-area-inset-top));
+  }
+
+  .engine-footer {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .engine-version {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 450px) {
+  .engine-header {
+    top: 8px;
+  }
+
+  .engine-footer {
+    bottom: 8px;
+  }
+}
