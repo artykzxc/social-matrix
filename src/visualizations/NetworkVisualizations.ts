@@ -1,6 +1,7 @@
 
 import * as d3 from 'd3';
 import { GroupLaboratory } from './GroupLaboratory';
+import { NetworkAnalytics } from './NetworkAnalytics';
 
 interface Node {
   id: string;
@@ -19,6 +20,9 @@ const COLORS = [
 
 export class NetworkVisualizations {
 
+  private readonly networkAnalytics = new NetworkAnalytics();
+
+
   private readonly groupLaboratory = new GroupLaboratory();
 
   private controller = new AbortController();
@@ -32,6 +36,7 @@ export class NetworkVisualizations {
   initialize(): void {
 
     this.groupLaboratory.initialize();
+    this.networkAnalytics.initialize();
 
     this.mountWeakTies();
     this.mountCentrality();
@@ -491,6 +496,7 @@ export class NetworkVisualizations {
   destroy(): void {
 
     this.groupLaboratory.destroy();
+    this.networkAnalytics.destroy();
 
     this.stopTimer();
 

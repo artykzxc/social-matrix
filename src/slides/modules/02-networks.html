@@ -159,60 +159,147 @@
 
 <section data-title="Центральность и влияние">
 
-  <div class="slide-shell">
+  <div class="slide-shell analytics-shell">
 
     <div class="chapter-label" data-animate="fade">
-      10 / NETWORK CENTRALITY
+      10 / NETWORK ANALYTICS PRO
     </div>
 
     <h2 class="scientific-title" data-animate="reveal">
       Центральность <span>и влияние</span>
     </h2>
 
-    <div class="layout-lab">
+    <div class="analytics-toolbar">
 
-      <div class="lab-viewport" data-animate="scale">
+      <div class="analytics-button-group">
 
-        <div id="centrality-graph"
-             class="d3-graph d3-graph--large"
-             role="group"
-             aria-label="Интерактивный граф центральности">
+        <button type="button"
+                data-analytics-metric="degree">
+          Степень
+        </button>
+
+        <button type="button"
+                data-analytics-metric="betweenness">
+          Посредничество
+        </button>
+
+        <button type="button"
+                data-analytics-metric="closeness">
+          Близость
+        </button>
+
+      </div>
+
+      <div class="analytics-button-group">
+
+        <button type="button"
+                data-analytics-mode="inspect">
+          Анализ
+        </button>
+
+        <button type="button"
+                data-analytics-mode="path">
+          Путь
+        </button>
+
+        <button type="button"
+                data-analytics-mode="edit">
+          Связи
+        </button>
+
+        <button type="button"
+                id="analytics-reset">
+          Сброс
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="analytics-layout">
+
+      <div class="analytics-stage">
+
+        <div class="analytics-stage-header">
+
+          <span id="analytics-metric-name">
+            Степенная центральность
+          </span>
+
+          <span>● LIVE ANALYSIS</span>
+
+        </div>
+
+        <div id="analytics-graph"
+             class="analytics-graph">
+        </div>
+
+        <div class="analytics-summary">
+
+          <div>
+            <strong>8</strong>
+            <span>Участники</span>
+          </div>
+
+          <div>
+            <strong id="analytics-edge-count">11</strong>
+            <span>Связи</span>
+          </div>
+
+          <div>
+            <strong id="analytics-density">39.3%</strong>
+            <span>Плотность</span>
+          </div>
+
         </div>
 
       </div>
 
-      <aside class="lab-sidebar" data-stagger>
+      <aside class="analytics-sidebar">
 
-        <div class="metric-card">
+        <div class="analytics-inspector">
 
-          <span class="metric-card__value"
-                id="centrality-degree">5</span>
+          <div class="analytics-kicker">
+            NODE INSPECTOR
+          </div>
 
-          <span class="metric-card__label">
-            Прямых связей
-          </span>
+          <h3 id="analytics-selected">
+            Участник A
+          </h3>
+
+          <div class="analytics-metric-grid">
+
+            <div>
+              <strong id="analytics-degree">0</strong>
+              <span>Степень</span>
+            </div>
+
+            <div>
+              <strong id="analytics-betweenness">0</strong>
+              <span>Посредничество</span>
+            </div>
+
+            <div>
+              <strong id="analytics-closeness">0</strong>
+              <span>Близость</span>
+            </div>
+
+            <div>
+              <strong id="analytics-connections">0</strong>
+              <span>Прямые связи</span>
+            </div>
+
+          </div>
 
         </div>
 
-        <div class="metric-card">
+        <div class="analytics-ranking-panel">
 
-          <span class="metric-card__value"
-                id="centrality-normalized">0.71</span>
+          <div class="analytics-kicker">
+            CENTRALITY RANKING
+          </div>
 
-          <span class="metric-card__label">
-            Нормированная степень
-          </span>
-
-        </div>
-
-        <div class="scientific-card network-compact-card">
-
-          <h3 id="centrality-name">Участник A</h3>
-
-          <p>
-            Выберите любой узел,
-            чтобы изучить его связи.
-          </p>
+          <div id="analytics-ranking"></div>
 
         </div>
 
@@ -220,9 +307,19 @@
 
     </div>
 
-    <p class="scientific-note" data-animate="fade">
-      Степенная центральность измеряет количество
-      прямых связей. Она не равнозначна реальному влиянию.
+    <div class="analytics-insight">
+
+      <span>MODEL INSIGHT</span>
+
+      <p id="analytics-insight"
+         aria-live="polite"></p>
+
+    </div>
+
+    <p class="scientific-note analytics-note">
+      Условная неориентированная сеть.
+      Центральность характеризует положение в графе,
+      но не равнозначна реальному социальному влиянию.
     </p>
 
   </div>
