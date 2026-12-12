@@ -4,22 +4,38 @@ import 'reveal.js/reveal.css';
 
 import './styles/main.scss';
 
-import { PresentationEngine } from './core/PresentationEngine';
+import {
+  PresentationEngine,
+} from './core/PresentationEngine';
+
+import {
+  OrientationController,
+} from './components/OrientationController';
 
 const engine = new PresentationEngine();
 
-engine.initialize().catch((error) => {
-  console.error('[SOCIAL MATRIX] Initialization failed:', error);
+const orientation = new OrientationController();
 
-  const status = document.getElementById('engine-status');
+orientation.initialize();
+
+engine.initialize().catch((error) => {
+  console.error(
+    '[SOCIAL MATRIX] Initialization failed:',
+    error,
+  );
+
+  const status = document.getElementById(
+    'engine-status',
+  );
 
   if (status) {
-    status.textContent = 'ENGINE INITIALIZATION FAILED';
+    status.textContent = 'ENGINE FAILED';
   }
 });
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
+    orientation.destroy();
     engine.destroy();
   });
 }

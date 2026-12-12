@@ -234,3 +234,75 @@
     transition: none;
   }
 }
+
+// ============================================================================
+// ADAPTIVE HUD
+// ============================================================================
+
+@media (max-width: 360px) {
+  .presentation-hud {
+    width: calc(100vw - 12px);
+  }
+
+  .hud-button {
+    width: 36px;
+    height: 44px;
+  }
+
+  .hud-slide-select {
+    min-width: 60px;
+    max-width: 76px;
+  }
+
+  .hud-quality-select {
+    max-width: 58px;
+  }
+
+  .hud-group--center {
+    gap: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 450px) {
+  .presentation-hud {
+    left: auto;
+    right: max(8px, env(safe-area-inset-right));
+
+    bottom: max(8px, env(safe-area-inset-bottom));
+
+    width: auto;
+
+    transform: none;
+    border-radius: 10px;
+  }
+
+  .hud-toolbar {
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .hud-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hud-slide-select,
+  .hud-quality-select {
+    min-height: 38px;
+  }
+
+  .hud-hidden .presentation-hud {
+    transform: translateY(10px);
+  }
+
+  .engine-footer {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .hud-button:not(:disabled):active {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--cyan);
+  }
+}
