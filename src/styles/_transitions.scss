@@ -1,29 +1,84 @@
 
 // ============================================================================
-// CINEMATIC TRANSITIONS
+// SOCIAL MATRIX
+// CINEMATIC TRANSITION SYSTEM
 // ============================================================================
 
-.transition-overlay {
+.transition-overlay.cinematic-transition {
+
+  --transition-color: #38bdf8;
+
   position: fixed;
+
   inset: 0;
 
-  z-index: 20;
+  width: 100%;
 
-  opacity: 0;
+  height: 100%;
+
+  z-index: 1000;
+
+  overflow: hidden;
+
   pointer-events: none;
 
-  background:
-    linear-gradient(
-      110deg,
-      transparent 10%,
-      rgba(56, 189, 248, 0.12) 40%,
-      rgba(139, 92, 246, 0.14) 60%,
-      transparent 90%
-    );
+  opacity: 0;
+
+  background: transparent;
+
+  isolation: isolate;
+}
+
+.cinematic-transition-beam {
+
+  position: absolute;
+
+  inset: -20% -10%;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background: linear-gradient(
+
+    110deg,
+
+    transparent 15%,
+
+    color-mix(
+      in srgb,
+      var(--transition-color) 5%,
+      transparent
+    ) 32%,
+
+    color-mix(
+      in srgb,
+      var(--transition-color) 35%,
+      transparent
+    ) 47%,
+
+    color-mix(
+      in srgb,
+      var(--transition-color) 85%,
+      transparent
+    ) 50%,
+
+    color-mix(
+      in srgb,
+      var(--transition-color) 20%,
+      transparent
+    ) 53%,
+
+    transparent 75%
+  );
+
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .transition-overlay {
-    display: none;
+
+  .cinematic-transition {
+
+    display: none !important;
   }
 }

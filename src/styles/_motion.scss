@@ -1,0 +1,145 @@
+
+// ============================================================================
+// SOCIAL MATRIX
+// CINEMATIC MICROINTERACTIONS
+// ============================================================================
+
+.reveal .scientific-slide {
+
+  --motion-accent: var(--accent, #38bdf8);
+
+  --motion-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// Scientific cards
+
+.reveal .scientific-slide .scientific-card {
+
+  transition:
+
+    border-color 350ms var(--motion-ease),
+
+    box-shadow 350ms var(--motion-ease),
+
+    background-color 350ms var(--motion-ease);
+}
+
+.reveal .scientific-slide .scientific-card:hover {
+
+  border-color: color-mix(
+
+    in srgb,
+
+    var(--motion-accent) 45%,
+
+    transparent
+  );
+
+  box-shadow:
+
+    0 12px 36px rgba(0, 0, 0, 0.18),
+
+    0 0 24px color-mix(
+
+      in srgb,
+
+      var(--motion-accent) 7%,
+
+      transparent
+    );
+}
+
+// Scientific tags
+
+.reveal .scientific-tag {
+
+  transition:
+
+    background-color 250ms ease,
+
+    border-color 250ms ease,
+
+    box-shadow 250ms ease;
+}
+
+.reveal .scientific-tag:hover {
+
+  box-shadow: 0 0 16px color-mix(
+
+    in srgb,
+
+    var(--motion-accent) 14%,
+
+    transparent
+  );
+}
+
+// Interactive buttons
+
+.reveal .scientific-slide button {
+
+  transition:
+
+    background-color 200ms ease,
+
+    border-color 200ms ease,
+
+    box-shadow 200ms ease;
+}
+
+.reveal .scientific-slide button:hover:not(:disabled) {
+
+  box-shadow: 0 0 18px color-mix(
+
+    in srgb,
+
+    var(--motion-accent) 15%,
+
+    transparent
+  );
+}
+
+.reveal .scientific-slide button:focus-visible {
+
+  outline: 2px solid var(--motion-accent);
+
+  outline-offset: 4px;
+}
+
+// Visualization frames
+
+.reveal .scientific-visual,
+
+.reveal .lab-viewport {
+
+  transition:
+
+    border-color 400ms var(--motion-ease),
+
+    box-shadow 400ms var(--motion-ease);
+}
+
+.reveal .scientific-visual:hover,
+
+.reveal .lab-viewport:hover {
+
+  border-color: color-mix(
+
+    in srgb,
+
+    var(--motion-accent) 35%,
+
+    transparent
+  );
+}
+
+// Reduced motion
+
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal .scientific-slide * {
+
+    transition-duration: 0.01ms !important;
+  }
+}

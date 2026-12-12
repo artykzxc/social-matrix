@@ -1,6 +1,11 @@
 
 import { gsap } from 'gsap';
 
+import {
+  MotionDirector,
+  type MotionDirection,
+} from './director/MotionDirector';
+
 export type MotionProfile = 'cinematic';
 
 type AnimationPreset =
@@ -10,78 +15,120 @@ type AnimationPreset =
   | 'scale'
   | 'blur'
   | 'fade'
-  | 'reveal';
+  | 'reveal'
+  | 'assemble'
+  | 'activate'
+  | 'cinematic';
+
+interface MotionTarget {
+  element: HTMLElement;
+  preset: AnimationPreset;
+  delay: number;
+  duration: number;
+}
+
+const VISUAL_SELECTOR = [
+  '.graphics-panel',
+  '.scientific-visual',
+  '.lab-viewport',
+  '.visual-frame',
+  '.finale-stage',
+].join(',');
+
+const CARD_SELECTOR = [
+  '.scientific-card',
+  '.metric-card',
+  '.concept-callout',
+  '.organization-insight',
+  '.academic-credit',
+  '.comparison-card',
+].join(',');
+
+const TITLE_SELECTOR = [
+  '.matrix-title',
+  '.scientific-title',
+  '.finale-title',
+].join(',');
 
 export class GSAPEngine {
+
   private context: gsap.Context | null = null;
 
   private timeline: gsap.core.Timeline | null = null;
 
-  private readonly motionQuery = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  );
-
-  private readonly presets: Record<
-    AnimationPreset,
-    gsap.TweenVars
-  > = {
-    rise: {
-      opacity: 0,
-      y: 36,
-      scale: 0.98,
-    },
-
-    left: {
-      opacity: 0,
-      x: -48,
-    },
-
-    right: {
-      opacity: 0,
-      x: 48,
-    },
-
-    scale: {
-      opacity: 0,
-      scale: 0.88,
-    },
-
-    blur: {
-      opacity: 0,
-      y: 16,
-      filter: 'blur(8px)',
-    },
-
-    fade: {
-      opacity: 0,
-    },
-
-    reveal: {
-      opacity: 0,
-      clipPath: 'inset(0 100% 0 0)',
-    },
-  };
+  private readonly motionQuery =
+    window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    );
 
   setProfile(_profile: MotionProfile): void {
-    // Cinematic mode is permanent.
+    // Permanent cinematic profile.
   }
 
-  private getPreset(
-    element: HTMLElement,
-  ): gsap.TweenVars {
-    const name = element.dataset.animate;
+  // ==========================================================================
+  // MOTION PRESETS
+  // ==========================================================================
 
-    if (
-      name &&
-      Object.prototype.hasOwnProperty.call(
-        this.presets,
-        name,
-      )
-    ) {
-      return this.presets[name as AnimationPreset];
-    }
+  private getPresets(
+    direction: MotionDirection,
+  ): Record<AnimationPreset, gsap.TweenVars> {
 
-    return this.presets.rise;
+    return {
+
+      rise: {
+        opacity: 0,
+        y: direction.distance,
+        scale: direction.scale,
+      },
+
+      left: {
+        opacity: 0,
+        x: -direction.distance * 1.3,
+      },
+
+      right: {
+        opacity: 0,
+        x: direction.distance * 1.3,
+      },
+
+      scale: {
+        opacity: 0,
+        scale: 0.9,
+      },
+
+      blur: {
+        opacity: 0,
+        y: 12,
+        filter: 'blur(7px)',
+      },
+
+      fade: {
+        opacity: 0,
+      },
+
+      reveal: {
+        opacity: 0,
+        clipPath: 'inset(0 100% 0 0)',
+      },
+
+      assemble: {
+        opacity: 0,
+        y: 24,
+        scale: 0.96,
+      },
+
+      activate: {
+        opacity: 0,
+        scale: 0.98,
+        y: 10,
+      },
+
+      cinematic: {
+        opacity: 0,
+        scale: 0.94,
+        filter: 'blur(4px)',
+      },
+    };
   }
 
   private readNumber(
@@ -90,83 +137,281 @@ export class GSAPEngine {
     min: number,
     max: number,
   ): number {
+
     if (!value?.trim()) return fallback;
 
-    const parsed = Number(value);
+    const number = Number(value);
 
-    if (!Number.isFinite(parsed)) {
+    if (!Number.isFinite(number)) {
       return fallback;
     }
 
-    return Math.min(
-      max,
-      Math.max(min, parsed),
+    return Math.max(
+      min,
+      Math.min(max, number),
     );
   }
 
+  // ==========================================================================
+  // AUTOMATIC CHOREOGRAPHY
+  // ==========================================================================
+
+  private resolvePreset(
+    element: HTMLElement,
+    direction: MotionDirection,
+  ): AnimationPreset {
+
+    const explicit = element.dataset.animate;
+
+    const presets = this.getPresets(direction);
+
+    if (
+      explicit &&
+      Object.prototype.hasOwnProperty.call(
+        presets,
+        explicit,
+      )
+    ) {
+      return explicit as AnimationPreset;
+    }
+
+    if (element.matches(TITLE_SELECTOR)) {
+
+      return direction.name === 'GENESIS'
+        ? 'reveal'
+        : 'rise';
+    }
+
+    if (element.matches(VISUAL_SELECTOR)) {
+
+      return direction.name === 'LABORATORY'
+        ? 'activate'
+        : 'cinematic';
+    }
+
+    if (element.matches(CARD_SELECTOR)) {
+
+      return direction.name === 'STRUCTURE'
+        ? 'assemble'
+        : 'rise';
+    }
+
+    return 'fade';
+  }
+
+  private collectTargets(
+    slide: HTMLElement,
+    direction: MotionDirection,
+  ): MotionTarget[] {
+
+    const selector = [
+      '[data-animate]',
+      TITLE_SELECTOR,
+      VISUAL_SELECTOR,
+      CARD_SELECTOR,
+      '.chapter-label',
+      '.scientific-lead',
+      '.scientific-divider',
+    ].join(',');
+
+    const elements = Array.from(
+      slide.querySelectorAll<HTMLElement>(
+        selector,
+      ),
+    );
+
+    const candidates = elements.filter(element => {
+
+      if (
+        element.closest(
+          '[data-motion-ignore]',
+        )
+      ) {
+        return false;
+      }
+
+      return !element.parentElement?.closest(
+        '[data-animate], ' + VISUAL_SELECTOR,
+      );
+    });
+
+    const targets: MotionTarget[] = [];
+
+    candidates.forEach((element, index) => {
+
+      const visual =
+        element.matches(VISUAL_SELECTOR);
+
+      const title =
+        element.matches(TITLE_SELECTOR);
+
+      const chapter =
+        element.matches('.chapter-label');
+
+      let defaultDelay = Math.min(
+        index * direction.stagger,
+        0.95,
+      );
+
+      if (chapter) {
+        defaultDelay = 0;
+      }
+
+      if (title) {
+        defaultDelay = 0.08;
+      }
+
+      if (visual) {
+        defaultDelay = direction.visualDelay;
+      }
+
+      targets.push({
+
+        element,
+
+        preset: this.resolvePreset(
+          element,
+          direction,
+        ),
+
+        delay: this.readNumber(
+          element.dataset.delay,
+          defaultDelay,
+          0,
+          5,
+        ),
+
+        duration: this.readNumber(
+          element.dataset.duration,
+          direction.duration,
+          0.1,
+          3,
+        ),
+      });
+    });
+
+    const existing = new Set(
+      targets.map(target => target.element),
+    );
+
+    // Cascade groups
+
+    slide.querySelectorAll<HTMLElement>(
+      '[data-stagger]',
+    ).forEach(group => {
+
+      if (
+        group.closest('[data-motion-ignore]')
+      ) return;
+
+      const start = this.readNumber(
+        group.dataset.delay,
+        0.25,
+        0,
+        5,
+      );
+
+      Array.from(group.children).forEach(
+        (child, index) => {
+
+          if (!(child instanceof HTMLElement)) {
+            return;
+          }
+
+          if (
+            existing.has(child) ||
+            child.hasAttribute('data-animate') ||
+            child.closest('[data-motion-ignore]') ||
+            targets.some(target =>
+              target.element.contains(child),
+            )
+          ) return;
+
+          targets.push({
+
+            element: child,
+
+            preset: 'rise',
+
+            delay:
+              start +
+              index * direction.stagger,
+
+            duration:
+              direction.duration * 0.85,
+          });
+
+          existing.add(child);
+        },
+      );
+    });
+
+    return targets;
+  }
+
+  // ==========================================================================
+  // TIMELINE ENGINE
+  // ==========================================================================
+
   play(slide: HTMLElement): void {
+
     this.stop();
 
     if (this.motionQuery.matches) return;
 
-    const elements = Array.from(
-      slide.querySelectorAll<HTMLElement>(
-        '[data-animate]',
-      ),
-    );
+    const direction =
+      MotionDirector.resolve(slide);
 
-    const groups = Array.from(
-      slide.querySelectorAll<HTMLElement>(
-        '[data-stagger]',
-      ),
-    );
+    const presets =
+      this.getPresets(direction);
 
-    if (!elements.length && !groups.length) {
-      return;
-    }
+    const targets =
+      this.collectTargets(slide, direction);
 
-    const duration = 1.1;
-
-    const stagger = 0.16;
+    if (!targets.length) return;
 
     this.context = gsap.context(() => {
+
       const timeline = gsap.timeline({
+
         defaults: {
-          duration,
-          ease: 'power3.out',
+
+          duration: direction.duration,
+
+          ease: direction.ease,
+
+          overwrite: 'auto',
         },
       });
 
       this.timeline = timeline;
 
-      elements.forEach((element, index) => {
-        const delay = this.readNumber(
-          element.dataset.delay,
-          index * stagger,
-          0,
-          5,
-        );
+      for (const target of targets) {
 
-        const customDuration = this.readNumber(
-          element.dataset.duration,
-          duration,
-          0.1,
-          3,
-        );
-
-        const from = this.getPreset(element);
-
-        const to: gsap.TweenVars = {
-          opacity: 1,
-          duration: customDuration,
-          clearProps: 'transform,opacity,filter,clipPath',
+        const from = {
+          ...presets[target.preset],
         };
 
-        if ('x' in from) to.x = 0;
+        const to: gsap.TweenVars = {
 
-        if ('y' in from) to.y = 0;
+          opacity: 1,
 
-        if ('scale' in from) to.scale = 1;
+          duration: target.duration,
+
+          ease: direction.ease,
+        };
+
+        if ('x' in from) {
+          to.x = 0;
+        }
+
+        if ('y' in from) {
+          to.y = 0;
+        }
+
+        if ('scale' in from) {
+          to.scale = 1;
+        }
 
         if ('filter' in from) {
           to.filter = 'blur(0px)';
@@ -177,66 +422,60 @@ export class GSAPEngine {
         }
 
         timeline.fromTo(
-          element,
-          { ...from },
+
+          target.element,
+
+          from,
+
           to,
-          delay,
-        );
-      });
 
-      groups.forEach((group) => {
-        const children = Array.from(
-          group.children,
-        ).filter(
-          (child): child is HTMLElement =>
-            child instanceof HTMLElement &&
-            !child.hasAttribute('data-animate'),
+          target.delay,
         );
+      }
 
-        if (!children.length) return;
+      // Restore original inline styles after
+      // the entire entrance sequence finishes.
 
-        timeline.fromTo(
-          children,
-          {
-            opacity: 0,
-            y: 20,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            duration,
-            stagger,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          },
-          this.readNumber(
-            group.dataset.delay,
-            0.2,
-            0,
-            5,
-          ),
-        );
-      });
+      timeline.eventCallback(
+        'onComplete',
+        () => {
+
+          if (this.timeline === timeline) {
+            this.stop();
+          }
+        },
+      );
+
     }, slide);
   }
 
+  // ==========================================================================
+  // LIFECYCLE
+  // ==========================================================================
+
   pause(): void {
+
     this.timeline?.pause();
   }
 
   resume(): void {
+
     this.timeline?.resume();
   }
 
   stop(): void {
-    this.context?.revert();
+
+    const context = this.context;
 
     this.context = null;
 
     this.timeline = null;
+
+    context?.revert();
   }
 
   destroy(): void {
+
     this.stop();
   }
 }
