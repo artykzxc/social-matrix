@@ -3,11 +3,40 @@ import * as THREE from 'three';
 
 import type { ThreeComposition } from './types';
 
+import { createParticleGlow }
+  from '../shaders/ParticleGlow';
+
+import { createAtmosphere }
+  from '../shaders/Atmosphere';
+
+import { createEnergyCore }
+  from '../shaders/EnergyCore';
+
+// ============================================================================
+// SOCIAL MATRIX
+// CONVERGENCE SCENE — GLSL EDITION
+// ============================================================================
+
 export function createConvergenceScene(
   particleCount: number,
 ): ThreeComposition {
 
   const group = new THREE.Group();
+
+  // ==========================================================================
+  // PROCEDURAL ATMOSPHERE
+  // ==========================================================================
+
+  const atmosphere = createAtmosphere(
+    '#8b5cf6',
+    '#2dd4bf',
+  );
+
+  group.add(atmosphere);
+
+  // ==========================================================================
+  // PARTICLE SYSTEM
+  // ==========================================================================
 
   const count = particleCount * 4;
 
@@ -42,9 +71,15 @@ export function createConvergenceScene(
     const color = palette[particle.arm];
 
     colors[i * 3] = color.r;
+
     colors[i * 3 + 1] = color.g;
+
     colors[i * 3 + 2] = color.b;
   });
+
+  // ==========================================================================
+  // PARTICLE GEOMETRY
+  // ==========================================================================
 
   const geometry = new THREE.BufferGeometry();
 
@@ -65,16 +100,25 @@ export function createConvergenceScene(
 
   geometry.setAttribute(
     'color',
-    new THREE.BufferAttribute(colors, 3),
+    new THREE.BufferAttribute(
+      colors,
+      3,
+    ),
   );
 
-  const material = new THREE.PointsMaterial({
-    size: 0.045,
-    vertexColors: true,
-    transparent: true,
+  // ==========================================================================
+  // GLSL PARTICLE MATERIAL
+  // ==========================================================================
+
+  const material = createParticleGlow({
+
+    size: 7,
+
     opacity: 0.85,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
+
+    intensity: 1.4,
+
+    vertexColors: true,
   });
 
   const stream = new THREE.Points(
@@ -86,55 +130,30 @@ export function createConvergenceScene(
 
   group.add(stream);
 
-  // CENTRAL CORE
+  // ==========================================================================
+  // GLSL ENERGY CORE
+  // ==========================================================================
 
-  const core = new THREE.Group();
-
-  for (let i = 0; i < 5; i++) {
-
-    const shell = new THREE.Mesh(
-
-      new THREE.SphereGeometry(
-        0.15 + i * 0.11,
-        24,
-        24,
-      ),
-
-      new THREE.MeshBasicMaterial({
-        color: i === 0
-          ? '#f8fafc'
-          : palette[i % 3],
-
-        transparent: true,
-
-        opacity: i === 0
-          ? 0.8
-          : 0.07,
-
-        depthWrite: false,
-
-        blending: THREE.AdditiveBlending,
-      }),
-    );
-
-    core.add(shell);
-  }
+  const core = createEnergyCore();
 
   group.add(core);
+
+  // ==========================================================================
+  // PARTICLE MOTION
+  // ==========================================================================
 
   const updateParticles = (
     delta: number,
     elapsed: number,
-  ) => {
+  ): void => {
 
     particles.forEach((particle, i) => {
 
-      particle.progress =
-        (
-          particle.progress -
-          delta * particle.speed +
-          1
-        ) % 1;
+      particle.progress = (
+        particle.progress -
+        delta * particle.speed +
+        1
+      ) % 1;
 
       const t = particle.progress;
 
@@ -146,27 +165,40 @@ export function createConvergenceScene(
         t * Math.PI * 3.5 +
         elapsed * 0.12;
 
-      positionAttribute.setXYZ(
-
-        i,
-
+      const x =
         Math.cos(angle) *
-          (radius + particle.offset),
+        (radius + particle.offset);
 
+      const y =
         Math.sin(angle) *
-          radius * 0.65,
+        radius * 0.65;
 
+      const z =
         particle.height * radius +
-          Math.sin(t * Math.PI * 2) * 0.3,
+        Math.sin(t * Math.PI * 2) * 0.3;
+
+      positionAttribute.setXYZ(
+        i,
+        x,
+        y,
+        z,
       );
     });
 
     positionAttribute.needsUpdate = true;
   };
 
+  // ==========================================================================
+  // INITIAL STATE
+  // ==========================================================================
+
   updateParticles(0, 0);
 
   group.rotation.x = 0.25;
+
+  // ==========================================================================
+  // SCENE ANIMATION
+  // ==========================================================================
 
   return {
 
@@ -174,14 +206,28 @@ export function createConvergenceScene(
 
     update(delta, elapsed) {
 
-      updateParticles(delta, elapsed);
+      updateParticles(
+        delta,
+        elapsed,
+      );
+
+      // Energy core pulsation
 
       const scale =
         1 + Math.sin(elapsed * 1.5) * 0.12;
 
       core.scale.setScalar(scale);
 
-      group.rotation.z += delta * 0.025;
+      // Atmospheric movement
+
+      atmosphere.rotation.z =
+        Math.sin(elapsed * 0.08) * 0.1;
+
+      // Cinematic rotation
+
+      group.rotation.z +=
+        delta * 0.025;
     },
   };
 }
+

@@ -1,3 +1,5 @@
+import { createParticleGlow }
+  from '../shaders/ParticleGlow';
 
 import * as THREE from 'three';
 
@@ -105,14 +107,16 @@ export function createNetworkScene(
     new THREE.Float32BufferAttribute(colors, 3),
   );
 
-  const nodeMaterial = new THREE.PointsMaterial({
-    size: 0.065,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.95,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
+  const nodeMaterial = createParticleGlow({
+
+  size: 10,
+
+  opacity: 0.95,
+
+  intensity: 1.25,
+
+  vertexColors: true,
+});
 
   group.add(
     new THREE.Points(
@@ -248,15 +252,18 @@ export function createNetworkScene(
     pulseAttribute,
   );
 
-  const pulseMaterial =
-    new THREE.PointsMaterial({
-      color: '#fef3c7',
-      size: 0.085,
-      transparent: true,
-      opacity: 0.95,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
+  const pulseMaterial = createParticleGlow({
+
+  size: 15,
+
+  opacity: 1,
+
+  intensity: 1.8,
+
+  color: '#fef3c7',
+
+  vertexColors: false,
+});
 
   const pulsePoints = new THREE.Points(
     pulseGeometry,

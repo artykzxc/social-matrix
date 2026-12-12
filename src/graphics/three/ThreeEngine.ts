@@ -34,6 +34,8 @@ export class ThreeEngine implements GraphicsScene {
 
   private elapsed = 0;
 
+  private shaderMaterials: THREE.ShaderMaterial[] = [];
+
   constructor(
 
     private readonly quality: QualitySettings,
@@ -114,6 +116,36 @@ export class ThreeEngine implements GraphicsScene {
       this.composition.group,
     );
 
+this.shaderMaterials = [];
+
+this.scene.traverse(object => {
+
+  if (
+    object instanceof THREE.Mesh ||
+    object instanceof THREE.Points ||
+    object instanceof THREE.LineSegments
+  ) {
+
+    const materials = Array.isArray(object.material)
+      ? object.material
+      : [object.material];
+
+    materials.forEach(material => {
+
+      if (material instanceof THREE.ShaderMaterial) {
+
+        this.shaderMaterials.push(material);
+
+        if (material.uniforms.uPixelRatio) {
+
+          material.uniforms.uPixelRatio.value =
+            this.quality.pixelRatio;
+        }
+      }
+    });
+  }
+});
+
     this.elapsed = 0;
 
     this.render();
@@ -176,6 +208,15 @@ export class ThreeEngine implements GraphicsScene {
       this.lastFrame = time;
 
       this.elapsed += delta;
+      
+      for (const material of this.shaderMaterials) {
+
+  if (material.uniforms.uTime) {
+
+    material.uniforms.uTime.value =
+      this.elapsed;
+  }
+}
 
       this.composition?.update(
         delta,
@@ -251,6 +292,8 @@ export class ThreeEngine implements GraphicsScene {
   }
 
   destroy(): void {
+    
+    this.shaderMaterials = [];
 
     this.stop();
 

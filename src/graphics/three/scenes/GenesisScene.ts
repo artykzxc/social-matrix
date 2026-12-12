@@ -1,4 +1,8 @@
+import { createParticleGlow }
+  from '../shaders/ParticleGlow';
 
+import { createAtmosphere }
+  from '../shaders/Atmosphere';
 import * as THREE from 'three';
 
 import type { ThreeComposition } from './types';
@@ -8,6 +12,13 @@ export function createGenesisScene(
 ): ThreeComposition {
 
   const group = new THREE.Group();
+  
+  const atmosphere = createAtmosphere(
+  '#38bdf8',
+  '#8b5cf6',
+);
+
+group.add(atmosphere);
 
   const count = particleCount * 5;
 
@@ -56,14 +67,16 @@ export function createGenesisScene(
     new THREE.BufferAttribute(colors, 3),
   );
 
-  const material = new THREE.PointsMaterial({
-    size: 0.025,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.65,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
+  const material = createParticleGlow({
+
+  size: 5,
+
+  opacity: 0.75,
+
+  intensity: 1.3,
+
+  vertexColors: true,
+});
 
   const stars = new THREE.Points(
     geometry,
@@ -122,8 +135,8 @@ export function createGenesisScene(
 
       rings.rotation.z += delta * 0.035;
 
-      material.opacity =
-        0.55 + Math.sin(elapsed * 0.7) * 0.12;
+      material.uniforms.uOpacity.value =
+        0.65 + Math.sin(elapsed * 0.7) * 0.12;
     },
   };
 }
