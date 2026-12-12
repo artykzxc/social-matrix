@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060810">
+  <meta name="description" content="SOCIAL MATRIX — интерактивное исследование архитектуры общества">
+  <title>SOCIAL MATRIX — Архитектура общества</title>
+</head>
+<body>
+
+  <div class="ambient-background" aria-hidden="true"></div>
+
+  <header class="engine-header">
+    <div class="engine-brand">
+      <span class="status-dot"></span>
+      SOCIAL MATRIX
+    </div>
+    <span class="engine-version">ENGINE X / V2.0</span>
+  </header>
+
+  <main class="reveal">
+    <div class="slides">
+
+      <!-- 01 / GSAP -->
+      <section data-scene="intro">
+        <div class="intro-content">
+          <div class="eyebrow" data-animate>
+            INTERACTIVE SOCIOLOGY / 2026
+          </div>
+
+          <h1 class="hero-title" data-animate>
+            SOCIAL<br>
+            <span>MATRIX</span>
+          </h1>
+
+          <p class="hero-subtitle" data-animate>
+            Архитектура общества
+          </p>
+
+          <p class="hero-description" data-animate>
+            Социальные группы, социальные сети
+            и формальные организации.
+          </p>
+
+          <div class="tech-stack" data-animate>
+            <span>GSAP</span>
+            <span>PIXI.JS</span>
+            <span>THREE.JS</span>
+            <span>REVEAL.JS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / PixiJS -->
+      <section data-scene="pixi">
+        <div class="scene-heading">
+          <span class="eyebrow">02 / GRAPHICS LAB</span>
+          <h2>Социальные связи</h2>
+          <p>PixiJS — динамическая двухмерная сеть</p>
+        </div>
+
+        <div class="graphics-panel" id="pixi-container">
+          <span class="scene-fallback">
+            Двухмерная визуализация социальных связей
+          </span>
+        </div>
+      </section>
+
+      <!-- 03 / Three.js -->
+      <section data-scene="three">
+        <div class="scene-heading">
+          <span class="eyebrow">03 / SPATIAL LAB</span>
+          <h2>Пространство общества</h2>
+          <p>Three.js — трёхмерная модель сети</p>
+        </div>
+
+        <div class="graphics-panel" id="three-container">
+          <span class="scene-fallback">
+            Трёхмерная визуализация социальных связей
+          </span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="engine-footer">
+    <span id="engine-status" role="status">INITIALIZING ENGINE</span>
+    <span id="slide-counter">01 / 03</span>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "social-matrix",
+  "version": "0.1.0",
+  "description": "SOCIAL MATRIX - Interactive educational presentation powered by Presentation Engine X",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "pixi.js": "^8.23.0",
+    "reveal.js": "^6.0.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "sass": "^1.109.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
