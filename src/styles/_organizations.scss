@@ -1,0 +1,184 @@
+
+// ============================================================================
+// SOCIAL MATRIX
+// MODULE 03 — FORMAL ORGANIZATIONS
+// ============================================================================
+
+.reveal section[data-module="organizations"] {
+  --organization-accent: #2dd4bf;
+
+  .chapter-label {
+    color: var(--organization-accent);
+  }
+
+  .scientific-title span,
+  .scientific-card h3 {
+    color: var(--organization-accent);
+  }
+
+  .scientific-card {
+    padding: 20px 24px;
+    gap: 10px;
+  }
+
+  .scientific-card h3 {
+    font-size: 25px;
+    margin: 0;
+  }
+
+  .scientific-card p {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .slide-shell {
+    gap: 18px;
+  }
+
+  .layout-split {
+    min-height: 0;
+    gap: 36px;
+  }
+
+  .scientific-visual {
+    min-height: 0;
+
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(45, 212, 191, 0.08),
+        transparent 75%
+      ),
+      var(--surface-deep);
+  }
+}
+
+.organization-visual-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.organization-graph {
+  width: 100%;
+  height: 360px;
+}
+
+.organization-graph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.organization-graph text {
+  font-family: var(--font-body);
+  fill: var(--text-primary);
+}
+
+.organization-insight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 16px 20px;
+
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  border-left: 3px solid var(--mint);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(45, 212, 191, 0.07),
+    rgba(17, 24, 39, 0.35)
+  );
+
+  text-align: left;
+}
+
+.organization-insight span,
+.organization-label {
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.reveal .organization-insight p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.organization-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.organization-tab {
+  padding: 12px 24px;
+
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+
+  background: var(--surface-deep);
+  color: var(--text-secondary);
+
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.organization-tab:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.organization-tab[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: rgba(45, 212, 191, 0.6);
+  background: rgba(45, 212, 191, 0.09);
+
+  box-shadow:
+    0 0 24px rgba(45, 212, 191, 0.08);
+}
+
+.organization-viewport {
+  min-height: 380px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(45, 212, 191, 0.06),
+      transparent 80%
+    ),
+    var(--surface-deep);
+}
+
+.organization-viewport .organization-graph {
+  height: 380px;
+}
+
+.organization-lab-shell .layout-lab {
+  grid-template-columns: 1fr 340px;
+}
+
+.organization-lab-shell .lab-sidebar {
+  gap: 12px;
+}
+
+.university-graph {
+  height: 400px;
+}

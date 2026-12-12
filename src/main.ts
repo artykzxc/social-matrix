@@ -16,6 +16,9 @@ import { SlideRegistry }
 import { NetworkVisualizations }
   from './visualizations/NetworkVisualizations';
 
+import { OrganizationVisualizations }
+  from './visualizations/OrganizationVisualizations';
+
 const registry = new SlideRegistry();
 
 const slides = document.querySelector<HTMLElement>(
@@ -36,11 +39,16 @@ const orientation = new OrientationController();
 
 const networks = new NetworkVisualizations();
 
+const organizations = new OrganizationVisualizations();
+
 orientation.initialize();
 
 networks.initialize();
 
+organizations.initialize();
+
 engine.initialize().catch((error) => {
+
   console.error(
     '[SOCIAL MATRIX] Initialization failed:',
     error,
@@ -56,9 +64,15 @@ engine.initialize().catch((error) => {
 });
 
 if (import.meta.hot) {
+
   import.meta.hot.dispose(() => {
+
+    organizations.destroy();
+
     networks.destroy();
+
     orientation.destroy();
+
     engine.destroy();
   });
 }
