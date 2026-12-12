@@ -96,3 +96,79 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+// ============================================================================
+// COMPONENT MOTION
+// ============================================================================
+
+@keyframes shimmer-line {
+  from {
+    transform: translateX(-150%);
+  }
+
+  to {
+    transform: translateX(150%);
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes scan-line {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.motion-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.motion-shimmer::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.035) 50%,
+    transparent 70%
+  );
+
+  animation: shimmer-line 8s linear infinite;
+}
+
+.motion-pulse {
+  animation: node-pulse 4s ease-in-out infinite;
+}
+
+.reveal section:not(.present) .motion-pulse,
+.reveal section:not(.present) .motion-shimmer::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-pulse,
+  .motion-shimmer::after {
+    animation: none !important;
+  }
+}

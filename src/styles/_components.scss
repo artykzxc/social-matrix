@@ -293,3 +293,494 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+// ============================================================================
+// PREMIUM SCIENTIFIC COMPONENTS
+// ============================================================================
+
+// Feature cards
+
+.feature-card {
+  --accent: var(--cyan);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: var(--space-8);
+  gap: var(--space-4);
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+
+  background: var(--gradient-surface);
+  box-shadow: var(--shadow-md);
+
+  text-align: left;
+
+  transition:
+    transform var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal),
+    box-shadow var(--duration-normal);
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 0% 0%,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 65%
+  );
+}
+
+.feature-card > * {
+  position: relative;
+}
+
+.feature-card--violet {
+  --accent: var(--violet);
+}
+
+.feature-card--mint {
+  --accent: var(--mint);
+}
+
+.feature-card--amber {
+  --accent: var(--amber);
+}
+
+@media (hover: hover) {
+  .feature-card:hover {
+    transform: translateY(-5px);
+
+    border-color: color-mix(
+      in srgb,
+      var(--accent) 50%,
+      transparent
+    );
+
+    box-shadow:
+      var(--shadow-lg),
+      0 0 30px color-mix(
+        in srgb,
+        var(--accent) 8%,
+        transparent
+      );
+  }
+}
+
+.feature-card__icon {
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: var(--radius-md);
+
+  color: var(--accent);
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 10%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--accent) 22%,
+    transparent
+  );
+}
+
+.feature-card__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.reveal .feature-card__title {
+  margin: 0;
+
+  font-size: var(--font-heading-sm);
+  font-weight: var(--weight-bold);
+}
+
+.reveal .feature-card__description {
+  margin: 0;
+
+  color: var(--text-muted);
+  font-size: var(--font-body-sm);
+  line-height: 1.6;
+}
+
+
+// Chapter labels
+
+.chapter-label {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--space-3);
+
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: var(--font-caption);
+
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.chapter-label::before {
+  content: "";
+
+  width: 32px;
+  height: 1px;
+
+  background: currentColor;
+}
+
+
+// Concept callout
+
+.concept-callout {
+  --accent: var(--mint);
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  padding: var(--space-6) var(--space-8);
+
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md)
+    var(--radius-md) 0;
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 5%,
+    var(--surface-deep)
+  );
+
+  text-align: left;
+}
+
+.concept-callout__label {
+  color: var(--accent);
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tracking-wide);
+}
+
+.reveal .concept-callout__text {
+  margin: 0;
+
+  color: var(--text-primary);
+  font-size: var(--font-body-md);
+  line-height: 1.6;
+}
+
+
+// Metric cards
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-2);
+  padding: var(--space-6);
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+
+  background: var(--glass-light);
+
+  text-align: left;
+}
+
+.metric-card__value {
+  color: var(--cyan);
+
+  font-size: 56px;
+  font-weight: var(--weight-black);
+
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+.metric-card__label {
+  color: var(--text-secondary);
+  font-size: var(--font-body-sm);
+}
+
+.metric-card__caption {
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+}
+
+
+// Comparison cards
+
+.comparison-card {
+  --accent: var(--cyan);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-5);
+  padding: var(--space-8);
+
+  border: 1px solid var(--border-default);
+  border-top: 3px solid var(--accent);
+
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface);
+
+  text-align: left;
+}
+
+.comparison-card--violet {
+  --accent: var(--violet);
+}
+
+.comparison-card--mint {
+  --accent: var(--mint);
+}
+
+.comparison-card__tag {
+  align-self: flex-start;
+
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 12%,
+    transparent
+  );
+
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.reveal .comparison-card h3 {
+  margin: 0;
+  font-size: var(--font-heading-sm);
+}
+
+.reveal .comparison-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-body-sm);
+}
+
+
+// Scientific bullet list
+
+.reveal .science-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-4);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.science-list li {
+  position: relative;
+  padding-left: 24px;
+
+  color: var(--text-secondary);
+  font-size: var(--font-body-md);
+  line-height: 1.5;
+}
+
+.science-list li::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--cyan);
+
+  box-shadow: var(--glow-cyan);
+}
+
+
+// Network legend
+
+.network-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: var(--space-5);
+}
+
+.network-legend__item {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+}
+
+.network-legend__dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: var(--legend-color, var(--cyan));
+
+  box-shadow: 0 0 10px
+    var(--legend-color, var(--cyan));
+}
+
+
+// Visual frame
+
+.visual-frame {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+
+  background: var(--surface-deep);
+  box-shadow: var(--shadow-lg);
+}
+
+.visual-frame__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: var(--space-4) var(--space-5);
+
+  border-bottom: 1px solid var(--border-subtle);
+
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.visual-frame__body {
+  position: relative;
+  min-height: 320px;
+}
+
+.visual-frame__footer {
+  display: flex;
+  justify-content: space-between;
+
+  padding: var(--space-4) var(--space-5);
+
+  border-top: 1px solid var(--border-subtle);
+
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+}
+
+
+// Section divider
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    var(--cyan),
+    var(--border-subtle) 60%,
+    transparent
+  );
+}
+
+
+// Academic quotation
+
+.academic-quote {
+  position: relative;
+
+  padding: var(--space-8) var(--space-10);
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+
+  background: var(--glass-light);
+
+  text-align: left;
+}
+
+.academic-quote::before {
+  content: "“";
+
+  position: absolute;
+  top: -15px;
+  left: 12px;
+
+  color: var(--violet);
+  opacity: 0.18;
+
+  font-size: 110px;
+  line-height: 1;
+}
+
+.reveal .academic-quote p {
+  position: relative;
+  margin: 0;
+
+  color: var(--text-primary);
+  font-size: var(--font-body-lg);
+  line-height: 1.6;
+}
+
+.academic-quote cite {
+  display: block;
+
+  margin-top: var(--space-4);
+
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+  font-style: normal;
+}
+
+
+// Interactive states
+
+[data-interactive] {
+  cursor: pointer;
+}
+
+[data-interactive][aria-pressed="true"] {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+[data-interactive]:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
