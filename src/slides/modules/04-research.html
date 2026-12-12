@@ -289,62 +289,162 @@
 <section data-title="Проверка знаний"
          data-module="research">
 
-  <div class="slide-shell research-shell">
+  <div class="slide-shell kc-shell"
+       id="knowledge-challenge">
 
-    <div class="chapter-label" data-animate="fade">
-      17 / KNOWLEDGE CHALLENGE
+    <div class="chapter-label">
+      17 / KNOWLEDGE CHALLENGE 2.0
     </div>
 
-    <h2 class="scientific-title" data-animate="reveal">
-      Проверьте <span>свои знания</span>
+    <h2 class="scientific-title">
+      Проверь свои <span>знания</span>
     </h2>
 
-    <div class="quiz-panel" data-animate="scale">
+    <!-- SETUP -->
 
-      <div class="quiz-header">
+    <div class="kc-screen" data-kc-screen="setup">
 
-        <span id="quiz-counter">
-          QUESTION 01 / 05
-        </span>
+      <div class="kc-setup-layout">
 
-        <span id="quiz-score">
-          SCORE / 00
-        </span>
+        <div class="kc-setup-main">
+
+          <div class="kc-kicker">SELECT GAME MODE</div>
+
+          <div class="kc-mode-grid">
+
+            <button type="button" data-kc-mode="learning">
+              <span class="kc-mode-symbol">◇</span>
+              <strong>Learning Mode</strong>
+              <span>Обучение без таймера</span>
+            </button>
+
+            <button type="button" data-kc-mode="challenge">
+              <span class="kc-mode-symbol">ϟ</span>
+              <strong>Challenge Mode</strong>
+              <span>Испытание на время</span>
+            </button>
+
+          </div>
+
+          <p id="kc-mode-description" class="kc-description"></p>
+
+          <div class="kc-kicker">DIFFICULTY LEVEL</div>
+
+          <div class="kc-button-group">
+
+            <button type="button" data-kc-difficulty="basic">
+              Базовый
+            </button>
+
+            <button type="button" data-kc-difficulty="advanced">
+              Продвинутый
+            </button>
+
+            <button type="button" data-kc-difficulty="expert">
+              Эксперт
+            </button>
+
+            <button type="button" data-kc-difficulty="mixed">
+              Смешанный
+            </button>
+
+          </div>
+
+          <div class="kc-kicker">QUESTION COUNT</div>
+
+          <div class="kc-button-group">
+
+            <button type="button" data-kc-count="5">5</button>
+            <button type="button" data-kc-count="10">10</button>
+            <button type="button" data-kc-count="15">15</button>
+            <button type="button" data-kc-count="30">Все</button>
+
+          </div>
+
+          <p id="kc-available" class="kc-description"></p>
+
+          <button id="kc-start"
+                  class="kc-primary"
+                  type="button">
+            Начать викторину →
+          </button>
+
+        </div>
+
+        <aside class="kc-setup-side">
+
+          <div class="kc-orb" aria-hidden="true">
+            <div class="kc-orb-ring"></div>
+            <div class="kc-orb-ring"></div>
+            <div class="kc-orb-ring"></div>
+            <strong>30</strong>
+          </div>
+
+          <div class="kc-kicker">QUESTION DATABASE</div>
+
+          <div class="kc-bank-topics">
+
+            <div><span>Социальные группы</span><strong>10</strong></div>
+            <div><span>Социальные сети</span><strong>10</strong></div>
+            <div><span>Организации</span><strong>10</strong></div>
+
+          </div>
+
+          <div class="kc-best">
+            <span>PERSONAL BEST</span>
+            <strong id="kc-setup-best">0 XP</strong>
+          </div>
+
+        </aside>
 
       </div>
 
-      <div class="quiz-progress">
+    </div>
+
+    <!-- GAME -->
+
+    <div class="kc-screen" data-kc-screen="game" hidden>
+
+      <div class="kc-game-hud">
+
+        <span id="quiz-counter">QUESTION 01 / 10</span>
+        <strong id="quiz-score">0 XP</strong>
+        <span>Верно: <b id="kc-correct-count">0/0</b></span>
+        <strong id="kc-time">00:00</strong>
+
+      </div>
+
+      <div class="kc-progress">
         <div id="quiz-progress-fill"></div>
       </div>
 
-      <div id="quiz-content">
-
-        <h3 id="quiz-question">
-          Загрузка вопроса...
-        </h3>
-
-        <div id="quiz-options"
-             class="quiz-options">
-        </div>
-
-        <div id="quiz-feedback"
-             class="quiz-feedback"
-             aria-live="polite">
-        </div>
-
+      <div class="kc-timer">
+        <div id="kc-timer-fill"></div>
       </div>
 
-      <div class="quiz-footer">
+      <div class="kc-question-meta">
+        <span id="kc-topic"></span>
+        <span id="kc-difficulty-label"></span>
+      </div>
 
-        <button id="quiz-restart"
-                class="ui-button"
-                type="button">
-          Начать заново
+      <h3 id="quiz-question"></h3>
+
+      <div id="quiz-options"></div>
+
+      <div class="kc-feedback">
+        <span>EXPLANATION</span>
+        <p id="quiz-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="kc-footer">
+
+        <button id="quiz-restart" type="button">
+          В меню
         </button>
 
         <button id="quiz-next"
-                class="ui-button research-primary"
                 type="button"
+                class="kc-primary"
                 disabled>
           Следующий вопрос →
         </button>
@@ -352,6 +452,134 @@
       </div>
 
     </div>
+
+    <!-- RESULTS -->
+
+    <div class="kc-screen" data-kc-screen="results" hidden>
+
+      <div class="kc-results-layout">
+
+        <div class="kc-result-card kc-result-hero">
+
+          <div id="kc-result-ring">
+            <strong id="kc-result-percent">0%</strong>
+          </div>
+
+          <div class="kc-kicker">CHALLENGE COMPLETE</div>
+
+          <p id="kc-result-message"></p>
+
+          <div class="kc-result-stats">
+
+            <div>
+              <strong id="kc-result-correct">0/0</strong>
+              <span>Верно</span>
+            </div>
+
+            <div>
+              <strong id="kc-result-points">0 XP</strong>
+              <span>Очки</span>
+            </div>
+
+            <div>
+              <strong id="kc-result-time">00:00</strong>
+              <span>Время</span>
+            </div>
+
+            <div>
+              <strong id="kc-result-streak">0</strong>
+              <span>Лучшая серия</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="kc-result-card kc-result-analysis">
+
+          <div class="kc-kicker">KNOWLEDGE ANALYTICS</div>
+
+          <div id="kc-result-topics"></div>
+
+          <div class="kc-best">
+            <span>PERSONAL BEST</span>
+            <strong id="kc-result-best">0 XP</strong>
+          </div>
+
+          <div class="kc-kicker">ACHIEVEMENTS</div>
+
+          <div id="kc-achievements"></div>
+
+        </div>
+
+      </div>
+
+      <div class="kc-footer">
+
+        <button id="kc-menu" type="button">
+          Настройки
+        </button>
+
+        <button id="kc-review" type="button">
+          Разбор ошибок
+        </button>
+
+        <button id="kc-retry"
+                type="button"
+                class="kc-primary">
+          Пройти ещё раз →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- REVIEW -->
+
+    <div class="kc-screen" data-kc-screen="review" hidden>
+
+      <div class="kc-kicker" id="kc-review-counter"></div>
+
+      <h3 id="kc-review-question"></h3>
+
+      <div class="kc-review-card kc-review-wrong">
+        <span>ВАШ ОТВЕТ</span>
+        <strong id="kc-review-selected"></strong>
+      </div>
+
+      <div class="kc-review-card kc-review-correct">
+        <span>ПРАВИЛЬНЫЙ ОТВЕТ</span>
+        <strong id="kc-review-correct"></strong>
+      </div>
+
+      <div class="kc-feedback">
+        <span>EXPLANATION</span>
+        <p id="kc-review-explanation"></p>
+      </div>
+
+      <div class="kc-footer">
+
+        <button id="kc-review-back" type="button">
+          К результатам
+        </button>
+
+        <button id="kc-review-prev" type="button">
+          ← Назад
+        </button>
+
+        <button id="kc-review-next"
+                class="kc-primary"
+                type="button">
+          Далее →
+        </button>
+
+      </div>
+
+    </div>
+
+    <p class="scientific-note kc-note">
+      Учебная самопроверка по материалам SOCIAL MATRIX.
+    </p>
 
   </div>
 
