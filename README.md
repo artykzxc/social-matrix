@@ -24,6 +24,13 @@
 
 Powered by Presentation Engine X
 
+
+[![Deployment](https://github.com/artykzxc/social-matrix/actions/workflows/deploy.yml/badge.svg)](https://github.com/artykzxc/social-matrix/actions/workflows/deploy.yml)
+
+### [Launch SOCIAL MATRIX](https://artykzxc.github.io/social-matrix/)
+
+[Live Presentation](https://artykzxc.github.io/social-matrix/) · [Source Code](https://github.com/artykzxc/social-matrix)
+
 </div>
 
 ## Overview
@@ -310,6 +317,7 @@ displays, projectors, and academic presentations.
 Clone the repository and enter its directory.
 
 ```bash
+git clone https://github.com/artykzxc/social-matrix.git
 cd social-matrix
 npm ci
 ```
