@@ -1,3 +1,4 @@
+import { OrganizationExplorer } from './OrganizationExplorer';
 
 import * as d3 from 'd3';
 import { gsap } from 'gsap';
@@ -184,6 +185,9 @@ const MODELS: Record<ModelType, OrgModel> = {
 
 export class OrganizationVisualizations {
 
+  private readonly explorer = new OrganizationExplorer();
+
+
   private controller: AbortController | null = null;
 
   private timeline: gsap.core.Timeline | null = null;
@@ -200,6 +204,8 @@ export class OrganizationVisualizations {
     this.mountHierarchy();
 
     this.mountUniversity();
+
+    this.explorer.initialize();
 
     this.mountModelSwitcher();
   }
@@ -355,40 +361,10 @@ export class OrganizationVisualizations {
 
   private renderModel(
     type: ModelType,
-    animate: boolean,
+    _animate: boolean,
   ): void {
 
-    const container = document.getElementById(
-      'organization-model',
-    );
-
-    if (!container) return;
-
-    const model = MODELS[type];
-
-    this.drawStructure(
-      container,
-      model.nodes,
-      model.edges,
-      animate,
-    );
-
-    this.setText('org-model-name', model.name);
-
-    this.setText(
-      'org-model-description',
-      model.description,
-    );
-
-    this.setText(
-      'org-model-advantage',
-      model.advantage,
-    );
-
-    this.setText(
-      'org-model-limitation',
-      model.limitation,
-    );
+    this.explorer.load(MODELS[type]);
 
     document.querySelectorAll<HTMLButtonElement>(
       '[data-org-model]',
@@ -517,19 +493,10 @@ export class OrganizationVisualizations {
       .text('SOCIAL SYSTEM');
   }
 
-  private setText(
-    id: string,
-    value: string,
-  ): void {
-
-    const element = document.getElementById(id);
-
-    if (element) {
-      element.textContent = value;
-    }
-  }
-
   destroy(): void {
+
+    this.explorer.destroy();
+
 
     this.controller?.abort();
 

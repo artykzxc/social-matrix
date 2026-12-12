@@ -85,17 +85,17 @@
 <section data-title="Модели организаций"
          data-module="organizations">
 
-  <div class="slide-shell organization-lab-shell">
+  <div class="slide-shell org-explorer-shell">
 
     <div class="chapter-label" data-animate="fade">
-      14 / ORGANIZATIONAL MODELS
+      14 / ORGANIZATION EXPLORER PRO
     </div>
 
     <h2 class="scientific-title" data-animate="reveal">
-      Модели <span>организаций</span>
+      Архитектура <span>управления</span>
     </h2>
 
-    <div class="organization-switcher" data-stagger>
+    <div class="organization-switcher">
 
       <button type="button"
               class="organization-tab"
@@ -120,64 +120,158 @@
 
     </div>
 
-    <div class="layout-lab">
+    <div class="org-explorer-layout">
 
-      <div class="lab-viewport organization-viewport"
-           data-animate="scale">
+      <div class="org-explorer-stage">
 
-        <div id="organization-model"
-             class="organization-graph"
-             role="img"
-             aria-label="Выбранная организационная структура">
+        <header class="org-explorer-header">
+
+          <span>ORGANIZATIONAL NETWORK</span>
+
+          <span id="org-explorer-status">READY</span>
+
+        </header>
+
+        <div id="org-explorer-graph"></div>
+
+        <div class="org-explorer-route">
+
+          <span>COMMUNICATION ROUTE</span>
+
+          <p id="org-explorer-route"></p>
+
+        </div>
+
+        <div class="org-explorer-theory">
+
+          <p id="org-explorer-description"></p>
+
+          <div>
+            <span>Преимущество</span>
+            <p id="org-explorer-advantage"></p>
+          </div>
+
+          <div>
+            <span>Ограничение</span>
+            <p id="org-explorer-limitation"></p>
+          </div>
+
         </div>
 
       </div>
 
-      <aside class="lab-sidebar" data-stagger>
+      <aside class="org-explorer-sidebar">
 
-        <article class="scientific-card">
+        <div class="org-explorer-metrics">
 
-          <span class="organization-label">
-            STRUCTURE TYPE
+          <div>
+            <strong id="org-explorer-nodes">7</strong>
+            <span>Узлы</span>
+          </div>
+
+          <div>
+            <strong id="org-explorer-edges">6</strong>
+            <span>Связи</span>
+          </div>
+
+          <div>
+            <strong id="org-explorer-density">—</strong>
+            <span>Плотность</span>
+          </div>
+
+          <div>
+            <strong id="org-explorer-centralization">—</strong>
+            <span>Централизация</span>
+          </div>
+
+          <div>
+            <strong id="org-explorer-average">—</strong>
+            <span>Средний путь</span>
+          </div>
+
+          <div>
+            <strong id="org-explorer-hops">—</strong>
+            <span>Шаги маршрута</span>
+          </div>
+
+        </div>
+
+        <div class="org-explorer-control">
+
+          <label for="org-explorer-source">
+            Отправитель
+          </label>
+
+          <select id="org-explorer-source"></select>
+
+        </div>
+
+        <div class="org-explorer-control">
+
+          <label for="org-explorer-target">
+            Получатель
+          </label>
+
+          <select id="org-explorer-target"></select>
+
+        </div>
+
+        <button type="button"
+                id="org-explorer-send">
+          Передать сообщение
+        </button>
+
+        <div class="org-explorer-actions">
+
+          <button type="button"
+                  id="org-explorer-add">
+            + Связь
+          </button>
+
+          <button type="button"
+                  id="org-explorer-remove">
+            − Связь
+          </button>
+
+          <button type="button"
+                  id="org-explorer-reset">
+            Сброс
+          </button>
+
+        </div>
+
+        <div class="org-explorer-details">
+
+          <span>
+            Компоненты:
+            <strong id="org-explorer-components">1</strong>
           </span>
 
-          <h3 id="org-model-name">
-            Иерархическая
-          </h3>
-
-          <p id="org-model-description">
-            Полномочия распределены по уровням управления.
-          </p>
-
-        </article>
-
-        <article class="scientific-card">
-
-          <span class="organization-label">
-            ADVANTAGE
+          <span>
+            Диаметр:
+            <strong id="org-explorer-diameter">—</strong>
           </span>
 
-          <p id="org-model-advantage">
-            Чёткое распределение ответственности.
-          </p>
-
-        </article>
-
-        <article class="scientific-card">
-
-          <span class="organization-label">
-            LIMITATION
-          </span>
-
-          <p id="org-model-limitation">
-            Возможны задержки при принятии решений.
-          </p>
-
-        </article>
+        </div>
 
       </aside>
 
     </div>
+
+    <div class="org-explorer-insight">
+
+      <span>MODEL INSIGHT</span>
+
+      <p id="org-explorer-insight"
+         aria-live="polite"></p>
+
+    </div>
+
+    <p class="scientific-note org-explorer-note">
+      Условные неориентированные графы коммуникации.
+      Средний путь рассчитан по достижимым парам.
+      Метрики не измеряют реальную эффективность организации.
+    </p>
 
   </div>
 
