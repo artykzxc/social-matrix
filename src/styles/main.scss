@@ -1,36 +1,36 @@
 
 // ============================================================================
 // SOCIAL MATRIX
-// PRESENTATION ENGINE X v2.0
-// MAIN STYLE ENTRY
+// PRESENTATION ENGINE X
+// DESIGN SYSTEM 3.0
 // ============================================================================
 
+// Core foundation
 @use "tokens";
 @use "base";
 @use "layout";
 @use "components";
+
+// Motion and presentation
 @use "animations";
 @use "responsive";
-
 @use "transitions";
+
+// Scientific modules
 @use "scientific";
-
 @use "organizations";
-
 @use "research";
-
 @use "academic";
-
 @use "motion";
 
+// Interactive laboratories
 @use "group-lab";
-
 @use "network-analytics";
-
 @use "information-diffusion";
-
 @use "organization-explorer";
-
 @use "sandbox";
-
 @use "knowledge-challenge";
+
+// Premium visual foundation
+@use "premium-design";
+

@@ -1,0 +1,537 @@
+
+/* ==========================================================================
+   SOCIAL MATRIX
+   DESIGN SYSTEM 3.0 — PREMIUM FOUNDATION
+   ========================================================================== */
+
+:root {
+  --premium-void: #05070e;
+  --premium-surface: #0d1423;
+  --premium-elevated: #1c2840;
+
+  --premium-text: #f1f5f9;
+  --premium-secondary: #d4deed;
+  --premium-muted: #a3b1c6;
+
+  --premium-border: rgba(148, 163, 184, 0.20);
+  --premium-highlight: rgba(255, 255, 255, 0.055);
+
+  --premium-radius: 22px;
+
+  --premium-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  --premium-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-primary: var(--premium-text);
+  --text-secondary: var(--premium-secondary);
+  --text-muted: var(--premium-muted);
+
+  --gradient-surface:
+    linear-gradient(
+      145deg,
+      #172135 0%,
+      #101827 48%,
+      #0b1020 100%
+    );
+}
+
+/* ==========================================================================
+   01. THEMATIC IDENTITY
+   ========================================================================== */
+
+.reveal .scientific-slide {
+  --premium-accent: #38bdf8;
+  --premium-rgb: 56, 189, 248;
+
+  --premium-tint:
+    rgba(var(--premium-rgb), 0.075);
+
+  --premium-accent-border:
+    rgba(var(--premium-rgb), 0.24);
+
+  --premium-glow:
+    0 0 32px rgba(var(--premium-rgb), 0.09);
+
+  --premium-panel:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(var(--premium-rgb), 0.075),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #151e30,
+      #0b1120
+    );
+}
+
+.reveal .scientific-slide[data-module="groups"] {
+  --premium-accent: #38bdf8;
+  --premium-rgb: 56, 189, 248;
+}
+
+.reveal .scientific-slide[data-module="networks"] {
+  --premium-accent: #a78bfa;
+  --premium-rgb: 167, 139, 250;
+}
+
+.reveal .scientific-slide[data-module="organizations"] {
+  --premium-accent: #2dd4bf;
+  --premium-rgb: 45, 212, 191;
+}
+
+.reveal .scientific-slide[data-module="research"] {
+  --premium-accent: #fbbf24;
+  --premium-rgb: 251, 191, 36;
+}
+
+/* ==========================================================================
+   02. GLOBAL VISUAL FOUNDATION
+   ========================================================================== */
+
+html,
+body {
+  background: var(--premium-void);
+}
+
+body {
+  color-scheme: dark;
+}
+
+.reveal {
+  color: var(--premium-text);
+}
+
+.reveal .scientific-slide {
+  --accent: var(--premium-accent);
+}
+
+.reveal .scientific-slide ::selection {
+  background: var(--premium-accent);
+  color: var(--premium-void);
+}
+
+/* ==========================================================================
+   03. AMBIENT FOUNDATION
+   ========================================================================== */
+
+.ambient-background {
+  background:
+    radial-gradient(
+      ellipse at 12% 8%,
+      rgba(56, 189, 248, 0.075),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 88% 82%,
+      rgba(139, 92, 246, 0.10),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      #0c1220,
+      #05070e 78%
+    );
+}
+
+.ambient-background::after {
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black 15%,
+      transparent 85%
+    );
+}
+
+.ambient-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+}
+
+/* ==========================================================================
+   04. CHAPTER IDENTITY
+   ========================================================================== */
+
+.reveal .scientific-slide .chapter-label {
+  color: var(--premium-accent);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+.reveal .scientific-slide .chapter-label::before {
+  width: 30px;
+  height: 2px;
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--premium-accent),
+      transparent
+    );
+
+  box-shadow: var(--premium-glow);
+}
+
+.reveal .scientific-title {
+  color: var(--premium-text);
+  text-wrap: balance;
+}
+
+.reveal .scientific-title span {
+  color: var(--premium-accent);
+}
+
+.reveal .scientific-lead {
+  color: var(--premium-secondary);
+}
+
+.reveal .scientific-note {
+  color: var(--premium-muted);
+}
+
+/* ==========================================================================
+   05. PREMIUM SURFACES
+   ========================================================================== */
+
+.reveal .scientific-slide :is(
+  .scientific-card,
+  .comparison-card,
+  .science-panel,
+  .feature-card,
+  .metric-card,
+  .academic-quote
+) {
+  background: var(--premium-panel);
+
+  border-color: var(--premium-border);
+
+  box-shadow:
+    var(--premium-shadow),
+    var(--premium-glow);
+}
+
+.reveal .scientific-slide :is(
+  .scientific-card,
+  .comparison-card,
+  .feature-card
+) {
+  transition:
+    border-color 240ms var(--premium-ease),
+    box-shadow 240ms var(--premium-ease),
+    background-color 240ms var(--premium-ease);
+}
+
+.reveal .scientific-slide .comparison-card {
+  border-top-color: var(--accent, var(--premium-accent));
+}
+
+.reveal .scientific-slide .scientific-card h3 {
+  color: var(--premium-accent);
+}
+
+.reveal .scientific-slide .scientific-card p {
+  color: var(--premium-secondary);
+}
+
+/* ==========================================================================
+   06. SCIENTIFIC CALLOUTS
+   ========================================================================== */
+
+.reveal .scientific-slide .concept-callout {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(var(--premium-rgb), 0.09),
+      rgba(var(--premium-rgb), 0.025)
+    ),
+    #0b1120;
+
+  border-left-color: var(--premium-accent);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.reveal .scientific-slide .concept-callout__label {
+  color: var(--premium-accent);
+}
+
+.reveal .scientific-slide .concept-callout__text {
+  color: var(--premium-text);
+}
+
+/* ==========================================================================
+   07. DATA VISUALIZATION FRAMES
+   ========================================================================== */
+
+.reveal .scientific-slide :is(
+  .visual-frame,
+  .scientific-visual,
+  .lab-viewport
+) {
+  border-color: var(--premium-accent-border);
+
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.26),
+    var(--premium-glow);
+}
+
+.reveal .scientific-slide .visual-frame__header {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--premium-rgb), 0.065),
+      transparent
+    );
+
+  border-bottom-color: var(--premium-border);
+  color: var(--premium-muted);
+}
+
+.reveal .scientific-slide .visual-frame__footer {
+  border-top-color: var(--premium-border);
+  color: var(--premium-muted);
+}
+
+/* Preserve cinematic hero and finale graphics. */
+
+.reveal .scientific-slide
+.graphics-panel:not(.matrix-hero-visual) {
+  border-color: var(--premium-accent-border);
+}
+
+/* ==========================================================================
+   08. METRIC SYSTEM
+   ========================================================================== */
+
+.reveal .scientific-slide :is(
+  .metric-value,
+  .metric-card__value,
+  .scientific-number
+) {
+  color: var(--premium-accent);
+  font-variant-numeric: tabular-nums;
+
+  text-shadow:
+    0 0 22px rgba(var(--premium-rgb), 0.15);
+}
+
+.reveal .scientific-slide .metric-card__label {
+  color: var(--premium-secondary);
+}
+
+.reveal .scientific-slide .metric-card__caption {
+  color: var(--premium-muted);
+}
+
+.reveal .scientific-slide .data-track {
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.reveal .scientific-slide .data-track__fill {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--premium-rgb), 0.55),
+      var(--premium-accent)
+    );
+
+  box-shadow:
+    0 0 14px rgba(var(--premium-rgb), 0.20);
+}
+
+/* ==========================================================================
+   09. TAGS AND LABELS
+   ========================================================================== */
+
+.reveal .scientific-slide .scientific-tag {
+  color: var(--premium-accent);
+
+  background:
+    rgba(var(--premium-rgb), 0.07);
+
+  border-color:
+    rgba(var(--premium-rgb), 0.22);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.reveal .scientific-slide .science-list li::before {
+  background: var(--premium-accent);
+
+  box-shadow:
+    0 0 12px rgba(var(--premium-rgb), 0.30);
+}
+
+.reveal .scientific-slide .scientific-divider {
+  background:
+    linear-gradient(
+      90deg,
+      var(--premium-accent),
+      rgba(var(--premium-rgb), 0.12),
+      transparent
+    );
+}
+
+/* ==========================================================================
+   10. INTERACTIVE FOUNDATION
+   ========================================================================== */
+
+.reveal .scientific-slide .ui-button {
+  border-color: var(--premium-border);
+
+  background:
+    linear-gradient(
+      145deg,
+      #1b2639,
+      #111827
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  color: var(--premium-text);
+}
+
+.reveal .scientific-slide .ui-button--primary {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        var(--premium-accent) 75%,
+        white
+      ),
+      var(--premium-accent)
+    );
+
+  border-color: var(--premium-accent);
+  color: #07101a;
+  font-weight: 700;
+}
+
+.reveal .scientific-slide
+:is(button, input, select, a):focus-visible {
+  outline-color: var(--premium-accent);
+}
+
+.reveal .scientific-slide input[type="range"] {
+  accent-color: var(--premium-accent);
+}
+
+.reveal .scientific-slide
+.ui-button[aria-pressed="true"] {
+  border-color: var(--premium-accent);
+
+  box-shadow:
+    0 0 16px rgba(var(--premium-rgb), 0.10);
+}
+
+@media (hover: hover) {
+  .reveal .scientific-slide :is(
+    .scientific-card,
+    .comparison-card,
+    .feature-card
+  ):hover {
+    border-color:
+      rgba(var(--premium-rgb), 0.42);
+
+    box-shadow:
+      var(--premium-shadow),
+      0 0 36px rgba(var(--premium-rgb), 0.11);
+  }
+
+  .reveal .scientific-slide
+  .ui-button:not(:disabled):hover {
+    border-color: var(--premium-accent);
+    box-shadow: var(--premium-glow);
+  }
+
+  .reveal .scientific-slide
+  .ui-button--primary:not(:disabled):hover {
+    background:
+      color-mix(
+        in srgb,
+        var(--premium-accent) 82%,
+        white
+      );
+
+    color: #07101a;
+  }
+}
+
+/* ==========================================================================
+   11. ENGINE HUD
+   ========================================================================== */
+
+.engine-header,
+.engine-footer {
+  color: #8291a9;
+  font-variant-numeric: tabular-nums;
+}
+
+.engine-brand {
+  color: #dbeafe;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+}
+
+.engine-brand .status-dot {
+  background: #5eead4;
+
+  box-shadow:
+    0 0 8px rgba(94, 234, 212, 0.65),
+    0 0 20px rgba(94, 234, 212, 0.18);
+}
+
+.engine-version {
+  color: #94a3b8;
+}
+
+#slide-counter {
+  color: #cbd5e1;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+}
+
+/* ==========================================================================
+   12. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .scientific-slide :is(
+    .scientific-card,
+    .comparison-card,
+    .feature-card,
+    .ui-button,
+    .data-track__fill
+  ) {
+    transition: none;
+  }
+}
