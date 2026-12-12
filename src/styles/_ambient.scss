@@ -1,0 +1,105 @@
+
+/* ==========================================================================
+   SOCIAL MATRIX
+   CINEMATIC AMBIENT ENVIRONMENT
+   ========================================================================== */
+
+.ambient-background {
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #0b101c 0%,
+      #05070e 78%
+    );
+}
+
+.ambient-background .ambient-canvas {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  opacity: 1;
+}
+
+.ambient-background::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      transparent 30%,
+      rgba(0, 0, 0, 0.15) 65%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+.ambient-background::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black 10%,
+      transparent 85%
+    );
+}
+
+/* Static environment for reduced-motion preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background,
+  .ambient-background::before,
+  .ambient-background::after,
+  .ambient-background .ambient-canvas {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Preserve readable printed slides. */
+
+@media print {
+  .ambient-background {
+    display: none !important;
+  }
+}

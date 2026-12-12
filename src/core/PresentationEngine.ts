@@ -2,20 +2,15 @@
 import Reveal from 'reveal.js';
 
 import { GSAPEngine } from '../animations/GSAPEngine';
-
 import { SceneManager } from './SceneManager';
-
 import { PerformanceManager } from './PerformanceManager';
-
 import { InputManager } from './InputManager';
-
-import {
-  TransitionManager,
-} from '../transitions/TransitionManager';
+import { TransitionManager } from '../transitions/TransitionManager';
+import { AmbientEngine } from '../graphics/ambient/AmbientEngine';
 
 // ============================================================================
 // SOCIAL MATRIX
-// PRESENTATION ENGINE X — CINEMATIC EDITION
+// PRESENTATION ENGINE X — CINEMATIC ENVIRONMENT EDITION
 // ============================================================================
 
 export class PresentationEngine {
@@ -71,6 +66,8 @@ export class PresentationEngine {
 
   private transitions = new TransitionManager();
 
+  private ambient = new AmbientEngine();
+
   private scenes = new SceneManager(
     this.performance,
   );
@@ -103,11 +100,11 @@ export class PresentationEngine {
     await this.deck.initialize();
 
     this.transitions.initialize();
+    this.ambient.initialize();
 
     this.previousIndex = this.deck.getIndices().h;
 
     this.animations.setProfile('cinematic');
-
     this.transitions.setProfile('cinematic');
 
     this.input.initialize();
@@ -134,8 +131,12 @@ export class PresentationEngine {
 
     this.activateCurrentSlide();
 
+    if (!document.hidden && !this.deck.isOverview()) {
+      this.ambient.resume();
+    }
+
     console.info(
-      '[SOCIAL MATRIX] Cinematic Engine Online',
+      '[SOCIAL MATRIX] Cinematic Environment Online',
     );
   }
 
@@ -155,12 +156,18 @@ export class PresentationEngine {
     this.previousIndex = currentIndex;
 
     this.activateCurrentSlide();
+
+    if (this.deck.isOverview() || document.hidden) {
+      this.scenes.pause();
+      this.animations.pause();
+      this.ambient.pause();
+    }
   };
 
   private handleOverviewShown = (): void => {
     this.scenes.pause();
-
     this.animations.pause();
+    this.ambient.pause();
 
     this.transitions.stop();
   };
@@ -168,8 +175,8 @@ export class PresentationEngine {
   private handleOverviewHidden = (): void => {
     if (!document.hidden) {
       this.scenes.resume();
-
       this.animations.resume();
+      this.ambient.resume();
     }
   };
 
@@ -177,6 +184,8 @@ export class PresentationEngine {
     const slide = this.deck.getCurrentSlide();
 
     if (!slide) return;
+
+    this.ambient.setSlide(slide);
 
     this.animations.play(slide);
 
@@ -213,14 +222,14 @@ export class PresentationEngine {
   private handleVisibility = (): void => {
     if (document.hidden) {
       this.scenes.pause();
-
       this.animations.pause();
+      this.ambient.pause();
 
       this.transitions.stop();
     } else if (!this.deck.isOverview()) {
       this.scenes.resume();
-
       this.animations.resume();
+      this.ambient.resume();
     }
   };
 
@@ -250,6 +259,8 @@ export class PresentationEngine {
     this.animations.destroy();
 
     this.transitions.destroy();
+
+    this.ambient.destroy();
 
     this.scenes.destroy();
 
