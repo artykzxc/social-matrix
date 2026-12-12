@@ -331,71 +331,217 @@
 
 <section data-title="Распространение информации">
 
-  <div class="slide-shell">
+  <div class="slide-shell diffusion-pro-shell">
 
     <div class="chapter-label" data-animate="fade">
-      11 / INFORMATION DIFFUSION
+      11 / INFORMATION DIFFUSION LAB
     </div>
 
     <h2 class="scientific-title" data-animate="reveal">
       Распространение <span>информации</span>
     </h2>
 
-    <div class="layout-lab">
+    <div class="diffusion-pro-layout">
 
-      <div class="lab-viewport" data-animate="scale">
+      <div class="diffusion-pro-stage">
 
-        <div id="diffusion-graph"
-             class="d3-graph d3-graph--large"
-             role="img"
-             aria-label="Модель распространения информации">
+        <div class="diffusion-pro-header">
+
+          <span>INFORMATION PROPAGATION</span>
+
+          <span id="diffusion-pro-status">READY</span>
+
+        </div>
+
+        <div id="diffusion-pro-graph"></div>
+
+        <div class="diffusion-pro-legend">
+
+          <span>
+            <i style="--dot: #fbbf24"></i>
+            Источник
+          </span>
+
+          <span>
+            <i style="--dot: #2dd4bf"></i>
+            Новые
+          </span>
+
+          <span>
+            <i style="--dot: #a78bfa"></i>
+            Получили
+          </span>
+
+          <span>
+            <i style="--dot: #334155"></i>
+            Ожидают
+          </span>
+
+        </div>
+
+        <div class="diffusion-pro-chart-panel">
+
+          <div class="diffusion-pro-kicker">
+            COVERAGE OVER TIME
+          </div>
+
+          <div id="diffusion-pro-chart"></div>
+
         </div>
 
       </div>
 
-      <aside class="lab-sidebar" data-stagger>
+      <aside class="diffusion-pro-sidebar">
 
-        <div class="metric-card">
+        <div class="diffusion-pro-metrics">
 
-          <span class="metric-card__value"
-                id="diffusion-reached">1 / 12</span>
+          <div>
+            <strong id="diffusion-pro-reached">1/18</strong>
+            <span>Получили</span>
+          </div>
 
-          <span class="metric-card__label">
-            Получили информацию
+          <div>
+            <strong id="diffusion-pro-coverage">5.6%</strong>
+            <span>Охват</span>
+          </div>
+
+          <div>
+            <strong id="diffusion-pro-round">0/30</strong>
+            <span>Раунд</span>
+          </div>
+
+          <div>
+            <strong id="diffusion-pro-new">+0</strong>
+            <span>Новые</span>
+          </div>
+
+        </div>
+
+        <div class="diffusion-pro-control">
+
+          <label for="diffusion-pro-probability">
+
+            Вероятность передачи
+
+            <output id="diffusion-pro-probability-value">
+              70%
+            </output>
+
+          </label>
+
+          <input type="range"
+                 id="diffusion-pro-probability"
+                 min="0" max="100"
+                 step="5" value="70">
+
+        </div>
+
+        <div class="diffusion-pro-control">
+
+          <label for="diffusion-pro-speed">
+
+            Интервал раунда
+
+            <output id="diffusion-pro-speed-value">
+              0.65 с
+            </output>
+
+          </label>
+
+          <input type="range"
+                 id="diffusion-pro-speed"
+                 min="200" max="1500"
+                 step="50" value="650">
+
+        </div>
+
+        <div class="diffusion-pro-kicker">
+          NETWORK TOPOLOGY
+        </div>
+
+        <div class="diffusion-pro-topologies">
+
+          <button type="button"
+                  data-diffusion-topology="isolated">
+            Изоляция
+          </button>
+
+          <button type="button"
+                  data-diffusion-topology="balanced">
+            Баланс
+          </button>
+
+          <button type="button"
+                  data-diffusion-topology="connected">
+            Интеграция
+          </button>
+
+        </div>
+
+        <div class="diffusion-pro-seed">
+
+          <label for="diffusion-pro-seed">Seed</label>
+
+          <input id="diffusion-pro-seed"
+                 type="number"
+                 min="0"
+                 max="4294967295"
+                 step="1"
+                 value="2026">
+
+          <button type="button"
+                  id="diffusion-pro-new-seed">
+            +1
+          </button>
+
+        </div>
+
+        <div class="diffusion-pro-details">
+
+          <span>
+            Источник:
+            <strong id="diffusion-pro-source">A</strong>
+          </span>
+
+          <span>
+            Достижимо:
+            <strong id="diffusion-pro-reachable">18/18</strong>
           </span>
 
         </div>
 
-        <div class="metric-card">
+        <div class="diffusion-pro-actions">
 
-          <span class="metric-card__value"
-                id="diffusion-round">0</span>
+          <button type="button" id="diffusion-pro-play">
+            Запустить
+          </button>
 
-          <span class="metric-card__label">
-            Шаг распространения
-          </span>
+          <button type="button" id="diffusion-pro-step">
+            Шаг
+          </button>
+
+          <button type="button" id="diffusion-pro-reset">
+            Сброс
+          </button>
 
         </div>
-
-        <button class="ui-button ui-button--primary"
-                id="diffusion-start"
-                type="button">
-          Запустить
-        </button>
-
-        <button class="ui-button"
-                id="diffusion-reset"
-                type="button">
-          Сбросить
-        </button>
 
       </aside>
 
     </div>
 
-    <p class="scientific-note" data-animate="fade">
-      Упрощённая модель: на каждом шаге информация
-      передаётся всем соседям информированных участников.
+    <div class="diffusion-pro-insight">
+
+      <span>MODEL INSIGHT</span>
+
+      <p id="diffusion-pro-insight"
+         aria-live="polite"></p>
+
+    </div>
+
+    <p class="scientific-note diffusion-pro-note">
+      Условная вероятностная модель с повторными попытками
+      передачи. Максимум 30 раундов. Не эмпирический прогноз.
     </p>
 
   </div>
