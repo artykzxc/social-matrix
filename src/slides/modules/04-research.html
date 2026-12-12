@@ -6,31 +6,44 @@
 <section data-title="Лаборатория социальных сетей"
          data-module="research">
 
-  <div class="slide-shell research-shell">
+  <div class="slide-shell sandbox-shell">
 
-    <div class="chapter-label" data-animate="fade">
-      16 / SOCIAL NETWORK SIMULATOR
+    <div class="chapter-label">
+      16 / SOCIAL MATRIX SANDBOX
     </div>
 
-    <h2 class="scientific-title" data-animate="reveal">
-      Лаборатория <span>социальных сетей</span>
+    <h2 class="scientific-title">
+      Лаборатория <span>общества</span>
     </h2>
 
-    <div class="research-layout">
+    <div class="sandbox-toolbar">
 
-      <div class="research-viewport" data-animate="scale">
+      <button type="button" data-sandbox-mode="explore">
+        Исследование
+      </button>
 
-        <div class="research-viewport-header">
+      <button type="button" data-sandbox-mode="edit">
+        Редактор связей
+      </button>
+
+      <button type="button" data-sandbox-mode="simulate">
+        Симуляция
+      </button>
+
+    </div>
+
+    <div class="sandbox-layout">
+
+      <div class="sandbox-stage">
+
+        <header class="sandbox-header">
           <span>LIVE NETWORK MODEL</span>
-          <span class="research-live">● SIMULATION</span>
-        </div>
+          <span id="sandbox-status">EXPLORE</span>
+        </header>
 
-        <div id="research-network"
-             role="img"
-             aria-label="Модель социальной сети">
-        </div>
+        <div id="research-network"></div>
 
-        <div class="research-metrics">
+        <div class="sandbox-metrics">
 
           <div>
             <strong id="research-edge-count">0</strong>
@@ -49,89 +62,221 @@
 
           <div>
             <strong id="research-components">0</strong>
-            <span>Компонентов</span>
+            <span>Компоненты</span>
           </div>
 
         </div>
 
+        <div class="sandbox-chart-panel">
+          <span>COVERAGE HISTORY</span>
+          <div id="sandbox-chart"></div>
+        </div>
+
       </div>
 
-      <aside class="research-controls" data-stagger>
+      <aside class="sandbox-sidebar">
 
-        <div class="research-control">
+        <div data-sandbox-panel="explore">
 
-          <label for="research-nodes">
-            Участники
-            <output id="research-nodes-value">36</output>
-          </label>
+          <div class="sandbox-control">
+            <label for="research-nodes">
+              Участники
+              <output id="research-nodes-value">36</output>
+            </label>
+            <input id="research-nodes" type="range"
+                   min="12" max="72" step="6" value="36">
+          </div>
 
-          <input id="research-nodes"
-                 type="range"
-                 min="12"
-                 max="72"
-                 step="6"
-                 value="36">
+          <div class="sandbox-control">
+            <label for="research-groups">
+              Сообщества
+              <output id="research-groups-value">3</output>
+            </label>
+            <input id="research-groups" type="range"
+                   min="1" max="5" value="3">
+          </div>
+
+          <div class="sandbox-control">
+            <label for="research-probability">
+              Внутри групп
+              <output id="research-probability-value">30%</output>
+            </label>
+            <input id="research-probability" type="range"
+                   min="0" max="100" value="30">
+          </div>
+
+          <div class="sandbox-control">
+            <label for="research-bridges">
+              Между группами
+              <output id="research-bridges-value">5%</output>
+            </label>
+            <input id="research-bridges" type="range"
+                   min="0" max="30" value="5">
+          </div>
+
+          <div class="sandbox-seed">
+            <label for="sandbox-seed">Seed</label>
+            <input id="sandbox-seed" type="number"
+                   min="0" max="4294967295"
+                   value="2026">
+            <button id="sandbox-new-seed" type="button">+1</button>
+          </div>
+
+          <button id="research-generate" type="button"
+                  class="sandbox-primary">
+            Сгенерировать
+          </button>
+
+          <div class="sandbox-scenarios">
+
+            <button type="button" data-sandbox-scenario="balanced">
+              Баланс
+            </button>
+
+            <button type="button" data-sandbox-scenario="isolated">
+              Изоляция
+            </button>
+
+            <button type="button" data-sandbox-scenario="integrated">
+              Интеграция
+            </button>
+
+            <button type="button" data-sandbox-scenario="fragmented">
+              Фрагментация
+            </button>
+
+          </div>
 
         </div>
 
-        <div class="research-control">
+        <div data-sandbox-panel="edit" hidden>
 
-          <label for="research-probability">
-            Вероятность связи внутри группы
-            <output id="research-probability-value">30%</output>
-          </label>
+          <h3>Редактор сети</h3>
 
-          <input id="research-probability"
-                 type="range"
-                 min="5"
-                 max="90"
-                 value="30">
+          <p>
+            Выберите два узла. Существующая связь
+            будет удалена, отсутствующая — создана.
+          </p>
 
-        </div>
-
-        <div class="research-control">
-
-          <label for="research-groups">
-            Сообщества
-            <output id="research-groups-value">3</output>
-          </label>
-
-          <input id="research-groups"
-                 type="range"
-                 min="1"
-                 max="5"
-                 value="3">
+          <p>
+            Перетаскивайте участников, чтобы
+            исследовать структуру графа.
+          </p>
 
         </div>
 
-        <div class="research-control">
+        <div data-sandbox-panel="simulate" hidden>
 
-          <label for="research-bridges">
-            Вероятность межгрупповой связи
-            <output id="research-bridges-value">5%</output>
-          </label>
+          <h3>Распространение информации</h3>
 
-          <input id="research-bridges"
-                 type="range"
-                 min="0"
-                 max="30"
-                 value="5">
+          <div class="sandbox-sim-metrics">
+
+            <div>
+              <strong id="sandbox-coverage">0%</strong>
+              <span>Охват</span>
+            </div>
+
+            <div>
+              <strong id="sandbox-round">0/30</strong>
+              <span>Раунд</span>
+            </div>
+
+            <div>
+              <strong id="sandbox-reached">1/36</strong>
+              <span>Получили</span>
+            </div>
+
+          </div>
+
+          <div class="sandbox-control">
+
+            <label for="sandbox-transmission">
+              Вероятность передачи
+              <output id="sandbox-transmission-value">50%</output>
+            </label>
+
+            <input id="sandbox-transmission" type="range"
+                   min="0" max="100" step="5" value="50">
+
+          </div>
+
+          <button id="sandbox-play" type="button"
+                  class="sandbox-primary">
+            Запустить
+          </button>
+
+          <div class="sandbox-actions">
+
+            <button id="sandbox-step" type="button">
+              Один шаг
+            </button>
+
+            <button id="sandbox-reset" type="button">
+              Сброс
+            </button>
+
+          </div>
+
+          <p>Нажмите на участника, чтобы выбрать источник.</p>
 
         </div>
 
-        <button type="button"
-                id="research-generate"
-                class="ui-button research-primary">
-          Сгенерировать сеть
-        </button>
+        <div class="sandbox-analytics">
+
+          <span>NETWORK ANALYTICS</span>
+
+          <div>
+            Межгрупповые связи
+            <strong id="sandbox-bridges">0</strong>
+          </div>
+
+          <div>
+            Крупнейший компонент
+            <strong id="sandbox-largest">—</strong>
+          </div>
+
+          <div>
+            Централизация
+            <strong id="sandbox-centralization">—</strong>
+          </div>
+
+          <div>
+            Средний путь
+            <strong id="sandbox-distance">—</strong>
+          </div>
+
+          <div>
+            Диаметр
+            <strong id="sandbox-diameter">—</strong>
+          </div>
+
+        </div>
 
       </aside>
 
     </div>
 
-    <p class="scientific-note" data-animate="fade">
-      Синтетическая модель: исследуйте, как внутригрупповые
-      и межгрупповые связи изменяют структуру сети.
+    <div class="sandbox-bottom">
+
+      <div class="sandbox-insight">
+        <span>MODEL INSIGHT</span>
+        <p id="sandbox-insight" aria-live="polite"></p>
+      </div>
+
+      <div class="sandbox-storage">
+
+        <button id="sandbox-save" type="button">Сохранить</button>
+        <button id="sandbox-load" type="button">Восстановить</button>
+        <button id="sandbox-json" type="button">JSON</button>
+        <button id="sandbox-csv" type="button">CSV</button>
+
+      </div>
+
+    </div>
+
+    <p class="scientific-note sandbox-note">
+      Синтетическая модель общества. Метрики характеризуют
+      граф, а не реальное поведение людей.
     </p>
 
   </div>
