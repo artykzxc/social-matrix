@@ -19,4 +19,3 @@ export interface GraphicsScene {
 
   destroy(): void;
 }
-

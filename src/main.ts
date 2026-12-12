@@ -4,19 +4,17 @@ import 'reveal.js/reveal.css';
 
 import './styles/main.scss';
 
-import {
-  PresentationEngine,
-} from './core/PresentationEngine';
+import { PresentationEngine }
+  from './core/PresentationEngine';
 
-import {
-  OrientationController,
-} from './components/OrientationController';
+import { OrientationController }
+  from './components/OrientationController';
 
-import {
-  SlideRegistry,
-} from './slides/SlideRegistry';
+import { SlideRegistry }
+  from './slides/SlideRegistry';
 
-// Load scientific content before Reveal initialization
+import { NetworkVisualizations }
+  from './visualizations/NetworkVisualizations';
 
 const registry = new SlideRegistry();
 
@@ -32,13 +30,15 @@ if (slides) {
   );
 }
 
-// Initialize presentation engine
-
 const engine = new PresentationEngine();
 
 const orientation = new OrientationController();
 
+const networks = new NetworkVisualizations();
+
 orientation.initialize();
+
+networks.initialize();
 
 engine.initialize().catch((error) => {
   console.error(
@@ -55,10 +55,9 @@ engine.initialize().catch((error) => {
   }
 });
 
-// Hot module replacement
-
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
+    networks.destroy();
     orientation.destroy();
     engine.destroy();
   });

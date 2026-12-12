@@ -1,0 +1,396 @@
+
+<!-- MODULE 02 — SOCIAL NETWORKS -->
+
+<!-- 08 / NETWORK ARCHITECTURE -->
+
+<section data-scene="three"
+         data-title="Архитектура социальных сетей">
+
+  <div class="slide-shell">
+
+    <div class="chapter-label" data-animate="fade">
+      08 / NETWORK ARCHITECTURE
+    </div>
+
+    <div class="layout-split">
+
+      <div class="content-stack">
+
+        <h2 class="scientific-title" data-animate="reveal">
+          Архитектура
+          <span>социальных сетей</span>
+        </h2>
+
+        <p class="scientific-lead" data-animate="rise">
+          Социальная сеть — система отношений
+          между людьми, группами или организациями.
+        </p>
+
+        <article class="scientific-card" data-animate="left">
+          <h3>Узлы / Nodes</h3>
+          <p>Участники социальной системы.</p>
+        </article>
+
+        <article class="scientific-card" data-animate="left">
+          <h3>Связи / Edges</h3>
+          <p>Отношения и взаимодействия между участниками.</p>
+        </article>
+
+      </div>
+
+      <div class="network-visual-stack">
+
+        <div class="graphics-panel network-space"
+             data-animate="scale">
+
+          <span class="scene-fallback">
+            Пространственная модель социальной сети
+          </span>
+
+        </div>
+
+        <div class="network-legend">
+
+          <span class="network-legend__item">
+            <i class="network-legend__dot"
+               style="--legend-color: #38bdf8"></i>
+            Участники
+          </span>
+
+          <span class="network-legend__item">
+            <i class="network-legend__dot"
+               style="--legend-color: #8b5cf6"></i>
+            Связи
+          </span>
+
+        </div>
+
+        <p class="scientific-note">
+          Условная пространственная модель,
+          не эмпирические данные.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- 09 / STRONG AND WEAK TIES -->
+
+<section data-title="Сильные и слабые связи">
+
+  <div class="slide-shell">
+
+    <div class="chapter-label" data-animate="fade">
+      09 / THE STRENGTH OF WEAK TIES
+    </div>
+
+    <h2 class="scientific-title" data-animate="reveal">
+      Сильные и <span>слабые связи</span>
+    </h2>
+
+    <div class="layout-split">
+
+      <div class="content-stack">
+
+        <article class="scientific-card" data-animate="left">
+          <h3>Сильные связи</h3>
+          <p>
+            Близкие отношения, частое общение,
+            эмоциональная поддержка и доверие.
+          </p>
+        </article>
+
+        <article class="scientific-card" data-animate="left">
+          <h3>Слабые связи</h3>
+          <p>
+            Менее интенсивные отношения,
+            которые могут соединять разные
+            социальные круги.
+          </p>
+        </article>
+
+        <div class="concept-callout" data-animate="rise">
+          <p class="concept-callout__text">
+            Слабые связи помогают получать
+            информацию за пределами близкого окружения.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="network-visual-stack">
+
+        <div class="scientific-visual"
+             data-animate="scale">
+
+          <div id="weak-ties-graph"
+               class="d3-graph"
+               role="img"
+               aria-label="Две группы, соединённые слабой связью">
+          </div>
+
+          <span class="scientific-caption">
+            STRONG TIES / WEAK TIES
+          </span>
+
+        </div>
+
+        <p class="scientific-note">
+          Марк Грановеттер, 1973.
+          The Strength of Weak Ties.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- 10 / NETWORK CENTRALITY -->
+
+<section data-title="Центральность и влияние">
+
+  <div class="slide-shell">
+
+    <div class="chapter-label" data-animate="fade">
+      10 / NETWORK CENTRALITY
+    </div>
+
+    <h2 class="scientific-title" data-animate="reveal">
+      Центральность <span>и влияние</span>
+    </h2>
+
+    <div class="layout-lab">
+
+      <div class="lab-viewport" data-animate="scale">
+
+        <div id="centrality-graph"
+             class="d3-graph d3-graph--large"
+             role="group"
+             aria-label="Интерактивный граф центральности">
+        </div>
+
+      </div>
+
+      <aside class="lab-sidebar" data-stagger>
+
+        <div class="metric-card">
+
+          <span class="metric-card__value"
+                id="centrality-degree">5</span>
+
+          <span class="metric-card__label">
+            Прямых связей
+          </span>
+
+        </div>
+
+        <div class="metric-card">
+
+          <span class="metric-card__value"
+                id="centrality-normalized">0.71</span>
+
+          <span class="metric-card__label">
+            Нормированная степень
+          </span>
+
+        </div>
+
+        <div class="scientific-card network-compact-card">
+
+          <h3 id="centrality-name">Участник A</h3>
+
+          <p>
+            Выберите любой узел,
+            чтобы изучить его связи.
+          </p>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+    <p class="scientific-note" data-animate="fade">
+      Степенная центральность измеряет количество
+      прямых связей. Она не равнозначна реальному влиянию.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- 11 / INFORMATION DIFFUSION -->
+
+<section data-title="Распространение информации">
+
+  <div class="slide-shell">
+
+    <div class="chapter-label" data-animate="fade">
+      11 / INFORMATION DIFFUSION
+    </div>
+
+    <h2 class="scientific-title" data-animate="reveal">
+      Распространение <span>информации</span>
+    </h2>
+
+    <div class="layout-lab">
+
+      <div class="lab-viewport" data-animate="scale">
+
+        <div id="diffusion-graph"
+             class="d3-graph d3-graph--large"
+             role="img"
+             aria-label="Модель распространения информации">
+        </div>
+
+      </div>
+
+      <aside class="lab-sidebar" data-stagger>
+
+        <div class="metric-card">
+
+          <span class="metric-card__value"
+                id="diffusion-reached">1 / 12</span>
+
+          <span class="metric-card__label">
+            Получили информацию
+          </span>
+
+        </div>
+
+        <div class="metric-card">
+
+          <span class="metric-card__value"
+                id="diffusion-round">0</span>
+
+          <span class="metric-card__label">
+            Шаг распространения
+          </span>
+
+        </div>
+
+        <button class="ui-button ui-button--primary"
+                id="diffusion-start"
+                type="button">
+          Запустить
+        </button>
+
+        <button class="ui-button"
+                id="diffusion-reset"
+                type="button">
+          Сбросить
+        </button>
+
+      </aside>
+
+    </div>
+
+    <p class="scientific-note" data-animate="fade">
+      Упрощённая модель: на каждом шаге информация
+      передаётся всем соседям информированных участников.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- 12 / DIGITAL SOCIETY -->
+
+<section data-title="Цифровые социальные сети">
+
+  <div class="slide-shell">
+
+    <div class="chapter-label" data-animate="fade">
+      12 / DIGITAL SOCIETY
+    </div>
+
+    <h2 class="scientific-title" data-animate="reveal">
+      Социальные сети
+      <span>в цифровую эпоху</span>
+    </h2>
+
+    <p class="scientific-lead" data-animate="rise">
+      Цифровые платформы расширяют возможности
+      взаимодействия, но одновременно изменяют
+      способы формирования социальных отношений.
+    </p>
+
+    <div class="layout-grid layout-grid--3">
+
+      <article class="feature-card" data-animate="rise">
+
+        <div class="network-card-index">01</div>
+
+        <h3 class="feature-card__title">
+          Коммуникация
+        </h3>
+
+        <p class="feature-card__description">
+          Поддержание контактов независимо
+          от географического расстояния.
+        </p>
+
+      </article>
+
+      <article class="feature-card feature-card--violet"
+               data-animate="rise">
+
+        <div class="network-card-index">02</div>
+
+        <h3 class="feature-card__title">
+          Информация
+        </h3>
+
+        <p class="feature-card__description">
+          Быстрый обмен знаниями,
+          новостями и общественными идеями.
+        </p>
+
+      </article>
+
+      <article class="feature-card feature-card--mint"
+               data-animate="rise">
+
+        <div class="network-card-index">03</div>
+
+        <h3 class="feature-card__title">
+          Сообщества
+        </h3>
+
+        <p class="feature-card__description">
+          Формирование групп на основе
+          общих интересов и целей.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="concept-callout" data-animate="blur">
+
+      <span class="concept-callout__label">
+        DIGITAL TRANSFORMATION
+      </span>
+
+      <p class="concept-callout__text">
+        Наряду с новыми возможностями возникают
+        проблемы дезинформации, приватности
+        и информационной изоляции.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>

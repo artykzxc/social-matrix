@@ -490,3 +490,114 @@
   font-size: 19px;
   line-height: 1.5;
 }
+
+// ============================================================================
+// MODULE 02 — NETWORK SCIENCE
+// ============================================================================
+
+.network-visual-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+}
+
+.network-space {
+  height: 400px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(139, 92, 246, 0.12),
+      transparent 75%
+    ),
+    var(--surface-deep);
+}
+
+.d3-graph {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+.d3-graph--large {
+  height: 440px;
+}
+
+.d3-graph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.d3-graph .graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.d3-graph .graph-node:focus-visible circle {
+  stroke: white;
+  stroke-width: 3px;
+}
+
+.d3-graph text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+}
+
+.network-card-index {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: var(--accent);
+  opacity: 0.65;
+}
+
+.network-compact-card {
+  padding: 20px;
+  gap: 10px;
+}
+
+.reveal .network-compact-card h3 {
+  font-size: 24px;
+}
+
+.reveal .network-compact-card p {
+  font-size: 18px;
+}
+
+.scientific-slide[data-module="networks"]
+.scientific-card {
+  padding: 22px;
+  gap: 12px;
+}
+
+.scientific-slide[data-module="networks"]
+.scientific-card h3 {
+  font-size: 26px;
+}
+
+.scientific-slide[data-module="networks"]
+.scientific-card p {
+  font-size: 20px;
+}
+
+.scientific-slide[data-module="networks"]
+.metric-card__value {
+  color: var(--violet);
+}
+
+.scientific-slide[data-module="networks"]
+.ui-button--primary {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: white;
+}
+
+.scientific-slide[data-module="networks"]
+.concept-callout {
+  --accent: var(--violet);
+}
