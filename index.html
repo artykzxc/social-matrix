@@ -6,207 +6,389 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#060810">
   <meta name="description" content="SOCIAL MATRIX — интерактивное исследование архитектуры общества">
+
   <title>SOCIAL MATRIX — Архитектура общества</title>
 </head>
+
 <body>
 
+  <!-- AMBIENT BACKGROUND -->
+
   <div class="ambient-background" aria-hidden="true"></div>
+
+  <!-- ENGINE HEADER -->
 
   <header class="engine-header">
     <div class="engine-brand">
       <span class="status-dot"></span>
       SOCIAL MATRIX
     </div>
-    <span class="engine-version">ENGINE X / V2.0</span>
+
+    <span class="engine-version">
+      ENGINE X / V2.0
+    </span>
   </header>
+
+  <!-- PRESENTATION -->
 
   <main class="reveal">
     <div class="slides">
 
-      <!-- 01 / GSAP -->
+      <!-- ============================================================= -->
+      <!-- 01 / CINEMATIC INTRO                                         -->
+      <!-- ============================================================= -->
+
       <section data-scene="intro">
+
         <div class="intro-content">
-          <div class="eyebrow" data-animate>
+
+          <div
+            class="eyebrow"
+            data-animate="fade"
+            data-delay="0"
+            data-duration="0.6"
+          >
             INTERACTIVE SOCIOLOGY / 2026
           </div>
 
-          <h1 class="hero-title" data-animate>
+          <h1
+            class="hero-title"
+            data-animate="reveal"
+            data-delay="0.12"
+            data-duration="1.1"
+          >
             SOCIAL<br>
             <span>MATRIX</span>
           </h1>
 
-          <p class="hero-subtitle" data-animate>
+          <p
+            class="hero-subtitle"
+            data-animate="blur"
+            data-delay="0.35"
+            data-duration="0.85"
+          >
             Архитектура общества
           </p>
 
-          <p class="hero-description" data-animate>
+          <p
+            class="hero-description"
+            data-animate="rise"
+            data-delay="0.5"
+            data-duration="0.8"
+          >
             Социальные группы, социальные сети
             и формальные организации.
           </p>
 
-          <div class="tech-stack" data-animate>
+          <div
+            class="tech-stack"
+            data-stagger
+            data-delay="0.7"
+          >
             <span>GSAP</span>
             <span>PIXI.JS</span>
             <span>THREE.JS</span>
             <span>REVEAL.JS</span>
           </div>
+
         </div>
+
       </section>
 
-      <!-- 02 / PixiJS -->
+
+      <!-- ============================================================= -->
+      <!-- 02 / PIXI.JS GRAPHICS LAB                                    -->
+      <!-- ============================================================= -->
+
       <section data-scene="pixi">
+
         <div class="scene-heading">
-          <span class="eyebrow">02 / GRAPHICS LAB</span>
-          <h2>Социальные связи</h2>
-          <p>PixiJS — динамическая двухмерная сеть</p>
+
+          <span
+            class="eyebrow"
+            data-animate="fade"
+            data-delay="0"
+          >
+            02 / GRAPHICS LAB
+          </span>
+
+          <h2
+            data-animate="left"
+            data-delay="0.1"
+            data-duration="0.8"
+          >
+            Социальные связи
+          </h2>
+
+          <p
+            data-animate="rise"
+            data-delay="0.25"
+          >
+            PixiJS — динамическая двухмерная сеть
+          </p>
+
         </div>
 
-        <div class="graphics-panel" id="pixi-container">
+        <div
+          class="graphics-panel"
+          id="pixi-container"
+          data-animate="scale"
+          data-delay="0.35"
+          data-duration="0.9"
+        >
+
           <span class="scene-fallback">
             Двухмерная визуализация социальных связей
           </span>
+
         </div>
+
       </section>
 
-      <!-- 03 / Three.js -->
+
+      <!-- ============================================================= -->
+      <!-- 03 / THREE.JS SPATIAL LAB                                    -->
+      <!-- ============================================================= -->
+
       <section data-scene="three">
+
         <div class="scene-heading">
-          <span class="eyebrow">03 / SPATIAL LAB</span>
-          <h2>Пространство общества</h2>
-          <p>Three.js — трёхмерная модель сети</p>
+
+          <span
+            class="eyebrow"
+            data-animate="fade"
+            data-delay="0"
+          >
+            03 / SPATIAL LAB
+          </span>
+
+          <h2
+            data-animate="right"
+            data-delay="0.1"
+            data-duration="0.8"
+          >
+            Пространство общества
+          </h2>
+
+          <p
+            data-animate="rise"
+            data-delay="0.25"
+          >
+            Three.js — трёхмерная модель сети
+          </p>
+
         </div>
 
-        <div class="graphics-panel" id="three-container">
+        <div
+          class="graphics-panel"
+          id="three-container"
+          data-animate="scale"
+          data-delay="0.35"
+          data-duration="1"
+        >
+
           <span class="scene-fallback">
             Трёхмерная визуализация социальных связей
           </span>
+
         </div>
+
       </section>
 
-<!-- 04 / COMPONENT LAB -->
-<section data-scene="components">
 
-  <div class="slide-shell">
+      <!-- ============================================================= -->
+      <!-- 04 / PREMIUM COMPONENT LAB                                  -->
+      <!-- ============================================================= -->
 
-    <div class="chapter-label" data-animate>
-      04 / COMPONENT LAB
-    </div>
+      <section data-scene="components">
 
-    <h2 data-animate style="font-size: 52px; margin: 0;">
-      Архитектура общества
-    </h2>
+        <div class="slide-shell">
 
-    <div class="layout-grid layout-grid--3">
+          <div
+            class="chapter-label"
+            data-animate="fade"
+            data-delay="0"
+          >
+            04 / COMPONENT LAB
+          </div>
 
-      <article class="feature-card" data-animate>
+          <h2
+            data-animate="reveal"
+            data-delay="0.1"
+            data-duration="0.85"
+            style="font-size: 52px; margin: 0;"
+          >
+            Архитектура общества
+          </h2>
 
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.5"
-               aria-hidden="true">
-            <circle cx="12" cy="7" r="3"/>
-            <path d="M5 21v-3a7 7 0 0 1 14 0v3"/>
-            <circle cx="4" cy="10" r="2"/>
-            <circle cx="20" cy="10" r="2"/>
-          </svg>
+          <div class="layout-grid layout-grid--3">
+
+            <!-- GROUPS -->
+
+            <article
+              class="feature-card"
+              data-animate="left"
+              data-delay="0.25"
+              data-duration="0.85"
+            >
+
+              <div class="feature-card__icon">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="7" r="3"/>
+                  <path d="M5 21v-3a7 7 0 0 1 14 0v3"/>
+                  <circle cx="4" cy="10" r="2"/>
+                  <circle cx="20" cy="10" r="2"/>
+                </svg>
+
+              </div>
+
+              <h3 class="feature-card__title">
+                Группы
+              </h3>
+
+              <p class="feature-card__description">
+                Общности людей, объединённых взаимодействием,
+                интересами и социальными отношениями.
+              </p>
+
+            </article>
+
+
+            <!-- NETWORKS -->
+
+            <article
+              class="feature-card feature-card--violet"
+              data-animate="rise"
+              data-delay="0.38"
+              data-duration="0.85"
+            >
+
+              <div class="feature-card__icon">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3"/>
+                  <circle cx="4" cy="4" r="2"/>
+                  <circle cx="20" cy="4" r="2"/>
+                  <circle cx="4" cy="20" r="2"/>
+                  <circle cx="20" cy="20" r="2"/>
+                  <path d="M6 6l4 4m4 4 4 4M6 18l4-4m4-4 4-4"/>
+                </svg>
+
+              </div>
+
+              <h3 class="feature-card__title">
+                Сети
+              </h3>
+
+              <p class="feature-card__description">
+                Системы социальных связей, через которые
+                распространяются информация и ресурсы.
+              </p>
+
+            </article>
+
+
+            <!-- ORGANIZATIONS -->
+
+            <article
+              class="feature-card feature-card--mint"
+              data-animate="right"
+              data-delay="0.51"
+              data-duration="0.85"
+            >
+
+              <div class="feature-card__icon">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="2" width="6" height="5" rx="1"/>
+                  <rect x="2" y="17" width="6" height="5" rx="1"/>
+                  <rect x="16" y="17" width="6" height="5" rx="1"/>
+                  <path d="M12 7v5M5 17v-5h14v5"/>
+                </svg>
+
+              </div>
+
+              <h3 class="feature-card__title">
+                Организации
+              </h3>
+
+              <p class="feature-card__description">
+                Социальные структуры с определёнными целями,
+                правилами и распределением ролей.
+              </p>
+
+            </article>
+
+          </div>
+
+
+          <!-- KEY CONCEPT -->
+
+          <div
+            class="concept-callout"
+            data-animate="blur"
+            data-delay="0.75"
+            data-duration="0.8"
+          >
+
+            <span class="concept-callout__label">
+              KEY CONCEPT / 01
+            </span>
+
+            <p class="concept-callout__text">
+              Социальные группы, сети и организации
+              образуют взаимосвязанные уровни общественной жизни.
+            </p>
+
+          </div>
+
         </div>
 
-        <h3 class="feature-card__title">
-          Группы
-        </h3>
-
-        <p class="feature-card__description">
-          Общности людей, объединённых взаимодействием,
-          интересами и социальными отношениями.
-        </p>
-
-      </article>
-
-      <article class="feature-card feature-card--violet"
-               data-animate>
-
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.5"
-               aria-hidden="true">
-            <circle cx="12" cy="12" r="3"/>
-            <circle cx="4" cy="4" r="2"/>
-            <circle cx="20" cy="4" r="2"/>
-            <circle cx="4" cy="20" r="2"/>
-            <circle cx="20" cy="20" r="2"/>
-            <path d="M6 6l4 4m4 4 4 4M6 18l4-4m4-4 4-4"/>
-          </svg>
-        </div>
-
-        <h3 class="feature-card__title">
-          Сети
-        </h3>
-
-        <p class="feature-card__description">
-          Системы социальных связей, через которые
-          распространяются информация и ресурсы.
-        </p>
-
-      </article>
-
-      <article class="feature-card feature-card--mint"
-               data-animate>
-
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.5"
-               aria-hidden="true">
-            <rect x="9" y="2" width="6" height="5" rx="1"/>
-            <rect x="2" y="17" width="6" height="5" rx="1"/>
-            <rect x="16" y="17" width="6" height="5" rx="1"/>
-            <path d="M12 7v5M5 17v-5h14v5"/>
-          </svg>
-        </div>
-
-        <h3 class="feature-card__title">
-          Организации
-        </h3>
-
-        <p class="feature-card__description">
-          Социальные структуры с определёнными целями,
-          правилами и распределением ролей.
-        </p>
-
-      </article>
-
-    </div>
-
-    <div class="concept-callout" data-animate>
-
-      <span class="concept-callout__label">
-        KEY CONCEPT / 01
-      </span>
-
-      <p class="concept-callout__text">
-        Социальные группы, сети и организации
-        образуют взаимосвязанные уровни общественной жизни.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
+      </section>
 
     </div>
   </main>
 
+
+  <!-- ============================================================= -->
+  <!-- ENGINE FOOTER                                                -->
+  <!-- ============================================================= -->
+
   <footer class="engine-footer">
-    <span id="engine-status" role="status">INITIALIZING ENGINE</span>
-    <span id="slide-counter">01 / 03</span>
+
+    <span id="engine-status" role="status">
+      INITIALIZING ENGINE
+    </span>
+
+    <span id="slide-counter">
+      01 / 04
+    </span>
+
   </footer>
 
+
+  <!-- ENGINE ENTRY POINT -->
+
   <script type="module" src="/src/main.ts"></script>
+
 </body>
 </html>

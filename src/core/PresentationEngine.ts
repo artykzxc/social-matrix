@@ -10,6 +10,8 @@ import { InputManager } from './InputManager';
 
 import type { QualityProfile } from '../types/engine';
 
+import { TransitionManager } from '../transitions/TransitionManager';
+
 export class PresentationEngine {
   private deck = new Reveal({
     width: 1280,
@@ -54,6 +56,8 @@ export class PresentationEngine {
 
   private performance = new PerformanceManager();
   private animations = new GSAPEngine();
+  private transitions = new TransitionManager();
+  private previousIndex = 0;
   private scenes = new SceneManager(this.performance);
 
   private input = new InputManager({
@@ -82,7 +86,17 @@ export class PresentationEngine {
 
   async initialize(): Promise<void> {
     await this.deck.initialize();
+    this.transitions.initialize();
 
+this.previousIndex = this.deck.getIndices().h;
+
+this.animations.setProfile(
+  this.performance.getProfile(),
+);
+
+this.transitions.setProfile(
+  this.performance.getProfile(),
+);
     this.hud.initialize();
     this.input.initialize();
 
@@ -115,8 +129,19 @@ export class PresentationEngine {
   }
 
   private handleSlideChanged = (): void => {
-    this.activateCurrentSlide();
-  };
+  const currentIndex = this.deck.getIndices().h;
+
+  const direction =
+    currentIndex >= this.previousIndex ? 1 : -1;
+
+  if (!this.deck.isOverview() && !document.hidden) {
+    this.transitions.play(direction);
+  }
+
+  this.previousIndex = currentIndex;
+
+  this.activateCurrentSlide();
+};
 
   private handleOverviewShown = (): void => {
     this.scenes.pause();
@@ -168,6 +193,8 @@ export class PresentationEngine {
 
   private setQuality(profile: QualityProfile): void {
     if (profile === this.performance.getProfile()) {
+    this.animations.setProfile(profile);
+    this.transitions.setProfile(profile);
       return;
     }
 
@@ -188,12 +215,15 @@ export class PresentationEngine {
   }
 
   private handleVisibility = (): void => {
-    if (document.hidden) {
-      this.scenes.pause();
-    } else if (!this.deck.isOverview()) {
-      this.scenes.resume();
-    }
-  };
+  if (document.hidden) {
+    this.scenes.pause();
+    this.animations.pause();
+    this.transitions.stop();
+  } else if (!this.deck.isOverview()) {
+    this.scenes.resume();
+    this.animations.resume();
+  }
+};
 
   destroy(): void {
     document.removeEventListener(
@@ -222,6 +252,7 @@ export class PresentationEngine {
     this.animations.destroy();
     this.scenes.destroy();
 
+    this.transitions.destroy();
     this.deck.destroy();
   }
 }
