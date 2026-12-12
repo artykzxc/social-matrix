@@ -176,7 +176,7 @@ export class ResearchSimulator {
       .attr('stroke-width', 1);
 
     const nodeElements = svg.append('g')
-      .selectAll('circle')
+      .selectAll<SVGCircleElement, ResearchNode>('circle')
       .data(nodes)
       .join('circle')
       .attr('r', node =>
