@@ -666,169 +666,158 @@
 
 <!-- 07 / SOCIAL GROUP LABORATORY -->
 
-<section data-title="Лаборатория социальных групп">
+<section data-title="Лаборатория социальных групп"
+         data-module="groups">
 
-  <div class="slide-shell">
+  <div class="slide-shell group-lab-shell">
 
     <div class="chapter-label" data-animate="fade">
-      07 / INTERACTIVE LABORATORY
+      07 / SOCIAL GROUP LABORATORY
     </div>
 
-    <h2 class="scientific-title"
-        data-animate="reveal">
-      Лаборатория
-      <span>социальных групп</span>
+    <h2 class="scientific-title" data-animate="reveal">
+      Лаборатория <span>социальных групп</span>
     </h2>
 
-    <div class="layout-lab">
+    <div class="group-lab-layout">
 
-      <div class="lab-viewport"
-           data-animate="scale">
+      <div class="group-lab-stage" data-animate="scale">
 
-        <div class="group-lab-canvas"
-             id="group-lab-canvas">
+        <div class="group-lab-header">
+          <span>COMMUNITY STRUCTURE</span>
+          <span>● LIVE MODEL</span>
+        </div>
 
-          <svg viewBox="0 0 720 440"
-               role="img"
-               aria-label="Демонстрационная модель трёх групп">
+        <div id="group-lab-canvas"
+             class="group-lab-canvas">
+        </div>
 
-            <g stroke="#64748b"
-               stroke-width="2"
-               opacity=".35">
+        <div class="group-lab-metrics">
 
-              <line x1="170" y1="140" x2="540" y2="140"/>
-              <line x1="170" y1="140" x2="360" y2="330"/>
-              <line x1="540" y1="140" x2="360" y2="330"/>
+          <div>
+            <strong id="group-lab-members">18</strong>
+            <span>Участники</span>
+          </div>
 
-            </g>
+          <div>
+            <strong id="group-lab-links">0</strong>
+            <span>Связи</span>
+          </div>
 
-            <g transform="translate(170 140)">
+          <div>
+            <strong id="group-lab-density">0%</strong>
+            <span>Плотность внутри</span>
+          </div>
 
-              <circle r="100"
-                      fill="#38bdf8"
-                      opacity=".05"/>
+          <div>
+            <strong id="group-lab-components">0</strong>
+            <span>Компоненты</span>
+          </div>
 
-              <g stroke="#38bdf8" opacity=".5">
-                <path d="M0 0L0 -70M0 0L65 -20
-                         M0 0L40 60M0 0L-40 60
-                         M0 0L-65 -20"/>
-              </g>
+        </div>
 
-              <g fill="#38bdf8">
-                <circle r="15"/>
-                <circle cy="-70" r="10"/>
-                <circle cx="65" cy="-20" r="10"/>
-                <circle cx="40" cy="60" r="10"/>
-                <circle cx="-40" cy="60" r="10"/>
-                <circle cx="-65" cy="-20" r="10"/>
-              </g>
-
-            </g>
-
-            <g transform="translate(540 140)">
-
-              <circle r="100"
-                      fill="#8b5cf6"
-                      opacity=".05"/>
-
-              <g stroke="#8b5cf6" opacity=".5">
-                <path d="M0 0L0 -70M0 0L65 -20
-                         M0 0L40 60M0 0L-40 60
-                         M0 0L-65 -20"/>
-              </g>
-
-              <g fill="#8b5cf6">
-                <circle r="15"/>
-                <circle cy="-70" r="10"/>
-                <circle cx="65" cy="-20" r="10"/>
-                <circle cx="40" cy="60" r="10"/>
-                <circle cx="-40" cy="60" r="10"/>
-                <circle cx="-65" cy="-20" r="10"/>
-              </g>
-
-            </g>
-
-            <g transform="translate(360 330)">
-
-              <circle r="90"
-                      fill="#2dd4bf"
-                      opacity=".05"/>
-
-              <g stroke="#2dd4bf" opacity=".5">
-                <path d="M0 0L0 -65M0 0L60 -20
-                         M0 0L35 50M0 0L-35 50
-                         M0 0L-60 -20"/>
-              </g>
-
-              <g fill="#2dd4bf">
-                <circle r="15"/>
-                <circle cy="-65" r="10"/>
-                <circle cx="60" cy="-20" r="10"/>
-                <circle cx="35" cy="50" r="10"/>
-                <circle cx="-35" cy="50" r="10"/>
-                <circle cx="-60" cy="-20" r="10"/>
-              </g>
-
-            </g>
-
-          </svg>
-
+        <div id="group-lab-selection"
+             class="group-lab-selection"
+             aria-live="polite">
+          Выберите участника на диаграмме.
         </div>
 
       </div>
 
-      <aside class="lab-sidebar"
-             data-stagger>
+      <aside class="group-lab-controls">
 
-        <div class="metric-card">
+        <div class="group-lab-control">
 
-          <span class="metric-card__value"
-                id="group-lab-members">
-            18
-          </span>
+          <label for="group-members-control">
+            Участников в группе
+            <output id="group-members-control-value">6</output>
+          </label>
 
-          <span class="metric-card__label">
-            Участников
-          </span>
-
-        </div>
-
-        <div class="metric-card">
-
-          <span class="metric-card__value"
-                id="group-lab-groups">
-            3
-          </span>
-
-          <span class="metric-card__label">
-            Социальные группы
-          </span>
+          <input id="group-members-control"
+                 type="range"
+                 min="3" max="12" value="6">
 
         </div>
 
-        <div class="metric-card">
+        <div class="group-lab-control">
 
-          <span class="metric-card__value"
-                id="group-lab-links">
-            18
-          </span>
+          <label for="group-cohesion-control">
+            Параметр сплочённости
+            <output id="group-cohesion-control-value">50%</output>
+          </label>
 
-          <span class="metric-card__label">
-            Социальных связей
-          </span>
+          <input id="group-cohesion-control"
+                 type="range"
+                 min="0" max="100"
+                 step="5" value="50">
 
+        </div>
+
+        <div class="group-lab-control">
+
+          <label for="group-bridges-control">
+            Межгрупповые связи
+            <output id="group-bridges-control-value">3</output>
+          </label>
+
+          <input id="group-bridges-control"
+                 type="range"
+                 min="0" max="9" value="3">
+
+        </div>
+
+        <div class="group-lab-scenario-label">
+          EXPERIMENT SCENARIOS
+        </div>
+
+        <div class="group-lab-scenarios">
+
+          <button type="button"
+                  data-group-scenario="isolated">
+            Изоляция
+          </button>
+
+          <button type="button"
+                  data-group-scenario="balanced">
+            Баланс
+          </button>
+
+          <button type="button"
+                  data-group-scenario="integrated">
+            Интеграция
+          </button>
+
+          <button type="button"
+                  data-group-scenario="fragmented">
+            Фрагментация
+          </button>
+
+        </div>
+
+        <button type="button" id="group-lab-reset">
+          Сбросить эксперимент
+        </button>
+
+        <div class="group-lab-hidden" hidden>
+          <span id="group-lab-groups">3</span>
+          <span id="group-lab-bridges">3</span>
         </div>
 
       </aside>
 
     </div>
 
-    <p class="scientific-note"
-       data-animate="fade">
-      Демонстрационная модель:
-      18 участников, 15 внутригрупповых
-      и 3 межгрупповые связи.
-      Данные условные, не статистические.
+    <div class="group-lab-insight">
+
+      <span>MODEL INSIGHT</span>
+
+      <p id="group-lab-insight" aria-live="polite"></p>
+
+    </div>
+
+    <p class="scientific-note group-lab-note">
+      Условная модель. Сплочённость представлена параметром
+      генерации связей, а не психологическим измерением.
     </p>
 
   </div>
