@@ -1,0 +1,321 @@
+
+/* ==========================================================================
+   SOCIAL MATRIX
+   RESEARCH UI 3.0 — INTERACTIVE CONTROLS
+   ========================================================================== */
+
+.reveal .scientific-slide :is(
+  .group-lab-shell,
+  .analytics-shell,
+  .diffusion-pro-shell,
+  .org-explorer-shell,
+  .sandbox-shell,
+  .kc-shell
+) {
+  --ui-accent: var(--premium-accent, #38bdf8);
+  --ui-text: #e2e8f0;
+  --ui-muted: #aebcd0;
+  --ui-surface: #101827;
+
+  --ui-border: color-mix(
+    in srgb,
+    var(--ui-accent) 20%,
+    #263247
+  );
+
+  --ui-tint: color-mix(
+    in srgb,
+    var(--ui-accent) 8%,
+    transparent
+  );
+
+  --ui-active: color-mix(
+    in srgb,
+    var(--ui-accent) 15%,
+    #101827
+  );
+
+  --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Standard controls */
+
+  button:not(.kc-option):not(.analytics-rank-row) {
+    box-sizing: border-box;
+    border-radius: 9px;
+    border-color: var(--ui-border);
+
+    background: linear-gradient(
+      145deg,
+      #1a2538,
+      #111827
+    );
+
+    color: var(--ui-text);
+    font-weight: 550;
+    letter-spacing: 0.005em;
+    line-height: 1.3;
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+      background-color 180ms var(--ui-ease),
+      border-color 180ms var(--ui-ease),
+      box-shadow 180ms var(--ui-ease),
+      color 180ms var(--ui-ease),
+      transform 180ms var(--ui-ease);
+
+    &:hover:not(:disabled) {
+      border-color: var(--ui-accent);
+      background: var(--ui-active);
+      color: #fff;
+
+      box-shadow:
+        0 0 16px color-mix(
+          in srgb,
+          var(--ui-accent) 9%,
+          transparent
+        );
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &[aria-pressed="true"],
+    &.is-active {
+      border-color: var(--ui-accent);
+      background: var(--ui-active);
+      color: var(--ui-accent);
+
+      box-shadow:
+        inset 0 0 16px var(--ui-tint),
+        0 0 12px var(--ui-tint);
+    }
+
+    &:disabled {
+      opacity: 0.38;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  /* Primary actions */
+
+  :is(
+    button.sandbox-primary,
+    button.kc-primary,
+    #diffusion-pro-play,
+    #org-explorer-send
+  ) {
+    background: linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        var(--ui-accent) 72%,
+        white
+      ),
+      var(--ui-accent)
+    );
+
+    color: #07101a;
+    border-color: var(--ui-accent);
+    font-weight: 750;
+
+    box-shadow:
+      0 5px 18px var(--ui-tint),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    &:hover:not(:disabled) {
+      background: color-mix(
+        in srgb,
+        var(--ui-accent) 78%,
+        white
+      );
+
+      color: #07101a;
+    }
+  }
+
+  /* Focus states */
+
+  :is(button, input, select):focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 3px;
+  }
+
+  /* Native range controls */
+
+  input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+
+      background: linear-gradient(
+        90deg,
+        color-mix(
+          in srgb,
+          var(--ui-accent) 20%,
+          #263247
+        ),
+        #263247
+      );
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+
+      width: 17px;
+      height: 17px;
+      margin-top: -5.5px;
+
+      border: 2px solid #f8fafc;
+      border-radius: 50%;
+      background: var(--ui-accent);
+
+      box-shadow:
+        0 0 12px var(--ui-tint);
+
+      transition: box-shadow 180ms ease;
+    }
+
+    &::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #263247;
+    }
+
+    &::-moz-range-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--ui-accent);
+    }
+
+    &::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+
+      border: 2px solid #f8fafc;
+      border-radius: 50%;
+      background: var(--ui-accent);
+    }
+
+    &:hover::-webkit-slider-thumb {
+      box-shadow:
+        0 0 0 5px var(--ui-tint),
+        0 0 16px var(--ui-tint);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  /* Text fields and selectors */
+
+  :is(
+    input[type="number"],
+    input[type="text"],
+    select
+  ) {
+    box-sizing: border-box;
+    min-width: 0;
+
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+
+    background: #080e19;
+    color: var(--ui-text);
+
+    font-variant-numeric: tabular-nums;
+
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.18);
+
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+
+    &:hover {
+      border-color: var(--ui-accent);
+    }
+
+    &:focus {
+      border-color: var(--ui-accent);
+
+      box-shadow:
+        0 0 0 3px var(--ui-tint);
+    }
+  }
+
+  select option {
+    background: #101827;
+    color: #e2e8f0;
+  }
+
+  /* Parameter labels */
+
+  :is(
+    .group-lab-control,
+    .diffusion-pro-control,
+    .org-explorer-control,
+    .sandbox-control
+  ) {
+    label {
+      color: var(--ui-text);
+      font-weight: 500;
+    }
+
+    output {
+      color: var(--ui-accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  /* Segmented control surfaces */
+
+  :is(
+    .analytics-button-group,
+    .organization-switcher
+  ) {
+    border-radius: 12px;
+    background: rgba(8, 13, 24, 0.8);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .scientific-slide :is(
+    .group-lab-shell,
+    .analytics-shell,
+    .diffusion-pro-shell,
+    .org-explorer-shell,
+    .sandbox-shell,
+    .kc-shell
+  ) {
+    button,
+    input,
+    select {
+      transition: none;
+    }
+  }
+}

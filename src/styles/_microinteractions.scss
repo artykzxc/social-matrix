@@ -1,0 +1,220 @@
+
+/* ==========================================================================
+   SOCIAL MATRIX
+   MICROINTERACTIONS SYSTEM
+   ========================================================================== */
+
+.reveal .scientific-slide :is(
+  .group-lab-shell,
+  .analytics-shell,
+  .diffusion-pro-shell,
+  .org-explorer-shell,
+  .sandbox-shell,
+  .kc-shell
+) {
+  --interaction-accent: var(--premium-accent, #38bdf8);
+
+  --interaction-glow: color-mix(
+    in srgb,
+    var(--interaction-accent) 18%,
+    transparent
+  );
+
+  --interaction-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Graph interaction */
+
+  :is(
+    .participant,
+    .analytics-node,
+    .diffusion-pro-node,
+    .org-explorer-node
+  ) {
+    cursor: pointer;
+
+    :is(
+      .group-node-core,
+      .analytics-node-core,
+      .diffusion-pro-core,
+      .org-explorer-core
+    ) {
+      transition:
+        filter 180ms var(--interaction-ease),
+        stroke-width 180ms var(--interaction-ease);
+    }
+
+    &:hover,
+    &:focus-visible {
+      :is(
+        .group-node-core,
+        .analytics-node-core,
+        .diffusion-pro-core,
+        .org-explorer-core
+      ) {
+        filter:
+          drop-shadow(
+            0 0 8px var(--interaction-accent)
+          );
+      }
+    }
+  }
+
+  .sandbox-node {
+    transition:
+      fill 180ms var(--interaction-ease),
+      stroke-width 180ms var(--interaction-ease);
+
+    &:hover,
+    &:focus-visible {
+      filter:
+        drop-shadow(
+          0 0 5px var(--interaction-accent)
+        );
+    }
+  }
+
+  /* Parameter interaction */
+
+  :is(
+    .group-lab-control,
+    .diffusion-pro-control,
+    .org-explorer-control,
+    .sandbox-control
+  ) {
+    label,
+    output {
+      transition:
+        color 180ms var(--interaction-ease),
+        text-shadow 180ms var(--interaction-ease);
+    }
+
+    &:focus-within {
+      label {
+        color: #f8fafc;
+      }
+
+      output {
+        text-shadow:
+          0 0 12px var(--interaction-glow);
+      }
+    }
+  }
+
+  /* Ranking interactions */
+
+  .analytics-rank-row {
+    transition:
+      background-color 180ms var(--interaction-ease),
+      border-color 180ms var(--interaction-ease);
+
+    &:active {
+      background: var(--interaction-glow);
+    }
+  }
+
+  /* Answer interactions */
+
+  button.kc-option {
+    transition:
+      border-color 180ms var(--interaction-ease),
+      background-color 180ms var(--interaction-ease),
+      box-shadow 180ms var(--interaction-ease);
+
+    .kc-letter {
+      transition:
+        background-color 180ms var(--interaction-ease),
+        color 180ms var(--interaction-ease);
+    }
+
+    &:hover:not(:disabled) .kc-letter {
+      background: var(--interaction-accent);
+      color: #101624;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+  }
+
+  /* Progress indicators */
+
+  :is(
+    #quiz-progress-fill,
+    #kc-timer-fill,
+    .kc-topic-fill
+  ) {
+    transition:
+      width 250ms var(--interaction-ease),
+      background-color 180ms ease;
+  }
+
+  /* Result surfaces */
+
+  .kc-achievement {
+    transition:
+      border-color 180ms var(--interaction-ease),
+      background-color 180ms var(--interaction-ease);
+
+    &:hover {
+      border-color: var(--interaction-accent);
+    }
+  }
+}
+
+/* Pointer-specific enhancement */
+
+@media (hover: hover) and (pointer: fine) {
+  .reveal .scientific-slide :is(
+    .group-lab-shell,
+    .analytics-shell,
+    .diffusion-pro-shell,
+    .org-explorer-shell,
+    .sandbox-shell,
+    .kc-shell
+  ) {
+    :is(
+      .group-lab-stage,
+      .analytics-stage,
+      .diffusion-pro-stage,
+      .org-explorer-stage,
+      .sandbox-stage
+    ) {
+      transition:
+        border-color 240ms ease,
+        box-shadow 240ms ease;
+
+      &:hover {
+        border-color: color-mix(
+          in srgb,
+          var(--interaction-accent) 35%,
+          #263247
+        );
+
+        box-shadow:
+          0 14px 36px rgba(0, 0, 0, 0.22),
+          0 0 24px var(--interaction-glow);
+      }
+    }
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .scientific-slide :is(
+    .group-lab-shell,
+    .analytics-shell,
+    .diffusion-pro-shell,
+    .org-explorer-shell,
+    .sandbox-shell,
+    .kc-shell
+  ) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

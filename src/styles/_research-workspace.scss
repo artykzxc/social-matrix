@@ -1,0 +1,331 @@
+
+/* ==========================================================================
+   SOCIAL MATRIX
+   RESEARCH WORKSPACE 3.0
+   ========================================================================== */
+
+.reveal .scientific-slide :is(
+  .group-lab-shell,
+  .analytics-shell,
+  .diffusion-pro-shell,
+  .org-explorer-shell,
+  .sandbox-shell,
+  .kc-shell
+) {
+  --workspace-accent: var(--premium-accent, #38bdf8);
+
+  --workspace-border: color-mix(
+    in srgb,
+    var(--workspace-accent) 19%,
+    #263247
+  );
+
+  --workspace-tint: color-mix(
+    in srgb,
+    var(--workspace-accent) 6%,
+    transparent
+  );
+
+  --workspace-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  box-sizing: border-box;
+
+  /* Laboratory titles */
+
+  .scientific-title {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .chapter-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+  }
+
+  /* Research layouts */
+
+  :is(
+    .group-lab-layout,
+    .analytics-layout,
+    .diffusion-pro-layout,
+    .org-explorer-layout,
+    .sandbox-layout,
+    .kc-setup-layout,
+    .kc-results-layout
+  ) {
+    min-width: 0;
+
+    > * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+  }
+
+  /* Visualization stages */
+
+  :is(
+    .group-lab-stage,
+    .analytics-stage,
+    .diffusion-pro-stage,
+    .org-explorer-stage,
+    .sandbox-stage
+  ) {
+    position: relative;
+    isolation: isolate;
+
+    border: 1px solid var(--workspace-border);
+    border-radius: 18px;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 35%,
+        var(--workspace-tint),
+        transparent 75%
+      ),
+      #080e19;
+
+    box-shadow: var(--workspace-shadow);
+  }
+
+  /* Instrument headers */
+
+  :is(
+    .group-lab-header,
+    .analytics-stage-header,
+    .diffusion-pro-header,
+    .org-explorer-header,
+    .sandbox-header
+  ) {
+    position: relative;
+    align-items: center;
+
+    background: linear-gradient(
+      90deg,
+      var(--workspace-tint),
+      rgba(15, 23, 42, 0.65)
+    );
+
+    border-bottom-color: var(--workspace-border);
+
+    color: #aebcd0;
+    font-weight: 550;
+    letter-spacing: 0.09em;
+
+    > span:last-child {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* Sidebar panels */
+
+  :is(
+    .group-lab-controls,
+    .analytics-inspector,
+    .analytics-ranking-panel,
+    .diffusion-pro-sidebar,
+    .org-explorer-sidebar,
+    .sandbox-sidebar,
+    .kc-setup-main,
+    .kc-setup-side,
+    .kc-result-card
+  ) {
+    border-color: var(--workspace-border);
+    border-radius: 18px;
+
+    background:
+      radial-gradient(
+        ellipse at top left,
+        var(--workspace-tint),
+        transparent 65%
+      ),
+      linear-gradient(
+        145deg,
+        #151e2e,
+        #0b1120
+      );
+
+    box-shadow: var(--workspace-shadow);
+  }
+
+  /* Section identifiers */
+
+  :is(
+    .group-lab-scenario-label,
+    .analytics-kicker,
+    .diffusion-pro-kicker,
+    .kc-kicker
+  ) {
+    color: var(--workspace-accent);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  /* Contextual information */
+
+  :is(
+    .group-lab-selection,
+    .org-explorer-route,
+    .org-explorer-theory
+  ) {
+    border-top-color: var(--workspace-border);
+    background: rgba(15, 23, 42, 0.45);
+  }
+
+  .org-explorer-theory > div {
+    border-color: var(--workspace-border);
+    background: var(--workspace-tint);
+  }
+
+  /* Research insights */
+
+  :is(
+    .group-lab-insight,
+    .analytics-insight,
+    .diffusion-pro-insight,
+    .org-explorer-insight,
+    .sandbox-insight
+  ) {
+    position: relative;
+
+    border-left: 3px solid var(--workspace-accent);
+    border-radius: 0 10px 10px 0;
+
+    background: linear-gradient(
+      100deg,
+      var(--workspace-tint),
+      rgba(12, 19, 33, 0.65)
+    );
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    > span {
+      color: var(--workspace-accent);
+      font-weight: 650;
+      letter-spacing: 0.09em;
+    }
+
+    p {
+      color: #d4deed;
+    }
+  }
+
+  /* Academic notes */
+
+  :is(
+    .group-lab-note,
+    .analytics-note,
+    .diffusion-pro-note,
+    .org-explorer-note,
+    .sandbox-note,
+    .kc-note
+  ) {
+    color: #a3b1c6;
+    line-height: 1.4;
+  }
+}
+
+/* Knowledge Challenge — dedicated visual identity */
+
+.reveal section[data-module="research"] .kc-shell {
+  .kc-mode-grid button {
+    border-radius: 14px;
+
+    strong {
+      letter-spacing: -0.025em;
+    }
+
+    &[aria-pressed="true"] {
+      box-shadow:
+        inset 0 0 24px rgba(251, 191, 36, 0.045),
+        0 0 16px rgba(251, 191, 36, 0.06);
+    }
+  }
+
+  #quiz-question {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  button.kc-option {
+    border-radius: 13px;
+
+    background: linear-gradient(
+      145deg,
+      #172135,
+      #0e1624
+    );
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    &:hover:not(:disabled) {
+      border-color: #fbbf24;
+      background: #1c2535;
+    }
+
+    &.is-correct {
+      background: rgba(45, 212, 191, 0.09);
+      border-color: #2dd4bf;
+
+      box-shadow:
+        0 0 18px rgba(45, 212, 191, 0.08);
+    }
+
+    &.is-wrong {
+      background: rgba(251, 113, 133, 0.08);
+      border-color: #fb7185;
+
+      box-shadow:
+        0 0 18px rgba(251, 113, 133, 0.08);
+    }
+  }
+
+  .kc-letter {
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 9px;
+    font-weight: 700;
+  }
+
+  .kc-feedback {
+    background: linear-gradient(
+      100deg,
+      rgba(251, 191, 36, 0.065),
+      rgba(15, 23, 42, 0.65)
+    );
+  }
+
+  .kc-achievement {
+    border-radius: 10px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(251, 191, 36, 0.075),
+      rgba(15, 23, 42, 0.6)
+    );
+  }
+
+  .kc-achievement-icon {
+    text-shadow:
+      0 0 12px rgba(251, 191, 36, 0.22);
+  }
+
+  .kc-best {
+    background: linear-gradient(
+      90deg,
+      rgba(251, 191, 36, 0.065),
+      #101827
+    );
+
+    strong {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
