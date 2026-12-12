@@ -12,12 +12,15 @@
   "type": "module",
   "private": true,
   "dependencies": {
+    "d3": "^7.9.2",
     "gsap": "^3.15.1",
+    "lucide-static": "^1.91.0",
     "pixi.js": "^8.23.0",
     "reveal.js": "^6.0.2",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/d3": "^7.4.3",
     "@types/three": "^0.187.0",
     "sass": "^1.109.0",
     "typescript": "^7.0.2",
