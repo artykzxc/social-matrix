@@ -19,6 +19,16 @@ import { NetworkVisualizations }
 import { OrganizationVisualizations }
   from './visualizations/OrganizationVisualizations';
 
+import { ResearchSimulator }
+  from './visualizations/ResearchSimulator';
+
+import { KnowledgeChallenge }
+  from './interactions/KnowledgeChallenge';
+
+// ============================================================================
+// SOCIAL MATRIX — APPLICATION BOOTSTRAP
+// ============================================================================
+
 const registry = new SlideRegistry();
 
 const slides = document.querySelector<HTMLElement>(
@@ -33,13 +43,23 @@ if (slides) {
   );
 }
 
+// CORE
+
 const engine = new PresentationEngine();
 
 const orientation = new OrientationController();
 
+// SCIENTIFIC MODULES
+
 const networks = new NetworkVisualizations();
 
 const organizations = new OrganizationVisualizations();
+
+const research = new ResearchSimulator();
+
+const challenge = new KnowledgeChallenge();
+
+// INITIALIZATION
 
 orientation.initialize();
 
@@ -47,7 +67,11 @@ networks.initialize();
 
 organizations.initialize();
 
-engine.initialize().catch((error) => {
+research.initialize();
+
+challenge.initialize();
+
+engine.initialize().catch(error => {
 
   console.error(
     '[SOCIAL MATRIX] Initialization failed:',
@@ -63,9 +87,15 @@ engine.initialize().catch((error) => {
   }
 });
 
+// HOT MODULE REPLACEMENT
+
 if (import.meta.hot) {
 
   import.meta.hot.dispose(() => {
+
+    challenge.destroy();
+
+    research.destroy();
 
     organizations.destroy();
 
