@@ -1,0 +1,270 @@
+
+/* SOCIAL MATRIX — CINEMATIC EDITION */
+
+:root {
+  --cinematic-accent: #38bdf8;
+}
+
+/* Chapter announcements */
+
+.cinematic-chapter-overlay {
+  --chapter-color: #38bdf8;
+
+  position: fixed;
+  z-index: 80;
+
+  top: 58px;
+  left: 28px;
+
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+
+  max-width: calc(100vw - 56px);
+  padding: 16px 24px 16px 16px;
+
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(17, 24, 39, 0.97),
+    rgba(8, 13, 24, 0.94)
+  );
+
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cinematic-chapter-line {
+  width: 3px;
+  border-radius: 999px;
+
+  background: var(--chapter-color);
+
+  box-shadow:
+    0 0 16px var(--chapter-color);
+
+  transform-origin: top center;
+}
+
+.cinematic-chapter-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cinematic-chapter-number,
+.cinematic-chapter-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.cinematic-chapter-number {
+  color: var(--chapter-color);
+}
+
+.cinematic-chapter-title {
+  color: #f1f5f9;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.cinematic-chapter-label {
+  color: #94a3b8;
+}
+
+/* Genesis */
+
+.reveal .cinematic-genesis {
+  .matrix-title {
+    position: relative;
+    font-weight: 850;
+    letter-spacing: -0.055em;
+
+    text-shadow:
+      0 0 60px rgba(56, 189, 248, 0.08);
+  }
+
+  .matrix-title span {
+    background: linear-gradient(
+      110deg,
+      #38bdf8 5%,
+      #a5f3fc 35%,
+      #a78bfa 75%,
+      #818cf8
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+  }
+
+  .matrix-subtitle {
+    color: #e2e8f0;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  .matrix-hero-visual {
+    isolation: isolate;
+
+    background: radial-gradient(
+      ellipse at center,
+      rgba(56, 189, 248, 0.06),
+      transparent 72%
+    );
+
+    border: 0;
+    box-shadow: none;
+  }
+
+  .matrix-bottomline {
+    padding-top: 14px;
+
+    border-top: 1px solid
+      rgba(148, 163, 184, 0.12);
+
+    span {
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+
+    span:nth-child(1) {
+      color: #38bdf8;
+    }
+
+    span:nth-child(2) {
+      color: #a78bfa;
+    }
+
+    span:nth-child(3) {
+      color: #2dd4bf;
+    }
+  }
+}
+
+/* Convergence */
+
+.reveal .cinematic-convergence {
+  .finale-stage {
+    position: relative;
+    isolation: isolate;
+
+    border-color: rgba(167, 139, 250, 0.2);
+    border-radius: 24px;
+
+    background: radial-gradient(
+      ellipse at center,
+      rgba(139, 92, 246, 0.09),
+      rgba(5, 8, 16, 0.65) 75%
+    );
+  }
+
+  .finale-graphics {
+    opacity: 0.75;
+  }
+
+  .finale-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .finale-eyebrow {
+    color: #c4b5fd;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+
+  .finale-title {
+    font-weight: 850;
+    letter-spacing: -0.045em;
+
+    text-shadow:
+      0 4px 32px rgba(0, 0, 0, 0.6);
+  }
+
+  .finale-title span {
+    background: linear-gradient(
+      100deg,
+      #38bdf8,
+      #c4b5fd,
+      #2dd4bf
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    text-shadow: none;
+  }
+
+  .finale-content p {
+    color: #e2e8f0;
+
+    text-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+
+  .finale-summary {
+    article {
+      --summary-color: #38bdf8;
+
+      position: relative;
+      overflow: hidden;
+
+      border-top: 2px solid var(--summary-color);
+
+      background: linear-gradient(
+        145deg,
+        color-mix(
+          in srgb,
+          var(--summary-color) 7%,
+          #111827
+        ),
+        #0b1120
+      );
+
+      span {
+        color: var(--summary-color);
+        font-weight: 600;
+      }
+    }
+
+    article:nth-child(2) {
+      --summary-color: #a78bfa;
+    }
+
+    article:nth-child(3) {
+      --summary-color: #2dd4bf;
+    }
+  }
+
+  .academic-credit {
+    border-color: rgba(167, 139, 250, 0.22);
+
+    background: linear-gradient(
+      110deg,
+      rgba(56, 189, 248, 0.06),
+      rgba(139, 92, 246, 0.07),
+      rgba(45, 212, 191, 0.035)
+    );
+  }
+}
+
+body.hud-hidden .cinematic-chapter-overlay {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-chapter-overlay {
+    display: none;
+  }
+}
