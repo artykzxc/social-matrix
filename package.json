@@ -1,6 +1,6 @@
 {
   "name": "social-matrix",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SOCIAL MATRIX — Interactive sociology presentation and social network research laboratory",
   "scripts": {
     "dev": "vite",
