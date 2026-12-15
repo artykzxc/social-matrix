@@ -1,0 +1,33 @@
+/* SOCIAL MATRIX — Refinement 01: visual foundation */
+.reveal .scientific-slide .slide-shell:not([class*="-shell"]) {
+  --editorial-text: #edf2fa;
+  --editorial-muted: #c0cddd;
+
+  .scientific-title {
+    color: #f8fafc;
+    letter-spacing: -0.035em;
+  }
+  .chapter-label { letter-spacing: 0.13em; }
+  .scientific-card, .comparison-card, .feature-card {
+    background: linear-gradient(145deg,
+      color-mix(in srgb, var(--accent, #38bdf8) 7%, #142033),
+      #0c1423 75%);
+    border-color: color-mix(in srgb, var(--accent, #38bdf8) 26%, #344257);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.055),
+      0 12px 30px rgba(0,0,0,.22);
+  }
+  .scientific-card::before, .comparison-card::before, .feature-card::before {
+    width: 64px;
+  }
+  .scientific-visual, .visual-frame {
+    border-color: color-mix(in srgb, var(--accent, #38bdf8) 28%, #344257);
+    box-shadow: inset 0 0 36px rgba(0,0,0,.16), 0 12px 30px rgba(0,0,0,.2);
+  }
+  .scientific-caption {
+    color: #d2deed;
+    font-size: 13px;
+    letter-spacing: .045em;
+    background: rgba(6,8,16,.88);
+  }
+  .concept-callout__text { color: var(--editorial-text); }
+}
