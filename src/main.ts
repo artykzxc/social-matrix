@@ -1,8 +1,4 @@
-import { mountUniversityEcosystem3D } from './graphics/three/UniversityEcosystem3D';
-import { mountOrganizationHierarchy3D } from './graphics/three/OrganizationHierarchy3D';
-import { mountReferenceGroups3D } from './graphics/three/ReferenceGroups3D';
-import { mountDualStructure3D } from './graphics/three/DualStructure3D';
-import { mountWeakTies3D } from './graphics/three/WeakTies3D';
+import { mountLazyScientificScenes } from './graphics/three/LazyScientificScenes';
 
 import 'reveal.js/reset.css';
 import 'reveal.js/reveal.css';
@@ -72,13 +68,9 @@ orientation.initialize();
 networks.initialize();
 
 organizations.initialize();
-const destroyOrganizationHierarchy3D = mountOrganizationHierarchy3D();
-const destroyUniversityEcosystem3D = mountUniversityEcosystem3D();
 
 mountScientificMotion();
-const destroyReferenceGroups3D = mountReferenceGroups3D();
-const destroyDualStructure3D = mountDualStructure3D();
-const destroyWeakTies3D = mountWeakTies3D();
+const destroyLazyScientificScenes = mountLazyScientificScenes();
 
 research.initialize();
 
@@ -105,22 +97,18 @@ engine.initialize().catch(error => {
 if (import.meta.hot) {
 
   import.meta.hot.dispose(() => {
+    destroyLazyScientificScenes();
 
-    destroyDualStructure3D();
     challenge.destroy();
 
     research.destroy();
 
-    destroyUniversityEcosystem3D();
-    destroyOrganizationHierarchy3D();
     organizations.destroy();
 
-    destroyWeakTies3D();
     networks.destroy();
 
     orientation.destroy();
 
-    destroyReferenceGroups3D();
     engine.destroy();
   });
 }

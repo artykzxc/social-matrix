@@ -26,5 +26,17 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: false,
     cssCodeSplit: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-three', test: /[\\/]node_modules[\\/]three[\\/]/ },
+            { name: 'vendor-d3', test: /[\\/]node_modules[\\/](?:d3(?:-[^\/]+)?|internmap|delaunator|robust-predicates)[\\/]/ },
+            { name: 'vendor-gsap', test: /[\\/]node_modules[\\/]gsap[\\/]/ },
+            { name: 'vendor-reveal', test: /[\\/]node_modules[\\/]reveal\.js[\\/]/ },
+          ],
+        },
+      },
+    },
   },
 });

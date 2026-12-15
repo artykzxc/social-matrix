@@ -1,3 +1,4 @@
+import { adaptResolution } from './AdaptiveResolution';
 import * as THREE from 'three';
 
 export function mountReferenceGroups3D(): () => void {
@@ -47,7 +48,7 @@ export function mountReferenceGroups3D(): () => void {
         nodes.forEach((n,i)=>n.scale.setScalar(Math.max(.001,Math.min(1,(t-i*.15)*2.5))*(i===4?1+.10*Math.sin(t*4):1)));
         rings.forEach((r,i)=>{r.rotation.z=t*(i%2?.35:-.28)+i;r.rotation.y=.5+i*.4+t*.22;});
         pulses.forEach((stream,i)=>stream.forEach((p,j)=>{const f=((t*.58+i*.23)%1)-j*.035;p.visible=!reduced.matches&&t>1.4&&f>=0;p.position.lerpVectors(points[i]!,points[4]!,Math.max(0,f));}));
-        renderer.render(scene,camera);
+        adaptResolution(renderer);renderer.render(scene,camera);
         labels.forEach((l,i)=>{const p=nodes[i]!.getWorldPosition(new THREE.Vector3());p.y-=i===4?.82:.57;p.project(camera);l.style.left=`${(p.x+1)*50}%`;l.style.top=`${(1-p.y)*50}%`;l.style.opacity=t>i*.15+.4?'1':'0';});
         if(!reduced.matches)frame=requestAnimationFrame(draw);
       }catch(e){console.warn('[ReferenceGroups3D]',e);failed=true;stop();}

@@ -1,3 +1,4 @@
+import { adaptResolution } from './AdaptiveResolution';
 import * as THREE from 'three';
 
 export function mountDualStructure3D(): () => void {
@@ -70,11 +71,12 @@ export function mountDualStructure3D(): () => void {
     if(!active)return;
     try {
       const t=reduced.matches?10:(now-start)/1000;
+      const adaptiveRatio=adaptResolution(renderer);
       groups.forEach((g,k)=>{
         groups.forEach((other,j)=>other.visible=j===k);
         const host=panels[k]!,canvas=canvases[k]!,ctx=contexts[k];
         const w=host.clientWidth,h=host.clientHeight;if(!w||!h||!ctx)throw Error('Canvas unavailable');
-        const ratio=Math.min(Math.max(devicePixelRatio,1.5),2);const pw=Math.round(w*ratio),ph=Math.round(h*ratio);
+        const ratio=adaptiveRatio;const pw=Math.round(w*ratio),ph=Math.round(h*ratio);
         if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
         renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,0,Math.max(5.25,10.2/camera.aspect));camera.lookAt(0,0,0);camera.updateProjectionMatrix();
         g.rotation.y=reduced.matches?.35:(k===0?.34+Math.sin(t*.65)*.28:Math.sin(t*.48)*.95);g.rotation.x=k===0?.20:.28;

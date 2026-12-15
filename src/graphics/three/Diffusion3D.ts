@@ -1,3 +1,4 @@
+import { adaptResolution } from './AdaptiveResolution';
 import * as THREE from 'three';
 type Node = {id:string;group:number;x:number;y:number};
 type Edge = {source:string;target:string;bridge:boolean};
@@ -53,6 +54,6 @@ export class Diffusion3D {
   private sync=()=>{if(this.failed||document.hidden||!this.slide?.classList.contains('present')||!this.host.clientWidth||!this.host.clientHeight){this.stop();return;}cancelAnimationFrame(this.frame);const w=this.host.clientWidth,h=this.host.clientHeight;this.camera.aspect=w/h;this.camera.position.set(0,0,Math.max(8.7,15/this.camera.aspect));this.camera.lookAt(0,0,0);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);this.layer.style.display='block';try{this.draw(performance.now());if(this.svg){this.svg.style.visibility='hidden';this.svg.setAttribute('aria-hidden','true');}}catch{this.failed=true;this.stop();}};
   private draw=(now:number)=>{const t=this.reduced.matches?0:now/1000;const q=Math.min(1,(now-this.start)/Math.max(1,this.duration));this.world.rotation.y=.18+Math.sin(t*.5)*.24;this.world.rotation.x=.12+Math.sin(t*.35)*.12;this.world.updateMatrixWorld(true);for(const [id,g] of this.nodes){const p=g.getWorldPosition(new THREE.Vector3()).project(this.camera);const l=this.labels.get(id)!;l.style.left=`${(p.x*.5+.5)*100}%`;l.style.top=`${(-p.y*.5+.5)*100}%`;}
     for(const ring of this.rings){ring.rotation.set(.6,t*.7,0);ring.scale.setScalar(1+(this.reduced.matches?0:q*.6));}
-    for(const s of this.signals)s.trail.forEach((m,i)=>{const f=q-i*.075;m.visible=!this.reduced.matches&&f>=0&&f<1&&q<1;m.position.lerpVectors(s.a,s.b,Math.max(0,Math.min(1,f)));});this.renderer.render(this.scene,this.camera);if(!this.reduced.matches)this.frame=requestAnimationFrame(this.draw);};
+    for(const s of this.signals)s.trail.forEach((m,i)=>{const f=q-i*.075;m.visible=!this.reduced.matches&&f>=0&&f<1&&q<1;m.position.lerpVectors(s.a,s.b,Math.max(0,Math.min(1,f)));});adaptResolution(this.renderer);this.renderer.render(this.scene,this.camera);if(!this.reduced.matches)this.frame=requestAnimationFrame(this.draw);};
   destroy(){this.stop();this.observer.disconnect();this.resize.disconnect();document.removeEventListener('visibilitychange',this.sync);this.reduced.removeEventListener('change',this.sync);this.renderer.domElement.removeEventListener('webglcontextlost',this.lost);this.clear();this.renderer.dispose();this.renderer.forceContextLoss();this.layer.remove();this.host.style.position=this.originalPosition;}
 }

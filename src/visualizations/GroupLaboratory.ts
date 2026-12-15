@@ -1,6 +1,7 @@
 
 import * as d3 from 'd3';
-import { GroupLab3D } from './GroupLab3D';
+import type { GroupLab3D } from './GroupLab3D';
+import { watchInteractiveScene, interactiveSceneActive } from './InteractiveSceneLifecycle';
 
 interface GroupNode {
   id: number;
@@ -32,6 +33,32 @@ export class GroupLaboratory {
   private controller: AbortController | null = null;
 
   private graphics: GroupLab3D | null = null;
+  private sceneClass: typeof GroupLab3D | null = null;
+  private sceneLoading = false;
+  private sceneFailed = false;
+
+  private ensureScene(host: HTMLElement): boolean {
+    if (!interactiveSceneActive(host) || !this.controller) return false;
+    if (this.sceneClass) return true;
+    if (this.sceneLoading || this.sceneFailed) return false;
+    this.sceneLoading = true;
+    const controller = this.controller;
+    void import('./GroupLab3D').then(module => {
+      this.sceneClass = module.GroupLab3D;
+    }).catch(error => {
+      this.sceneFailed = true;
+      console.warn('[GroupLab3D] SVG fallback', error);
+    }).finally(() => {
+      this.sceneLoading = false;
+      if (this.controller === controller && !controller.signal.aborted && interactiveSceneActive(host)) this.render();
+      else if (this.controller && !this.controller.signal.aborted) {
+        const current = document.getElementById('group-lab-canvas');
+        if (current && interactiveSceneActive(current)) this.render();
+      }
+    });
+    return false;
+  }
+
 
   private members = 6;
 
@@ -58,6 +85,15 @@ export class GroupLaboratory {
     this.controller = new AbortController();
 
     const signal = this.controller.signal;
+    const sceneHost = document.getElementById('group-lab-canvas')!;
+    watchInteractiveScene(sceneHost, signal, () => {
+      if (!interactiveSceneActive(sceneHost)) {
+        this.graphics?.destroy();
+        this.graphics = null;
+      } else if (!this.graphics && !this.sceneFailed) {
+        this.render();
+      }
+    });
 
     const controls = [
       'group-members-control',
@@ -729,8 +765,10 @@ export class GroupLaboratory {
       });
 
     highlight();
+    if (!interactiveSceneActive(container)) return;
+    if (!this.ensureScene(container) || !this.sceneClass) return;
     try {
-      this.graphics = new GroupLab3D(container, this.nodes, this.links, id => {
+      this.graphics = new this.sceneClass(container, this.nodes, this.links, id => {
         const node = this.nodes.find(item => item.id === id);
         if (node) select(node);
       });

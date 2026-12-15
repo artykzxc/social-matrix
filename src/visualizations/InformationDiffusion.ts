@@ -1,7 +1,8 @@
 
 import * as d3 from 'd3';
 import gsap from 'gsap';
-import { Diffusion3D } from '../graphics/three/Diffusion3D';
+import type { Diffusion3D } from '../graphics/three/Diffusion3D';
+import { watchInteractiveScene, interactiveSceneActive } from './InteractiveSceneLifecycle';
 
 type Topology = 'isolated' | 'balanced' | 'connected';
 
@@ -70,6 +71,32 @@ const POSITIONS = new Map(
 export class InformationDiffusion {
 
   private graphics: Diffusion3D | null = null;
+  private sceneClass: typeof Diffusion3D | null = null;
+  private sceneLoading = false;
+  private sceneFailed = false;
+
+  private ensureScene(host: HTMLElement): boolean {
+    if (!interactiveSceneActive(host) || !this.controller) return false;
+    if (this.sceneClass) return true;
+    if (this.sceneLoading || this.sceneFailed) return false;
+    this.sceneLoading = true;
+    const controller = this.controller;
+    void import('../graphics/three/Diffusion3D').then(module => {
+      this.sceneClass = module.Diffusion3D;
+    }).catch(error => {
+      this.sceneFailed = true;
+      console.warn('[Diffusion3D] SVG fallback', error);
+    }).finally(() => {
+      this.sceneLoading = false;
+      if (this.controller === controller && !controller.signal.aborted && interactiveSceneActive(host)) this.renderGraph();
+      else if (this.controller && !this.controller.signal.aborted) {
+        const current = document.getElementById('diffusion-pro-graph');
+        if (current && interactiveSceneActive(current)) this.renderGraph();
+      }
+    });
+    return false;
+  }
+
 
   private controller: AbortController | null = null;
 
@@ -122,6 +149,15 @@ export class InformationDiffusion {
     this.controller = new AbortController();
 
     const signal = this.controller.signal;
+    const sceneHost = document.getElementById('diffusion-pro-graph')!;
+    watchInteractiveScene(sceneHost, signal, () => {
+      if (!interactiveSceneActive(sceneHost)) {
+        this.graphics?.destroy();
+        this.graphics = null;
+      } else if (!this.graphics && !this.sceneFailed) {
+        this.renderGraph();
+      }
+    });
 
     const bind = (
       id: string,
@@ -759,8 +795,14 @@ export class InformationDiffusion {
 
       .attr('pointer-events', 'none');
 
+    if (!interactiveSceneActive(container)) {
+      this.graphics?.destroy();
+      this.graphics = null;
+      return;
+    }
+    if (!this.ensureScene(container) || !this.sceneClass) return;
     try {
-      this.graphics ??= new Diffusion3D(container, id => { this.source = id; this.reset(); });
+      this.graphics ??= new this.sceneClass(container, id => { this.source = id; this.reset(); });
       this.graphics.update(NODES, this.edges, this.source, this.reached, this.fresh, this.transmissions, this.interval);
     } catch (error) {
       this.graphics?.destroy();

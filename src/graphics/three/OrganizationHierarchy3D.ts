@@ -1,3 +1,4 @@
+import { adaptResolution } from './AdaptiveResolution';
 import * as THREE from 'three';
 
 export function mountOrganizationHierarchy3D(): () => void {
@@ -63,7 +64,7 @@ export function mountOrganizationHierarchy3D(): () => void {
       blocks.forEach((g,i)=>{const delay=i===0?0:i<3?.65:1.3;const f=Math.min(1,Math.max(0,(t-delay)*2));g.scale.setScalar(Math.max(.001,1-Math.pow(1-f,3)));labels[i]!.style.opacity=f>.6?'1':'0';});
       links.forEach((g,i)=>{g.visible=t>(i<2?.65:1.3);});
       streams.forEach((s,i)=>s.forEach((m,j)=>{const f=((t*.65+(i<2?.0:.55))%1)-j*.045;m.visible=!reduced.matches&&t>2&&f>=0;m.position.copy(curves[i]!.getPoint(Math.max(0,f)));}));
-      renderer.render(scene,camera);
+      adaptResolution(renderer);renderer.render(scene,camera);
       blocks.forEach((g,i)=>{const p=g.getWorldPosition(new THREE.Vector3());p.z+=.48;p.project(camera);labels[i]!.style.left=`${(p.x+1)*50}%`;labels[i]!.style.top=`${(1-p.y)*50}%`;});
     }
     function tick(now:number){try{draw(now);if(!reduced.matches)frame=requestAnimationFrame(tick);}catch(e){console.warn('[Organization3D]',e);failed=true;stop();}}

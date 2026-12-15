@@ -1,6 +1,7 @@
 
 import * as d3 from 'd3';
-import { Analytics3D } from '../graphics/three/Analytics3D';
+import type { Analytics3D } from '../graphics/three/Analytics3D';
+import { watchInteractiveScene, interactiveSceneActive } from './InteractiveSceneLifecycle';
 
 type Metric = 'degree' | 'betweenness' | 'closeness';
 
@@ -57,6 +58,32 @@ const METRIC_DESCRIPTIONS: Record<Metric, string> = {
 export class NetworkAnalytics {
 
   private visual3D: Analytics3D | null = null;
+  private sceneClass: typeof Analytics3D | null = null;
+  private sceneLoading = false;
+  private sceneFailed = false;
+
+  private ensureScene(host: HTMLElement): boolean {
+    if (!interactiveSceneActive(host) || !this.controller) return false;
+    if (this.sceneClass) return true;
+    if (this.sceneLoading || this.sceneFailed) return false;
+    this.sceneLoading = true;
+    const controller = this.controller;
+    void import('../graphics/three/Analytics3D').then(module => {
+      this.sceneClass = module.Analytics3D;
+    }).catch(error => {
+      this.sceneFailed = true;
+      console.warn('[Analytics3D] SVG fallback', error);
+    }).finally(() => {
+      this.sceneLoading = false;
+      if (this.controller === controller && !controller.signal.aborted && interactiveSceneActive(host)) this.renderGraph();
+      else if (this.controller && !this.controller.signal.aborted) {
+        const current = document.getElementById('analytics-graph');
+        if (current && interactiveSceneActive(current)) this.renderGraph();
+      }
+    });
+    return false;
+  }
+
 
   private controller: AbortController | null = null;
 
@@ -89,6 +116,15 @@ export class NetworkAnalytics {
     this.controller = new AbortController();
 
     const signal = this.controller.signal;
+    const sceneHost = document.getElementById('analytics-graph')!;
+    watchInteractiveScene(sceneHost, signal, () => {
+      if (!interactiveSceneActive(sceneHost)) {
+        this.visual3D?.destroy();
+        this.visual3D = null;
+      } else if (!this.visual3D && !this.sceneFailed) {
+        this.renderGraph();
+      }
+    });
 
     document.querySelectorAll<HTMLButtonElement>(
       '[data-analytics-metric]',
@@ -823,8 +859,14 @@ export class NetworkAnalytics {
           )[NODES.indexOf(node)]?.focus();
         }
       });
+    if (!interactiveSceneActive(container)) {
+      this.visual3D?.destroy();
+      this.visual3D = null;
+      return;
+    }
+    if (!this.ensureScene(container) || !this.sceneClass) return;
     try {
-      this.visual3D ??= new Analytics3D(container, id => this.selectNode(id));
+      this.visual3D ??= new this.sceneClass(container, id => this.selectNode(id));
       this.visual3D.update(NODES.map(n => ({...n, score: this.score(n.id)})), this.edges, this.selected, path, neighbors);
     } catch (error) {
       this.visual3D?.destroy();

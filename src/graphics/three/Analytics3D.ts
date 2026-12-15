@@ -1,3 +1,4 @@
+import { adaptResolution } from './AdaptiveResolution';
 import * as THREE from 'three';
 
 type Node = {id:string;x:number;y:number;score:number};
@@ -58,6 +59,6 @@ export class Analytics3D {
   private stop(){cancelAnimationFrame(this.frame);this.frame=0;this.layer.style.display='none';if(this.svg){this.svg.style.visibility='';this.svg.removeAttribute('aria-hidden');}}
   private sync=()=>{if(this.failed||document.hidden||!this.slide?.classList.contains('present')||!this.host.clientWidth||!this.host.clientHeight){this.stop();return;}cancelAnimationFrame(this.frame);this.frame=0;const w=this.host.clientWidth,h=this.host.clientHeight;this.camera.aspect=w/h;this.camera.position.set(0,0,Math.max(6.8,9.8/this.camera.aspect));this.camera.lookAt(0,0,0);this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);this.layer.style.display='block';try{this.draw(performance.now());if(this.svg){this.svg.style.visibility='hidden';this.svg.setAttribute('aria-hidden','true');}}catch{this.failed=true;this.stop();}};
   private draw=(now:number)=>{const t=this.reduced.matches?0:now/1000;this.group.rotation.y=.16+Math.sin(t*.55)*.32;this.group.rotation.x=.09+Math.sin(t*.4)*.12;this.group.updateMatrixWorld(true);for(const [id,g] of this.nodes){const ring=g.children[2]!;ring.rotation.z=t*.6;const v=g.getWorldPosition(new THREE.Vector3()).project(this.camera);const l=this.labels.get(id)!;l.style.left=`${(v.x*.5+.5)*100}%`;l.style.top=`${(-v.y*.5+.5)*100}%`;}
-    for(const p of this.pulses){const q=((t*.65-p.phase)%1+1)%1;p.mesh.position.lerpVectors(p.a,p.b,q);p.mesh.visible=!this.reduced.matches;}this.renderer.render(this.scene,this.camera);if(!this.reduced.matches)this.frame=requestAnimationFrame(this.draw);};
+    for(const p of this.pulses){const q=((t*.65-p.phase)%1+1)%1;p.mesh.position.lerpVectors(p.a,p.b,q);p.mesh.visible=!this.reduced.matches;}adaptResolution(this.renderer);this.renderer.render(this.scene,this.camera);if(!this.reduced.matches)this.frame=requestAnimationFrame(this.draw);};
   destroy(){this.stop();this.observer.disconnect();this.resizeObserver.disconnect();document.removeEventListener('visibilitychange',this.sync);this.reduced.removeEventListener('change',this.sync);this.renderer.domElement.removeEventListener('webglcontextlost',this.lost);this.clear();this.renderer.dispose();this.renderer.forceContextLoss();this.layer.remove();this.host.style.position=this.originalPosition;}
 }
