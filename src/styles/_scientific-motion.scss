@@ -1,0 +1,28 @@
+// Motion is decorative, scoped to the selected diagrams and active slide.
+.sm-motion-pulse { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal:not(.overview) section.present .sm-motion {
+    .sm-motion-node {
+      animation: sm-node-arrive .65s ease-out var(--sm-delay, 0s) backwards;
+    }
+    .sm-motion-edge {
+      animation: sm-edge-arrive .8s ease-out var(--sm-delay, 0s) backwards;
+    }
+    .sm-motion-pulse {
+      stroke-dasharray: 8 92;
+      stroke-linecap: round;
+      animation: sm-link-pulse 4.8s linear var(--sm-pulse-delay, 2s) infinite;
+    }
+    .sm-motion-pulse--reverse { animation-direction: reverse; }
+  }
+}
+@keyframes sm-node-arrive {
+  from { opacity: 0; filter: brightness(1.65); }
+}
+@keyframes sm-edge-arrive { from { opacity: 0; } }
+@keyframes sm-link-pulse {
+  0% { stroke-dashoffset: 8; opacity: 0; }
+  5% { opacity: .9; }
+  35% { stroke-dashoffset: -100; opacity: .9; }
+  40%, 100% { stroke-dashoffset: -108; opacity: 0; }
+}

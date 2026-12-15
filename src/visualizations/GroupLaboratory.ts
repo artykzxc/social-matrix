@@ -1,5 +1,6 @@
 
 import * as d3 from 'd3';
+import { GroupLab3D } from './GroupLab3D';
 
 interface GroupNode {
   id: number;
@@ -29,6 +30,8 @@ const CENTERS = [
 export class GroupLaboratory {
 
   private controller: AbortController | null = null;
+
+  private graphics: GroupLab3D | null = null;
 
   private members = 6;
 
@@ -500,6 +503,8 @@ export class GroupLaboratory {
 
     if (!container) return;
 
+    this.graphics?.destroy();
+    this.graphics = null;
     container.replaceChildren();
 
     const svg = d3.select(container)
@@ -690,6 +695,7 @@ export class GroupLaboratory {
         ) ? 1 : 0.06;
       });
 
+      this.graphics?.highlight(this.selected, neighbors);
       this.updateSelection();
     };
 
@@ -723,6 +729,13 @@ export class GroupLaboratory {
       });
 
     highlight();
+    try {
+      this.graphics = new GroupLab3D(container, this.nodes, this.links, id => {
+        const node = this.nodes.find(item => item.id === id);
+        if (node) select(node);
+      });
+      highlight();
+    } catch (error) { console.warn("GroupLab3D fallback", error); }
   }
 
   private setText(
@@ -740,6 +753,8 @@ export class GroupLaboratory {
 
   destroy(): void {
 
+    this.graphics?.destroy();
+    this.graphics = null;
     this.controller?.abort();
 
     this.controller = null;

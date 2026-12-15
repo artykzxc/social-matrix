@@ -1,6 +1,7 @@
 
 import * as d3 from 'd3';
 import gsap from 'gsap';
+import { Diffusion3D } from '../graphics/three/Diffusion3D';
 
 type Topology = 'isolated' | 'balanced' | 'connected';
 
@@ -67,6 +68,8 @@ const POSITIONS = new Map(
 );
 
 export class InformationDiffusion {
+
+  private graphics: Diffusion3D | null = null;
 
   private controller: AbortController | null = null;
 
@@ -755,6 +758,15 @@ export class InformationDiffusion {
       .attr('class', 'diffusion-pro-pulses')
 
       .attr('pointer-events', 'none');
+
+    try {
+      this.graphics ??= new Diffusion3D(container, id => { this.source = id; this.reset(); });
+      this.graphics.update(NODES, this.edges, this.source, this.reached, this.fresh, this.transmissions, this.interval);
+    } catch (error) {
+      this.graphics?.destroy();
+      this.graphics = null;
+      console.warn('[Diffusion3D] SVG fallback', error);
+    }
   }
 
   // ======================================================
@@ -1161,6 +1173,9 @@ export class InformationDiffusion {
   // ======================================================
 
   destroy(): void {
+
+    this.graphics?.destroy();
+    this.graphics = null;
 
     this.pause();
 

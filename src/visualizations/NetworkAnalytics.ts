@@ -1,5 +1,6 @@
 
 import * as d3 from 'd3';
+import { Analytics3D } from '../graphics/three/Analytics3D';
 
 type Metric = 'degree' | 'betweenness' | 'closeness';
 
@@ -54,6 +55,8 @@ const METRIC_DESCRIPTIONS: Record<Metric, string> = {
 };
 
 export class NetworkAnalytics {
+
+  private visual3D: Analytics3D | null = null;
 
   private controller: AbortController | null = null;
 
@@ -820,6 +823,14 @@ export class NetworkAnalytics {
           )[NODES.indexOf(node)]?.focus();
         }
       });
+    try {
+      this.visual3D ??= new Analytics3D(container, id => this.selectNode(id));
+      this.visual3D.update(NODES.map(n => ({...n, score: this.score(n.id)})), this.edges, this.selected, path, neighbors);
+    } catch (error) {
+      this.visual3D?.destroy();
+      this.visual3D = null;
+      console.warn('[Analytics3D] SVG fallback', error);
+    }
   }
 
   // ======================================================
@@ -1054,6 +1065,8 @@ export class NetworkAnalytics {
   }
 
   destroy(): void {
+    this.visual3D?.destroy();
+    this.visual3D = null;
 
     this.controller?.abort();
 
