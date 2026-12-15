@@ -77,18 +77,18 @@ export class GSAPEngine {
 
       rise: {
         opacity: 0,
-        y: direction.distance,
+        y: direction.distance * 1.25,
         scale: direction.scale,
       },
 
       left: {
         opacity: 0,
-        x: -direction.distance * 1.3,
+        x: -direction.distance * 1.8,
       },
 
       right: {
         opacity: 0,
-        x: direction.distance * 1.3,
+        x: direction.distance * 1.8,
       },
 
       scale: {
@@ -99,7 +99,7 @@ export class GSAPEngine {
       blur: {
         opacity: 0,
         y: 12,
-        filter: 'blur(7px)',
+        scale: 0.97,
       },
 
       fade: {
@@ -109,6 +109,7 @@ export class GSAPEngine {
       reveal: {
         opacity: 0,
         clipPath: 'inset(0 100% 0 0)',
+        x: -16,
       },
 
       assemble: {
@@ -125,8 +126,8 @@ export class GSAPEngine {
 
       cinematic: {
         opacity: 0,
-        scale: 0.94,
-        filter: 'blur(4px)',
+        scale: 0.92,
+        y: 18,
       },
     };
   }
@@ -231,7 +232,7 @@ export class GSAPEngine {
       }
 
       return !element.parentElement?.closest(
-        '[data-animate], ' + VISUAL_SELECTOR,
+        '[data-animate], ' + VISUAL_SELECTOR + ',' + CARD_SELECTOR,
       );
     });
 
@@ -397,6 +398,7 @@ export class GSAPEngine {
           opacity: 1,
 
           duration: target.duration,
+          force3D: true,
 
           ease: direction.ease,
         };

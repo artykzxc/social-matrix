@@ -24,7 +24,7 @@
 
   opacity: 0;
 
-  background: transparent;
+  background: radial-gradient(ellipse at center, transparent 45%, color-mix(in srgb, var(--transition-color) 12%, transparent) 100%);
 
   isolation: isolate;
 }
@@ -55,7 +55,7 @@
       in srgb,
       var(--transition-color) 35%,
       transparent
-    ) 47%,
+    ) 44%,
 
     color-mix(
       in srgb,
@@ -67,11 +67,12 @@
       in srgb,
       var(--transition-color) 20%,
       transparent
-    ) 53%,
+    ) 56%,
 
     transparent 75%
   );
 
+  box-shadow: inset 0 0 80px color-mix(in srgb, var(--transition-color) 8%, transparent);
   will-change: transform, opacity;
 }
 

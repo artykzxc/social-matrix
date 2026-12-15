@@ -99,7 +99,7 @@ export class TransitionManager {
 
     const intensity = chapterChanged
       ? motion.transitionIntensity
-      : motion.transitionIntensity * 0.5;
+      : motion.transitionIntensity * 0.75;
 
     this.overlay.style.setProperty(
 
@@ -132,12 +132,12 @@ export class TransitionManager {
       this.beam,
 
       {
-        xPercent: -140 * sign,
-        opacity: 0.5,
+        xPercent: -115 * sign,
+        opacity: 0.8,
       },
 
       {
-        xPercent: 140 * sign,
+        xPercent: 115 * sign,
         opacity: 1,
         duration,
         ease: 'power2.inOut',

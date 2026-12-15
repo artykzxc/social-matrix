@@ -126,11 +126,14 @@ export class ParticleField {
       const alpha =
         particle.opacity * pulse * intensity;
 
+      const depth = Math.min(1, particle.radius / 2) * (1 - Math.min(1, connections));
+      const x = particle.x + pointer.x * depth * 18;
+      const y = particle.y + pointer.y * depth * 18;
       context.beginPath();
 
       context.arc(
-        particle.x,
-        particle.y,
+        x,
+        y,
         particle.radius * 3,
         0,
         Math.PI * 2,
@@ -142,8 +145,8 @@ export class ParticleField {
       context.beginPath();
 
       context.arc(
-        particle.x,
-        particle.y,
+        x,
+        y,
         particle.radius,
         0,
         Math.PI * 2,

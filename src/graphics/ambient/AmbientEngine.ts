@@ -215,7 +215,7 @@ export class AmbientEngine {
 
     this.pixelRatio = Math.min(
       window.devicePixelRatio || 1,
-      1.5,
+      Math.min(1.5, Math.sqrt(2400000 / (this.width * this.height))),
     );
 
     this.canvas.width =
@@ -321,20 +321,49 @@ export class AmbientEngine {
       0.85 + Math.sin(this.elapsed * 0.45) * 0.15;
 
     this.drawLight(
-      this.width * 0.12 + this.pointer.x * 45,
+      this.width * 0.12 + this.pointer.x * 45 + Math.sin(this.elapsed * 0.16) * this.width * 0.045,
       this.height * 0.15 + this.pointer.y * 30,
       size * 0.65,
       this.primary,
-      0.13 * this.intensity * breathing,
+      0.18 * this.intensity * breathing,
     );
 
     this.drawLight(
       this.width * 0.88 - this.pointer.x * 40,
-      this.height * 0.75 - this.pointer.y * 30,
+      this.height * 0.75 - this.pointer.y * 30 + Math.cos(this.elapsed * 0.19) * this.height * 0.05,
       size * 0.62,
       this.secondary,
-      0.16 * this.intensity * breathing,
+      0.20 * this.intensity * breathing,
     );
+  }
+
+  // Decorative edge currents: never encode scientific data.
+  private drawCurrents(): void {
+    const ctx = this.context;
+    if (!ctx) return;
+    const w = this.width, h = this.height;
+    const t = this.elapsed * this.speed;
+    ctx.save();
+    for (let side = 0; side < 2; side++) {
+      const color = side === 0 ? this.primary : this.secondary;
+      const edge = side === 0 ? 0 : h;
+      const sign = side === 0 ? 1 : -1;
+      for (let layer = 0; layer < 4; layer++) {
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const u = i / 48;
+          const envelope = Math.sin(Math.PI * u);
+          const y = edge + sign * h * (0.035 + layer * 0.022 +
+            envelope * (0.045 + 0.035 * Math.sin(u * 8 + t * 0.5 + layer * 0.7)));
+          const x = u * w;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = rgba(color, this.intensity * (0.12 - layer * 0.018));
+        ctx.lineWidth = layer === 0 ? 1.6 : 0.8;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
   }
 
   private drawGeometry(
@@ -543,6 +572,7 @@ export class AmbientEngine {
     );
 
     this.drawLighting();
+    this.drawCurrents();
 
     GEOMETRIES.forEach((geometry, index) => {
       this.drawGeometry(

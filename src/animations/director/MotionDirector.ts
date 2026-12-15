@@ -24,7 +24,7 @@ const DIRECTIONS = {
     ease: 'expo.out',
     visualDelay: 0.15,
     transitionDuration: 0.85,
-    transitionIntensity: 0.32,
+    transitionIntensity: 0.42,
   },
 
   organic: {
@@ -37,7 +37,7 @@ const DIRECTIONS = {
     ease: 'power3.out',
     visualDelay: 0.12,
     transitionDuration: 0.65,
-    transitionIntensity: 0.22,
+    transitionIntensity: 0.34,
   },
 
   network: {
@@ -50,7 +50,7 @@ const DIRECTIONS = {
     ease: 'power4.out',
     visualDelay: 0.08,
     transitionDuration: 0.55,
-    transitionIntensity: 0.28,
+    transitionIntensity: 0.38,
   },
 
   structure: {
@@ -63,7 +63,7 @@ const DIRECTIONS = {
     ease: 'power3.out',
     visualDelay: 0.15,
     transitionDuration: 0.7,
-    transitionIntensity: 0.24,
+    transitionIntensity: 0.36,
   },
 
   laboratory: {
@@ -76,7 +76,7 @@ const DIRECTIONS = {
     ease: 'power2.out',
     visualDelay: 0.05,
     transitionDuration: 0.45,
-    transitionIntensity: 0.18,
+    transitionIntensity: 0.24,
   },
 
   convergence: {
@@ -89,7 +89,7 @@ const DIRECTIONS = {
     ease: 'expo.out',
     visualDelay: 0.2,
     transitionDuration: 0.95,
-    transitionIntensity: 0.32,
+    transitionIntensity: 0.42,
   },
 
 } satisfies Record<string, MotionDirection>;
