@@ -1,4 +1,3 @@
-
 import * as THREE from 'three';
 
 import type {
@@ -13,6 +12,8 @@ import type {
 
 import { createThreeComposition }
   from './scenes/SceneFactory';
+
+import { GENESIS_BOUND_RADIUS } from './scenes/GenesisScene';
 
 export class ThreeEngine implements GraphicsScene {
 
@@ -155,12 +156,21 @@ this.scene.traverse(object => {
 
     if (!this.camera) return;
 
-    const distance =
-      this.variant === 'genesis'
-        ? 10
-        : this.variant === 'convergence'
-          ? 11
-          : 9;
+    if (this.variant === 'genesis') {
+      // Fit the complete spherical bound in both axes, including all orbits.
+      // The tangent cone gives the correct perspective fit, not just a flat box.
+      const halfVertical = THREE.MathUtils.degToRad(this.camera.fov * 0.5);
+      const limitingTan = Math.tan(halfVertical) * Math.min(1, this.camera.aspect);
+      const safeHalfAngle = Math.atan(limitingTan * 0.92);
+      const distance = GENESIS_BOUND_RADIUS / Math.sin(safeHalfAngle);
+      this.camera.position.set(0, 0, distance);
+      this.camera.far = Math.max(100, distance + GENESIS_BOUND_RADIUS * 2);
+      this.camera.lookAt(0, 0, 0);
+      this.camera.updateProjectionMatrix();
+      return;
+    }
+
+    const distance = this.variant === 'convergence' ? 11 : 9;
 
     const aspectCorrection =
       Math.max(1, 1.1 / this.camera.aspect);

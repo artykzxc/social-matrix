@@ -12,8 +12,8 @@ export const AMBIENT_THEMES: Record<
     primary: [56, 189, 248],
     secondary: [99, 102, 241],
     geometry: 'orbits',
-    intensity: 0.85,
-    speed: 0.65,
+    intensity: 0.38,
+    speed: 0.42,
   },
 
   groups: {

@@ -1,85 +1,48 @@
-
 // ============================================================================
-// SOCIAL MATRIX
-// CINEMATIC TRANSITION SYSTEM
+// SOCIAL MATRIX — CINEMATIC LIGHT SWEEP 3.0
 // ============================================================================
 
 .transition-overlay.cinematic-transition {
-
   --transition-color: #38bdf8;
-
   position: fixed;
-
   inset: 0;
-
   width: 100%;
-
   height: 100%;
-
   z-index: 1000;
-
   overflow: hidden;
-
   pointer-events: none;
-
   opacity: 0;
-
-  background: radial-gradient(ellipse at center, transparent 45%, color-mix(in srgb, var(--transition-color) 12%, transparent) 100%);
-
+  background: transparent;
   isolation: isolate;
 }
 
 .cinematic-transition-beam {
-
   position: absolute;
-
-  inset: -20% -10%;
-
+  top: -20%;
+  bottom: -20%;
+  left: 12%;
+  width: 76%;
   pointer-events: none;
-
   opacity: 0;
 
+  // Broad, soft optical gradient; no full-screen wash or hard luminous edge.
   background: linear-gradient(
-
-    110deg,
-
-    transparent 15%,
-
-    color-mix(
-      in srgb,
-      var(--transition-color) 5%,
-      transparent
-    ) 32%,
-
-    color-mix(
-      in srgb,
-      var(--transition-color) 35%,
-      transparent
-    ) 44%,
-
-    color-mix(
-      in srgb,
-      var(--transition-color) 85%,
-      transparent
-    ) 50%,
-
-    color-mix(
-      in srgb,
-      var(--transition-color) 20%,
-      transparent
-    ) 56%,
-
-    transparent 75%
+    102deg,
+    transparent 0%,
+    color-mix(in srgb, var(--transition-color) 4%, transparent) 16%,
+    color-mix(in srgb, var(--transition-color) 12%, transparent) 30%,
+    color-mix(in srgb, var(--transition-color) 27%, transparent) 42%,
+    color-mix(in srgb, var(--transition-color) 38%, transparent) 50%,
+    color-mix(in srgb, var(--transition-color) 27%, transparent) 58%,
+    color-mix(in srgb, var(--transition-color) 12%, transparent) 70%,
+    color-mix(in srgb, var(--transition-color) 4%, transparent) 84%,
+    transparent 100%
   );
-
-  box-shadow: inset 0 0 80px color-mix(in srgb, var(--transition-color) 8%, transparent);
   will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .cinematic-transition {
-
     display: none !important;
   }
 }

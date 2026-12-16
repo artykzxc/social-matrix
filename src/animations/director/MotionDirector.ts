@@ -23,7 +23,7 @@ const DIRECTIONS = {
     scale: 0.94,
     ease: 'expo.out',
     visualDelay: 0.15,
-    transitionDuration: 0.85,
+    transitionDuration: 1.75,
     transitionIntensity: 0.42,
   },
 
@@ -36,7 +36,7 @@ const DIRECTIONS = {
     scale: 0.97,
     ease: 'power3.out',
     visualDelay: 0.12,
-    transitionDuration: 0.65,
+    transitionDuration: 1.60,
     transitionIntensity: 0.34,
   },
 
@@ -49,7 +49,7 @@ const DIRECTIONS = {
     scale: 0.95,
     ease: 'power4.out',
     visualDelay: 0.08,
-    transitionDuration: 0.55,
+    transitionDuration: 1.55,
     transitionIntensity: 0.38,
   },
 
@@ -62,7 +62,7 @@ const DIRECTIONS = {
     scale: 0.98,
     ease: 'power3.out',
     visualDelay: 0.15,
-    transitionDuration: 0.7,
+    transitionDuration: 1.65,
     transitionIntensity: 0.36,
   },
 
@@ -75,7 +75,7 @@ const DIRECTIONS = {
     scale: 0.98,
     ease: 'power2.out',
     visualDelay: 0.05,
-    transitionDuration: 0.45,
+    transitionDuration: 1.50,
     transitionIntensity: 0.24,
   },
 
@@ -88,7 +88,7 @@ const DIRECTIONS = {
     scale: 0.92,
     ease: 'expo.out',
     visualDelay: 0.2,
-    transitionDuration: 0.95,
+    transitionDuration: 1.80,
     transitionIntensity: 0.42,
   },
 

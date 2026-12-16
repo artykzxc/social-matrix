@@ -1,6 +1,7 @@
 // Load standalone scientific scenes only while their slide is active.
 type Mount = () => () => void;
 const scenes: { selector: string; load: () => Promise<Mount> }[] = [
+  { selector: 'section[data-title="Человек внутри общества"]', load: () => import('./SocialOrbit3D').then(m => m.mountSocialOrbit3D) },
   { selector: '#university-network', load: () => import('./UniversityEcosystem3D').then(m => m.mountUniversityEcosystem3D) },
   { selector: '#organization-hierarchy', load: () => import('./OrganizationHierarchy3D').then(m => m.mountOrganizationHierarchy3D) },
   { selector: 'section[data-title="Референтные группы"]', load: () => import('./ReferenceGroups3D').then(m => m.mountReferenceGroups3D) },

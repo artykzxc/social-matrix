@@ -97,67 +97,48 @@ export class TransitionManager {
     const duration =
       motion.transitionDuration;
 
-    const intensity = chapterChanged
-      ? motion.transitionIntensity
-      : motion.transitionIntensity * 0.75;
+    // A soft, chapter-aware highlight rather than a full-screen flash.
+    const intensity = Math.min(0.65, motion.transitionIntensity * 1.5)
+      * (chapterChanged ? 1 : 0.85);
 
-    this.overlay.style.setProperty(
+    const overlay = this.overlay;
+    const beam = this.beam;
+    overlay.style.setProperty('--transition-color', motion.color);
 
-      '--transition-color',
+    // Start and finish fully outside the viewport. Only transform and opacity
+    // are animated; the slide itself remains immediately interactive.
+    gsap.set(overlay, { opacity: 1 });
+    gsap.set(beam, { xPercent: -120 * sign, opacity: 0 });
 
-      motion.color,
-    );
+    const timeline = gsap.timeline({ paused: true });
+    this.timeline = timeline;
 
-    this.timeline = gsap.timeline();
+    timeline.to(beam, {
+      xPercent: 120 * sign,
+      duration,
+      ease: 'sine.inOut',
+      force3D: true,
+    }, 0);
 
-    this.timeline.fromTo(
+    timeline.to(beam, {
+      opacity: intensity,
+      duration: duration * 0.32,
+      ease: 'sine.inOut',
+    }, 0);
 
-      this.overlay,
+    timeline.to(beam, {
+      opacity: 0,
+      duration: duration * 0.42,
+      ease: 'sine.inOut',
+    }, duration * 0.58);
 
-      {
-        opacity: 0,
-      },
+    timeline.eventCallback('onComplete', () => {
+      if (this.timeline !== timeline) return;
+      gsap.set(overlay, { opacity: 0 });
+      this.timeline = null;
+    });
 
-      {
-        opacity: intensity,
-        duration: duration * 0.25,
-        ease: 'power2.out',
-      },
-
-      0,
-    );
-
-    this.timeline.fromTo(
-
-      this.beam,
-
-      {
-        xPercent: -115 * sign,
-        opacity: 0.8,
-      },
-
-      {
-        xPercent: 115 * sign,
-        opacity: 1,
-        duration,
-        ease: 'power2.inOut',
-      },
-
-      0,
-    );
-
-    this.timeline.to(
-
-      this.overlay,
-
-      {
-        opacity: 0,
-        duration: duration * 0.75,
-        ease: 'power3.out',
-      },
-
-      duration * 0.25,
-    );
+    timeline.play();
   }
 
   stop(): void {
